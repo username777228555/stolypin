@@ -49,6 +49,17 @@ export function blockTexts(b: LessonBlock): [string, string][] {
       b.parts.forEach((p, i) => (put(`parts[${i}].idea`, p.idea), put(`parts[${i}].task`, p.task)));
       put('problem', b.problem);
       break;
+    case 'map':
+      put('title', b.title);
+      put('task', b.task);
+      break;
+    case 'decision':
+      put('title', b.title);
+      put('role', b.role);
+      put('setup', b.setup);
+      b.options.forEach((o, i) => (put(`options[${i}].label`, o.label), put(`options[${i}].consequence`, o.consequence)));
+      put('truth', b.truth);
+      break;
   }
   return out;
 }

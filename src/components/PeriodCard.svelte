@@ -12,6 +12,11 @@
   }
   let { period, variant = 'compact', index = 0 }: Props = $props();
   const cover = $derived(kb.periodCover(period));
+  let coverFailed = $state(false);
+  $effect(() => {
+    void cover;
+    coverFailed = false;
+  });
   const counts = $derived.by(() => {
     void kb.version;
     return {
@@ -34,8 +39,8 @@
   }}
 >
   <div class="art" aria-hidden="true">
-    {#if cover}
-      <img src={cover} alt="" loading="lazy" />
+    {#if cover && !coverFailed}
+      <img src={cover} alt="" loading="lazy" onerror={() => (coverFailed = true)} />
     {:else}
       <svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice">
         <defs>

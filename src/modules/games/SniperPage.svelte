@@ -18,6 +18,7 @@
   import { sample } from '$lib/core/utils/random';
   import { pluralN, WORDS } from '$lib/core/utils/format';
   import { burst } from '$lib/design/confetti';
+  import { buildLessonGamePools, GAME_MIN } from '$lib/modules/course/lesson-links';
 
   const ROUNDS = 10;
   let phase = $state<'setup' | 'play' | 'over'>('setup');
@@ -31,18 +32,41 @@
   let gained = $state(0);
   let lo = $state(800);
   let hi = $state(2025);
+  let lessonFilterCleared = $state(false);
+  const lessonParam = $derived(router.query.get('lesson') || null);
+  const activeLesson = $derived(
+    lessonParam && !lessonFilterCleared ? kb.lessons.find((l) => l.id === lessonParam) : undefined,
+  );
   const shown = new Tween(0, { duration: 700, easing: cubicOut });
 
-  onMount(async () => (best = await bestResult('sniper')));
+  onMount(async () => {
+    best = await bestResult('sniper');
+    if (activeLesson) {
+      const pool = buildLessonGamePools(activeLesson, kb).sniperEvents;
+      if (pool.length >= GAME_MIN.sniper) start();
+    }
+  });
   const current = $derived(rounds[i]);
 
   function start() {
-    const pool = kb.events.filter((e) => (!periods.length || periods.includes(e.period)) && !e.circa);
-    if (pool.length < ROUNDS) return;
-    rounds = sample(pool, ROUNDS);
-    const sel = periods.length ? kb.periods.filter((p) => periods.includes(p.id)) : kb.periods;
-    lo = Math.min(...sel.map((p) => p.from)) - 20;
-    hi = Math.min(2030, Math.max(...sel.map((p) => p.to)) + 20);
+    const pool = activeLesson
+      ? buildLessonGamePools(activeLesson, kb).sniperEvents
+      : kb.events.filter((e) => (!periods.length || periods.includes(e.period)) && !e.circa);
+    const minNeeded = activeLesson ? GAME_MIN.sniper : ROUNDS;
+    if (pool.length < minNeeded) return;
+    rounds = sample(pool, Math.min(ROUNDS, pool.length));
+    if (activeLesson) {
+      const ys = rounds.map((e) => e.year);
+      const minY = Math.min(...ys);
+      const maxY = Math.max(...ys);
+      const pad = Math.max(15, Math.round((30 - (maxY - minY)) / 2));
+      lo = minY - pad;
+      hi = Math.min(2030, maxY + pad);
+    } else {
+      const sel = periods.length ? kb.periods.filter((p) => periods.includes(p.id)) : kb.periods;
+      lo = Math.min(...sel.map((p) => p.from)) - 20;
+      hi = Math.min(2030, Math.max(...sel.map((p) => p.to)) + 20);
+    }
     i = 0;
     total = 0;
     newRound();
@@ -63,11 +87,11 @@
     haptic(diff <= 2 ? 'success' : diff > 30 ? 'error' : 'tap');
   }
   async function next() {
-    if (i + 1 >= ROUNDS) {
+    if (i + 1 >= rounds.length) {
       phase = 'over';
       const prev = best;
       best = Math.max(best, total);
-      await saveResult({ kind: 'game', ref: 'sniper', score: total, total: ROUNDS * 150 });
+      await saveResult({ kind: 'game', ref: 'sniper', score: total, total: rounds.length * 150 });
       await record({ games: 1, xp: 5 + Math.round(total / 50) });
       if (total > prev) burst();
       return;
@@ -81,13 +105,15 @@
 {#if phase === 'setup'}
   <div class="page immersive">
     <GameSetup title="Год-снайпер" icon={Crosshair} tint="#a3202e" {best} bind:periods onstart={start}
-      rules="10 событий. Выставьте год на шкале: точное попадание — 150 очков, промах до 50 лет — частичные очки." />
+      lessonTitle={activeLesson?.title}
+      onClearLesson={() => (lessonFilterCleared = true)}
+      rules="До 10 событий. Выставьте год на шкале: точное попадание — 150 очков, промах до 50 лет — частичные очки." />
   </div>
 {:else}
   <div class="page immersive game">
     <header class="bar">
       <IconButton icon={X} label="Выйти" onclick={() => router.back('/practice')} />
-      <span class="grow muted">Раунд {Math.min(i + 1, ROUNDS)} из {ROUNDS}</span>
+      <span class="grow muted">Раунд {Math.min(i + 1, rounds.length)} из {rounds.length}</span>
       <strong class="score num">{total}</strong>
     </header>
 
@@ -98,7 +124,11 @@
         <Ornament />
         <p class="secondary">Рекорд: {best}</p>
         <Button full onclick={start}>Ещё раз</Button>
-        <Button full variant="secondary" onclick={() => (phase = 'setup')}>Настройки</Button>
+        {#if activeLesson}
+          <Button full variant="secondary" onclick={() => router.back(`/lesson/${activeLesson.id}`)}>← Вернуться к уроку</Button>
+        {:else}
+          <Button full variant="secondary" onclick={() => (phase = 'setup')}>Настройки</Button>
+        {/if}
       </div>
     {:else if current}
       {#key i}

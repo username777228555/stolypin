@@ -1,23 +1,22 @@
 <script lang="ts">
-  import { Download, Upload, RotateCcw, Package, ChevronRight, BellRing, KeyRound, Trash2 } from '@lucide/svelte';
+  import { Download, Upload, RotateCcw, Package, ChevronRight, BellRing } from '@lucide/svelte';
   import PageHeader from '$lib/design/components/PageHeader.svelte';
   import Card from '$lib/design/components/Card.svelte';
   import Segmented from '$lib/design/components/Segmented.svelte';
   import Toggle from '$lib/design/components/Toggle.svelte';
   import Button from '$lib/design/components/Button.svelte';
   import Vasily from '$lib/design/components/Vasily.svelte';
-  import { settings, systemReducedMotion, type Accent } from '$lib/core/settings.svelte';
+  import { settings, activeWinter, systemReducedMotion, type Accent } from '$lib/core/settings.svelte';
   import { exportBackup, importBackup, resetProgress } from '$lib/core/backup';
   import { pickFiles } from '$lib/core/platform';
   import { toast, confirmDialog, ui } from '$lib/core/ui.svelte';
   import { navigate } from '$lib/core/router.svelte';
   import { REMIND_TIMES, enableReminders, disableReminders, nextReminder, reminderStatus, reminderToast, syncReminders, testReminder, whenLabel, type ReminderStatus } from '$lib/core/reminders';
   import { pluralN, WORDS } from '$lib/core/utils/format';
-  import TextField from '$lib/design/components/TextField.svelte';
-  import { ai, aiProxy, checkAiKey, saveAiKey } from '$lib/core/ai.svelte';
   import type { PlannedReminder } from '$lib/core/reminder-plan';
   import { GZHEL_BG, KHOKHLOMA_BG } from '$lib/design/winter/patterns';
 
+  const winter = $derived(activeWinter());
   const ACCENTS: { id: Accent; name: string; color: string }[] = [
     { id: 'crimson', name: 'Кармин', color: '#7c1d2b' },
     { id: 'malachite', name: 'Малахит', color: '#1d6b57' },
@@ -70,32 +69,6 @@
     } else toast(`Не получилось: ${r.error}`, 'error', 6000);
   }
 
-  // Помощь Василия: the key lives only on this device; checked against the service before saving.
-  let keyInput = $state('');
-  let keyBusy = $state(false);
-  const keyMask = $derived(ai.key ? `${ai.key.slice(0, 5)}…${ai.key.slice(-4)}` : '');
-  async function addKey() {
-    const k = keyInput.trim();
-    if (k.length < 10) return toast('Ключ слишком короткий — вставьте его целиком', 'error');
-    keyBusy = true;
-    try {
-      if (!(await checkAiKey(k))) return toast('Сервис не принял ключ — проверьте, что он скопирован целиком и не отозван', 'error', 5000);
-      await saveAiKey(k);
-      settings.ai = true;
-      keyInput = '';
-      toast('Ключ сохранён — Василий готов помогать', 'success');
-    } catch {
-      toast('Не удалось проверить ключ — нужен интернет', 'error');
-    } finally {
-      keyBusy = false;
-    }
-  }
-  async function removeKey() {
-    if (!(await confirmDialog('Удалить ключ ИИ?', { message: 'Кнопки «Спросить Василия» пропадут, пока не вставите ключ снова.', ok: 'Удалить', danger: true }))) return;
-    await saveAiKey('');
-    toast('Ключ удалён');
-  }
-
   async function doExport() {
     try {
       await exportBackup();
@@ -129,12 +102,12 @@
 
   <Card padding="sm">
     <button class="link tour" onclick={() => (ui.tour = true)}>
-      <Vasily size={44} head />
+      <Vasily size={44} head hat={winter !== 'off' ? 'boyar' : 'wreath'} />
       <span class="grow">Знакомство с Василием<small>обзор возможностей приложения</small></span>
       <ChevronRight size={18} />
     </button>
     <button class="link tour" onclick={() => navigate('/widgets')}>
-      <Vasily size={44} head mood="happy" still />
+      <Vasily size={44} head mood="happy" hat={winter !== 'off' ? 'boyar' : 'wreath'} still />
       <span class="grow">Виджеты Василия<small>12 мемов и «Живой» для главного экрана</small></span>
       <ChevronRight size={18} />
     </button>
@@ -176,11 +149,14 @@
         </div>
         <div class="field">
           <span>Акцент</span>
-          <div class="swatches">
+          <div class="swatches" class:dim={winter !== 'off'}>
             {#each ACCENTS as a (a.id)}
               <button class="sw" class:on={settings.accent === a.id} style:--c={a.color} onclick={() => (settings.accent = a.id)} aria-label={a.name}><i></i><small>{a.name}</small></button>
             {/each}
           </div>
+          {#if winter !== 'off'}
+            <small class="hint">В новогодней теме используется её фирменная палитра; выбранный акцент вернётся, когда отключите оформление</small>
+          {/if}
         </div>
         <div class="field"><span>Размер интерфейса</span><Segmented bind:value={scale} options={[{ value: '0.9', label: 'A−' }, { value: '1', label: 'A' }, { value: '1.1', label: 'A+' }, { value: '1.2', label: 'A++' }]} /></div>
         <label class="line"><span class="grow">Меньше анимаций{#if systemReducedMotion() && !settings.reducedMotion}<small>в Android анимации выключены, но здесь они идут — включите, если мешают</small>{/if}</span><Toggle bind:checked={settings.reducedMotion} label="Меньше анимаций" /></label>
@@ -195,26 +171,6 @@
       <div class="stack inner">
         <div class="field"><span>Цель дня (опыт)</span><Segmented bind:value={goal} options={[{ value: '20', label: '20' }, { value: '50', label: '50' }, { value: '100', label: '100' }, { value: '150', label: '150' }]} /></div>
         <div class="field"><span>Новых карточек в день</span><Segmented bind:value={perDay} options={[{ value: '10', label: '10' }, { value: '20', label: '20' }, { value: '30', label: '30' }, { value: '50', label: '50' }]} /></div>
-      </div>
-    </Card>
-  </section>
-
-  <section class="stack section">
-    <h2 class="eyebrow">Помощь Василия (ИИ)</h2>
-    <Card padding="md">
-      <div class="stack inner">
-        <p class="muted ai-note">Проверка пересказа урока, «Почему я ошибся?» в тестах, «Развилки» и «Спросить Василия» на карточках. Только по кнопке и с интернетом: в сервис ИИ уходит лишь текст ответа и задание — без имени и прогресса.</p>
-        {#if !aiProxy}
-          {#if ai.key}
-            <div class="line"><KeyRound size={18} /><span class="grow">Ключ сохранён<small class="num">{keyMask}</small></span><Button size="sm" variant="ghost" icon={Trash2} onclick={removeKey}>Удалить</Button></div>
-          {:else}
-            <TextField bind:value={keyInput} type="password" label="Ключ ИИ" placeholder="sk-…" hint="Хранится только на этом телефоне и не попадает в резервную копию" onenter={addKey} />
-            <Button full variant="secondary" icon={KeyRound} loading={keyBusy} disabled={!keyInput.trim()} onclick={addKey}>Проверить и сохранить</Button>
-          {/if}
-        {/if}
-        {#if aiProxy || ai.key}
-          <label class="line"><span class="grow">Разрешить запросы к ИИ</span><Toggle bind:checked={settings.ai} label="Разрешить запросы к ИИ" /></label>
-        {/if}
       </div>
     </Card>
   </section>
@@ -277,7 +233,6 @@
 </div>
 
 <style>
-  .ai-note { font-size: var(--text-sm); line-height: 1.5; margin: 0; }
   .inner { --gap: var(--sp-4); }
   .field { display: flex; flex-direction: column; gap: var(--sp-2); }
   .field > span, .line > span { font-weight: 600; font-size: var(--text-sm); }
@@ -288,33 +243,48 @@
     flex-direction: column;
     align-items: center;
     gap: 3px;
-    padding: 6px 4px 8px;
+    padding: 6px 5px 8px;
     border-radius: var(--r-md);
     border: 1.5px solid var(--line);
     background: var(--surface);
     cursor: pointer;
-    transition: border-color var(--dur-2), transform var(--dur-1), background-color var(--dur-2);
+    transition: border-color var(--dur-2), transform var(--dur-1), background-color var(--dur-2), box-shadow var(--dur-2);
   }
   .wcard:active { transform: scale(0.96); }
-  .wcard.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 11%, var(--surface)); }
+  .wcard.on {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+    box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--accent) 32%, transparent);
+  }
   .wcard strong { font-size: var(--text-xs); font-weight: 650; color: var(--ink); line-height: 1.2; margin-top: 2px; }
   .wcard small { font-size: 10px; color: var(--ink-3); line-height: 1.1; white-space: nowrap; }
   .wprev {
     position: relative;
     width: 100%;
-    height: 36px;
+    height: 44px;
     border-radius: calc(var(--r-md) - 5px);
     overflow: hidden;
     border: 1px solid color-mix(in srgb, var(--line-strong) 55%, transparent);
     display: block;
   }
-  .wprev.gzhel { background-color: #f6f9fe; background-size: 74px 74px; background-position: center; }
-  .wprev.khokhloma { background-color: #0c0907; background-size: 76px 76px; background-position: center; }
+  .wprev.gzhel {
+    background-color: #f4f8fe;
+    background-size: 82px 82px;
+    background-position: center;
+    box-shadow: inset 0 0 0 1px rgba(27, 70, 158, 0.22);
+  }
+  .wprev.khokhloma {
+    background-color: #0e0906;
+    background-size: 86px 86px;
+    background-position: center;
+    box-shadow: inset 0 0 0 1px rgba(236, 184, 61, 0.45);
+  }
   .wprev.off { background: linear-gradient(135deg, #f3ecdf 50%, #1c1610 50%); }
   .wprev.auto { display: grid; grid-template-columns: 1fr 1fr; }
   .wprev.auto .half { display: block; height: 100%; }
-  .wprev.auto .g { background-color: #f6f9fe; background-size: 64px 64px; background-position: center; }
-  .wprev.auto .k { background-color: #0c0907; background-size: 66px 66px; background-position: center; }
+  .wprev.auto .g { background-color: #f4f8fe; background-size: 68px 68px; background-position: center; border-right: 1px solid rgba(236, 184, 61, 0.5); }
+  .wprev.auto .k { background-color: #0e0906; background-size: 70px 70px; background-position: center; }
+  .swatches.dim { opacity: 0.62; }
   .line { display: flex; align-items: center; gap: var(--sp-3); cursor: pointer; }
   .line small { display: block; font-weight: 400; color: var(--ink-3); font-size: var(--text-xs); }
   .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-2); }

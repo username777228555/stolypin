@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { Search, Flame, Layers, Swords, UserSearch, Crosshair, ChartGantt, Network, Sparkles, BookOpen, ArrowRight, CalendarDays, Crown, CalendarCheck, Download, X, RotateCcw, Target, Feather, Compass } from '@lucide/svelte';
+  import { Search, Flame, Layers, Swords, UserSearch, Crosshair, ChartGantt, Network, Sparkles, BookOpen, ArrowRight, CalendarDays, Crown, CalendarCheck, Download, X, RotateCcw, Target, Feather, Compass, Flag, Award, ScrollText } from '@lucide/svelte';
   import Emblem from '$lib/design/components/Emblem.svelte';
   import WinterHeroArt from '$lib/design/components/WinterHeroArt.svelte';
   import IconButton from '$lib/design/components/IconButton.svelte';
@@ -18,14 +18,20 @@
   import { kb } from '$lib/core/content/kb.svelte';
   import { progress, currentRank } from '$lib/core/progress.svelte';
   import { settings, motionOK, activeWinter } from '$lib/core/settings.svelte';
+  import { daysUntilNewYear } from '$lib/core/season';
   import { buildQueue } from '$lib/core/srs';
   import { db, type BookMeta } from '$lib/core/db';
   import { greeting, formatDateLong, pluralN, WORDS, monthGen, formatEventDate, formatSpan } from '$lib/core/utils/format';
   import { hashString, mulberry32, pick } from '$lib/core/utils/random';
   import { navigate } from '$lib/core/router.svelte';
   import { update, dismissUpdate } from '$lib/core/update.svelte';
+  import { openSheet } from '$lib/core/ui.svelte';
   import { mistakesStats } from '$lib/modules/quiz/mistakes';
-  import { duePlan } from '$lib/modules/course/progress';
+  import { duePlan, type LessonState } from '$lib/modules/course/progress';
+  import { epochExamState } from '$lib/modules/course/epoch-exam-store';
+  import type { EpochExamMap } from '$lib/modules/course/epoch-exam';
+  import { computeOlympiadPlan } from '$lib/modules/course/olymp-plan';
+  import OlympiadGoalSheet from '$lib/modules/course/OlympiadGoalSheet.svelte';
   import type { LessonItem } from '$lib/core/content/schema';
   import { masteryMap, weakest, SKILL_LABELS, type Skill, type Cell } from '$lib/core/mastery';
 
@@ -39,6 +45,8 @@
   let lessonsDue = $state<LessonItem[]>([]);
   let nextLesson = $state<LessonItem | undefined>();
   let nextStarted = $state(false);
+  let courseProg = $state<Record<string, LessonState>>({});
+  let epochExams = $state<EpochExamMap>({});
 
   onMount(async () => {
     const q = await buildQueue({ newLimit: settings.newPerDay });
@@ -47,11 +55,27 @@
     lastBook = (await db.books.orderBy('openedAt').reverse().first()) ?? null;
     mist = await mistakesStats();
     weak = weakest(await masteryMap(), kb.periods.map((p) => p.id));
-    const plan = await duePlan();
+    const [plan, ex] = await Promise.all([duePlan(), epochExamState()]);
     lessonsDue = plan.due;
     nextLesson = plan.next;
     nextStarted = !!plan.next && plan.state[plan.next.id]?.at !== undefined;
+    courseProg = plan.state;
+    epochExams = ex;
   });
+
+  const olymp = $derived(
+    computeOlympiadPlan({
+      goal: settings.olympiad,
+      periods: kb.periods,
+      lessons: kb.lessons,
+      state: courseProg,
+      exams: epochExams,
+    }),
+  );
+
+  function openGoalSheet() {
+    openSheet({ component: OlympiadGoalSheet, title: 'Маршрут до олимпиады' });
+  }
 
   const now = new Date();
   // «Картина дня»: one of the event illustrations, the same all day. Hero backdrop: a period cover painting.
@@ -72,6 +96,9 @@
   });
   const heroCover = $derived(dailyPick(kb.periods.map((p) => kb.periodCover(p)).filter((x): x is string => !!x), 'hero'));
   const winter = $derived(activeWinter());
+  const toNy = daysUntilNewYear();
+  const ringColor = $derived(winter === 'gzhel' ? '#f5de96' : winter === 'khokhloma' ? '#f4ca58' : '#f0cf82');
+  const ringTrack = $derived(winter === 'gzhel' ? 'rgba(212,233,255,.22)' : winter === 'khokhloma' ? 'rgba(236,184,61,.2)' : 'rgba(255,255,255,.16)');
   const goal = $derived(progress.today.xp / Math.max(1, settings.dailyGoal));
   const onThisDay = $derived.by(() => {
     void kb.version;
@@ -99,7 +126,15 @@
 
   <section class="greet">
     <h1>{greeting()}{settings.name ? `, ${settings.name}` : ''}</h1>
-    <p class="muted">{formatDateLong(now)}</p>
+    <div class="greet-meta">
+      <p class="muted">{formatDateLong(now)}</p>
+      {#if winter !== 'off' && toNy !== null}
+        <span class="ny-pill">
+          <Sparkles size={12} />
+          {toNy === 0 ? 'С Новым годом!' : `До Нового года ${pluralN(toNy, WORDS.day)}`}
+        </span>
+      {/if}
+    </div>
   </section>
 
   <VasilyCard due={due + fresh} />
@@ -125,7 +160,7 @@
       <div class="hero-bg" aria-hidden="true"></div>
     {/if}
     <div class="hero-row">
-      <ProgressRing value={goal} size={96} stroke={9} color="#f0cf82" track="rgba(255,255,255,.16)">
+      <ProgressRing value={goal} size={96} stroke={9} color={ringColor} track={ringTrack}>
         <div class="ring-txt">
           <strong class="num">{progress.today.xp}</strong>
           <span>из {settings.dailyGoal}</span>
@@ -153,13 +188,33 @@
       <h2>План на сегодня</h2>
       <a href="#/quiz/map" class="more">Карта знаний <ArrowRight size={14} /></a>
     </div>
+    {#if olymp.track}
+      <button type="button" class="route-strip surface" class:sprint={olymp.phase === 'sprint'} onclick={openGoalSheet}>
+        <span class="rs-ico" aria-hidden="true"><Flag size={16} /></span>
+        <span class="grow rs-body">
+          <span class="rs-top">
+            <strong>Маршрут: {olymp.track.short}</strong>
+            {#if olymp.daysLeft !== null && olymp.daysLeft >= 0}
+              <span class="rs-days num">{olymp.daysLeft === 0 ? 'Сегодня тур' : `до тура ${pluralN(olymp.daysLeft, WORDS.day)}`}</span>
+            {/if}
+          </span>
+          <small>{olymp.rhythmLine}</small>
+        </span>
+        <span class="rs-edit">Изм.</span>
+      </button>
+    {/if}
     <div class="stack plan-list">
       {#if lessonsDue.length}
         <Card href="/lesson/{lessonsDue[0]!.id}" padding="sm">
           <div class="row pl"><BookOpen size={20} /><span class="grow"><strong>Повторить урок: {lessonsDue[0]!.title}</strong><small>{lessonsDue.length > 1 ? `и ещё ${lessonsDue.length - 1} — ` : ''}вспомнить урок по памяти, потом проверка</small></span><span class="num cnt">{lessonsDue.length}</span></div>
         </Card>
       {/if}
-      {#if nextLesson}
+      {#if olymp.activeEpoch?.examStatus === 'ready'}
+        <Card href="/course/exam/{olymp.activeEpoch.periodId}" padding="sm" tone="gold">
+          <div class="row pl"><Award size={20} /><span class="grow"><strong>Рубежный зачёт: {olymp.activeEpoch.short}</strong><small>Все основные уроки эпохи пройдены — проверьте себя перед переходом дальше</small></span><ArrowRight size={16} /></div>
+        </Card>
+      {/if}
+      {#if nextLesson && olymp.phase !== 'sprint'}
         <Card href="/lesson/{nextLesson.id}" padding="sm">
           <div class="row pl"><BookOpen size={20} /><span class="grow"><strong>{nextStarted ? 'Дочитать урок' : 'Новый урок'}: {nextLesson.title}</strong><small>{kb.periodById.get(nextLesson.period)?.short}{nextLesson.minutes ? ` · ${nextLesson.minutes} мин чтения и вопросы` : ''}</small></span><ArrowRight size={16} /></div>
         </Card>
@@ -169,7 +224,14 @@
           <div class="row pl"><RotateCcw size={20} /><span class="grow"><strong>Повторение по расписанию</strong><small>{mist.checks ? 'ошибки и проверки недельной давности — запомнилось ли?' : 'ошибки вернулись — проверьте, запомнилось ли'}</small></span><span class="num cnt">{mist.due}</span></div>
         </Card>
       {/if}
-      {#if weak}
+      {#if olymp.phase === 'sprint'}
+        <Card href="/maps?mode=blind" padding="sm">
+          <div class="row pl"><Compass size={20} /><span class="grow"><strong>Слепые карты перед туром</strong><small>Быстрая тренировка ключевых точек и походов без перегрузки</small></span><ArrowRight size={16} /></div>
+        </Card>
+        <Card href="/course/projects" padding="sm">
+          <div class="row pl"><ScrollText size={20} /><span class="grow"><strong>Исторический проект (50 б.)</strong><small>Освежить алгоритм разбора слепого источника</small></span><ArrowRight size={16} /></div>
+        </Card>
+      {:else if weak}
         <Card href="/quiz/run?src=gen&count=10&periods={weak.period}&skills={weak.skill}" padding="sm">
           <div class="row pl"><Target size={20} /><span class="grow"><strong>Слабое место: {SKILL_LABELS[weak.skill].title.toLowerCase()}</strong><small>{kb.periodById.get(weak.period)?.short} · {weak.cell?.score != null ? `${Math.round(weak.cell.score * 100)}% верных` : 'ещё не проверяли'}</small></span><ArrowRight size={16} /></div>
         </Card>
@@ -178,12 +240,19 @@
           <div class="row pl"><Target size={20} /><span class="grow"><strong>Проверка по всем эпохам</strong><small>20 вопросов — карта знаний покажет, с чего начать</small></span><ArrowRight size={16} /></div>
         </Card>
       {/if}
-      <Card href="/quiz/run?src=type&t=open&count=2" padding="sm">
-        <div class="row pl"><Feather size={20} /><span class="grow"><strong>Развёрнутый ответ</strong><small>2 задания: причины, последствия, деятельность — как на олимпиаде</small></span><ArrowRight size={16} /></div>
-      </Card>
+      {#if olymp.phase !== 'sprint'}
+        <Card href="/quiz/run?src=type&t=open&count=2" padding="sm">
+          <div class="row pl"><Feather size={20} /><span class="grow"><strong>Развёрнутый ответ</strong><small>2 задания: причины, последствия, деятельность — как на олимпиаде</small></span><ArrowRight size={16} /></div>
+        </Card>
+      {/if}
     </div>
     {#if kb.lessons.length}
       <div class="plan-foot">
+        {#if !olymp.track}
+          <button type="button" class="route-set" onclick={openGoalSheet}>
+            <Flag size={13} /> Настроить маршрут до олимпиады
+          </button>
+        {/if}
         <a href="#/course" class="more">Весь курс · {pluralN(kb.lessons.length, WORDS.lesson)} <ArrowRight size={14} /></a>
       </div>
     {/if}
@@ -278,7 +347,56 @@
 
 <style>
   .plan-list { --gap: var(--sp-2); }
-  .plan-foot { display: flex; justify-content: flex-end; margin-top: var(--sp-2); }
+  .plan-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); flex-wrap: wrap; margin-top: var(--sp-2); }
+  .plan-foot .more { margin-left: auto; }
+  .route-strip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: var(--sp-2);
+    border-radius: var(--r-md);
+    border: 1px solid color-mix(in srgb, var(--gold) 38%, var(--line));
+    background: var(--gold-soft);
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+  }
+  .route-strip.sprint {
+    background: color-mix(in srgb, var(--accent-soft) 65%, var(--surface));
+    border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+  }
+  .rs-ico {
+    width: 30px;
+    height: 30px;
+    flex: none;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+    color: var(--accent);
+  }
+  .rs-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .rs-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .rs-top strong { font-size: var(--text-sm); line-height: 1.25; }
+  .rs-days { font-size: var(--text-2xs); font-weight: 700; color: var(--accent); }
+  .rs-body small { font-size: var(--text-xs); color: var(--ink-2); line-height: 1.3; }
+  .rs-edit { font-size: var(--text-2xs); font-weight: 650; color: var(--accent); flex: none; }
+  .route-set {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: var(--r-full);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .route-set :global(svg) { color: var(--accent); }
   .pl { gap: var(--sp-3); color: var(--accent); }
   .pl .grow { display: flex; flex-direction: column; color: var(--ink); }
   .pl small { color: var(--ink-3); font-size: var(--text-xs); line-height: 1.3; }
@@ -291,7 +409,22 @@
   .brand strong { display: block; font-size: var(--text-lg); letter-spacing: 0.14em; line-height: 1.1; }
   .greet { margin: var(--sp-4) 0 var(--sp-5); }
   .greet h1 { font-size: var(--text-3xl); }
+  .greet-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 2px; }
   .greet p::first-letter { text-transform: uppercase; }
+  .ny-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: var(--r-full);
+    font-size: var(--text-2xs);
+    font-weight: 650;
+    letter-spacing: 0.01em;
+    background: var(--surface);
+    color: var(--winter-orn-1, var(--accent));
+    border: 1px solid color-mix(in srgb, var(--winter-orn-1, var(--accent)) 32%, var(--line));
+    box-shadow: var(--shadow-1);
+  }
   .hero {
     position: relative;
     overflow: hidden;
@@ -335,27 +468,49 @@
     border-radius: calc(var(--r-xl) - 8px);
     pointer-events: none;
   }
-  /* Гжель: матовый кобальтовый фарфор и плоская 2D зимняя сказка без глянца */
+  /* Гжель: зимнее сумеречное небо, фарфоровый блеск и серебристо-золотая кайма */
   :global([data-winter='gzhel']) .hero {
-    background: #153d8f;
-    border: 1.5px solid #2b60c7;
-    box-shadow: 0 8px 22px rgba(15, 42, 98, 0.22);
+    background: linear-gradient(148deg, #1d53c2 0%, #13398c 54%, #0a2058 100%);
+    border: 1px solid rgba(164, 206, 255, 0.36);
+    box-shadow: 0 14px 32px -6px rgba(13, 38, 94, 0.36), inset 0 1px 0 rgba(214, 236, 255, 0.28);
+  }
+  :global([data-theme='dark'][data-winter='gzhel']) .hero {
+    background: linear-gradient(148deg, #16409c 0%, #0e2a6b 55%, #07173f 100%);
+    border-color: rgba(138, 190, 255, 0.34);
+    box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(186, 220, 255, 0.24);
   }
   :global([data-winter='gzhel']) .hero::after {
-    border: 1.5px solid rgba(214, 233, 255, 0.48);
+    border: 1px solid rgba(214, 234, 255, 0.44);
   }
-  /* Хохлома: матовый чёрный лак, двойная плоская золотая рама и живая 2D роспись */
+  :global([data-winter='gzhel']) .hero-actions :global(.btn.gold) {
+    background: linear-gradient(180deg, #ffffff 0%, #e4effd 100%);
+    color: #10327c;
+    border-color: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 6px 18px rgba(7, 22, 58, 0.32), inset 0 1px 0 #ffffff;
+  }
+  :global([data-winter='gzhel']) .hero-actions :global(.btn.gold svg) {
+    color: #c49228;
+  }
+  /* Хохлома: глубокий чёрный лак с тёплым отблеском, двойная золотая рама и сусальная кнопка */
   :global([data-winter='khokhloma']) .hero {
-    background: #0e0906;
-    border: 1.5px solid #5c3f18;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    background:
+      radial-gradient(circle at 86% 42%, rgba(208, 42, 28, 0.2), transparent 52%),
+      linear-gradient(148deg, #21150a 0%, #110b06 55%, #070402 100%);
+    border: 1px solid rgba(236, 184, 61, 0.42);
+    box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(250, 218, 128, 0.24);
   }
   :global([data-winter='khokhloma']) .hero::after {
-    border: 1.5px solid #e6b338;
+    border: 1.25px solid rgba(236, 184, 61, 0.88);
     box-shadow: inset 0 0 0 2.5px rgba(217, 45, 32, 0.34);
   }
+  :global([data-winter='khokhloma']) .hero-actions :global(.btn.gold) {
+    background: linear-gradient(180deg, #fae08c 0%, #dda12c 62%, #b57714 100%);
+    color: #1f1103;
+    border-color: rgba(253, 232, 160, 0.65);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 248, 214, 0.65);
+  }
   :global([data-winter]) .hero-row {
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.42);
   }
   .hero-row { position: relative; display: flex; align-items: center; gap: var(--sp-5); }
   .ring-txt { display: flex; flex-direction: column; line-height: 1.05; }

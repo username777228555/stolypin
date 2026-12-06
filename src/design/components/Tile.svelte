@@ -51,9 +51,17 @@
     border-radius: var(--r-full);
     background: var(--accent);
     color: var(--on-accent);
-    font-size: var(--text-xs);
+    font-family: var(--font-ui);
+    font-size: 12px;
     font-weight: 700;
-    display: grid;
-    place-items: center;
+    line-height: 1;
+    letter-spacing: 0;
+    text-indent: 0;
+    font-variant-numeric: lining-nums proportional-nums;
+    font-feature-settings: normal;
+    contain: layout paint;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 </style>

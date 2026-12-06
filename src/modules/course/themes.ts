@@ -197,7 +197,7 @@ export const CROSS_THEMES: CrossTheme[] = [
         solution: 'Сплошная коллективизация и раскулачивание (1929–1933), затем экстенсивное освоение целины (1954) и попытки материального стимулирования в 1965 году.',
         outcome: 'Колхозный строй обеспечил перекачку ресурсов в город ценой голода 1932–1933 гг. и долгосрочного подрыва стимулов к труду на земле.',
         milestoneIds: ['e-xv-sezd-vkp-b', 'e-kollektivizatsiya', 'e-osvoenie-tseliny'],
-        lessonIds: ['l-interwar-kollektivizatsiya', 'l-late-ussr-khrushchev', 'l-late-ussr-brezhnev'],
+        lessonIds: ['l-interwar-kollektivizatsiya', 'l-late-ussr-khrushchev-ekonomika', 'l-late-ussr-brezhnev'],
       },
     ],
     comparePairs: [
@@ -272,7 +272,7 @@ export const CROSS_THEMES: CrossTheme[] = [
         solution: 'Реформа Г. Я. Сокольникова (1922–1924, обеспеченный золотом червонец), конфискационная реформа 1947 года с отменой карточек, деноминация 1961 года (10:1).',
         outcome: 'Червонец стабилизировал НЭП, реформа 1947 года быстро сбила инфляцию ценой изъятия сбережений, а в 1961 году произошло скрытое удорожание на рынках.',
         milestoneIds: ['e-denezhnaya-reforma-1922-1924', 'e-denezhnaya-reforma-1947', 'e-denezhnaya-reforma-1961'],
-        lessonIds: ['l-interwar-nep', 'l-late-ussr-vosstanovlenie', 'l-late-ussr-khrushchev', 'l-late-ussr-denezhnye-reformy'],
+        lessonIds: ['l-interwar-nep', 'l-late-ussr-vosstanovlenie', 'l-late-ussr-khrushchev-ekonomika', 'l-late-ussr-denezhnye-reformy'],
       },
       {
         id: 'mon-4',
@@ -369,7 +369,7 @@ export const CROSS_THEMES: CrossTheme[] = [
         solution: 'Территориальные совнархозы Хрущёва (1957, отменённые в 1965), Федеративный договор (1992), реформы порядка избрания губернаторов (2004, 2012).',
         outcome: 'Маятник «децентрализация ↔ укрепление вертикали» остался ключевым сюжетом государственного строительства России.',
         milestoneIds: ['e-sozdanie-sovnarkhozov-1957', 'e-federativnyy-dogovor', 'e-otmena-pryamykh-vyborov-gubernatorov', 'e-vozvrashchenie-vyborov-gubernatorov'],
-        lessonIds: ['l-late-ussr-khrushchev', 'l-modern-federatsiya', 'l-modern-2000e'],
+        lessonIds: ['l-late-ussr-khrushchev-ekonomika', 'l-modern-federatsiya', 'l-modern-2000e'],
       },
     ],
     comparePairs: [
@@ -702,7 +702,7 @@ export const CROSS_THEMES: CrossTheme[] = [
         solution: 'Неудачный эксперимент военных поселений (1816–1857) сменила реформа Д. А. Милютина: военные округа, перевооружение и Устав о всеобщей воинской повинности (1874).',
         outcome: 'Россия получила современную массовую армию с сокращёнными сроками службы (льготы по образованию стимулировали рост грамотности).',
         milestoneIds: ['e-voennye-poseleniya', 'e-krymskaya-voyna-1853', 'e-voennaya-reforma-1874'],
-        lessonIds: ['l-c19-dekabristy', 'l-c19-krymskaya', 'l-c19-reformy'],
+        lessonIds: ['l-c19-dekabristy', 'l-c19-krymskaya', 'l-c19-reformy-sud'],
       },
       {
         id: 'arm-4',
@@ -1156,7 +1156,7 @@ export const CROSS_THEMES: CrossTheme[] = [
         solution: 'Тамбовское восстание («антоновщина», 1920–1921) и Кронштадтское восстание (1921) под лозунгом «Советы без коммунистов», позже — выступление рабочих в Новочеркасске (1962).',
         outcome: 'Кронштадт и Тамбов вынудили большевиков заменить продразвёрстку продналогом и перейти к НЭПу; события в Новочеркасске были жёстко подавлены и засекречены на десятилетия.',
         milestoneIds: ['e-tambovskoe-vosstanie', 'e-kronshtadtskoe-vosstanie', 'e-novocherkasskie-sobytiya'],
-        lessonIds: ['l-revolution-kommunizm', 'l-interwar-nep', 'l-late-ussr-khrushchev'],
+        lessonIds: ['l-revolution-grazhdanskaya-lagerya', 'l-revolution-kommunizm', 'l-interwar-nep', 'l-late-ussr-khrushchev-ekonomika'],
       },
     ],
     comparePairs: [
@@ -1231,7 +1231,7 @@ export const CROSS_THEMES: CrossTheme[] = [
         solution: 'Конституция Царства Польского (1815), автономия Финляндии, присоединение и хозяйственная интеграция Кавказа и Средней Азии, Транссиб.',
         outcome: 'Империя объединила десятки народов в единое экономическое пространство, но нерешённый национальный вопрос стал одним из детонаторов 1917 года.',
         milestoneIds: ['e-konstitutsiya-tsarstva-polskogo-1815', 'e-nachalo-transsiba-1891'],
-        lessonIds: ['l-c19-narody-imperii', 'l-c19-vneshnyaya', 'l-revolution-yaponskaya'],
+        lessonIds: ['l-c19-kavkaz', 'l-c19-srednyaya-aziya', 'l-c19-narody-imperii', 'l-revolution-yaponskaya'],
       },
       {
         id: 'stm-4',

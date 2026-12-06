@@ -13,7 +13,7 @@
   {#if image}
     <img src={image} alt="" loading="lazy" />
   {:else}
-    {initials(name)}
+    <span class="cn-roman">{initials(name)}</span>
   {/if}
 </span>
 
@@ -23,15 +23,18 @@
     height: var(--s);
     flex: 0 0 auto;
     border-radius: 50%;
-    display: grid;
-    place-items: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     overflow: hidden;
     font-family: var(--font-display);
     font-weight: 700;
     font-size: calc(var(--s) * 0.38);
+    line-height: 1;
     color: color-mix(in srgb, var(--c) 85%, var(--ink));
     background: color-mix(in srgb, var(--c) 15%, var(--surface));
     border: 1.5px solid color-mix(in srgb, var(--c) 35%, transparent);
+    contain: layout paint;
   }
   /* Portraits are pre-cropped around the face (scripts/media); for other images keep the head in frame. */
   img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }

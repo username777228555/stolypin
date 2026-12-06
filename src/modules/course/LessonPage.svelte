@@ -11,7 +11,7 @@
    */
   import { onMount, tick } from 'svelte';
   import { fly } from 'svelte/transition';
-  import { Clock, Target, ArrowDown, ArrowLeft, ArrowRight, ListChecks, RotateCcw, CircleCheck, Lightbulb, Brain, CalendarClock, Check, CircleHelp as HelpCircle, BookOpen, ListTree, ChevronDown, ScrollText, Scale, Quote } from '@lucide/svelte';
+  import { Clock, Target, ArrowDown, ArrowLeft, ArrowRight, ListChecks, RotateCcw, CircleCheck, Lightbulb, Brain, CalendarClock, Check, CircleHelp as HelpCircle, BookOpen, ListTree, ChevronDown, ScrollText, Scale, Quote, Layers, Award, Compass, Swords, Crosshair, UserSearch, Crown, Library, GitFork } from '@lucide/svelte';
   import PageHeader from '$lib/design/components/PageHeader.svelte';
   import Card from '$lib/design/components/Card.svelte';
   import Button from '$lib/design/components/Button.svelte';
@@ -23,14 +23,22 @@
   import { QUESTION_COMPONENTS } from '$lib/components/questions/registry';
   import type { Question } from '$lib/core/content/schema';
   import { kb } from '$lib/core/content/kb.svelte';
+  import { db, type BookMeta } from '$lib/core/db';
+  import { coreBooksFor, guideFor } from '$lib/core/guides';
   import { router, navigate } from '$lib/core/router.svelte';
+  import { leaveFrom } from '$lib/core/return-point.svelte';
   import { openSheet } from '$lib/core/ui.svelte';
   import { logAnswer, skillOf } from '$lib/core/mastery';
   import { richText } from '$lib/core/utils/text';
   import { pluralN, WORDS } from '$lib/core/utils/format';
   import { noteAnswer } from '$lib/modules/quiz/mistakes';
   import { courseState, daysUntil, lessonAt, lessonRecalled, lessonSession, saveLessonSession, type LessonState } from './progress';
-  import { adjacentLessons, lessonBlockSummary } from './filter';
+  import { lessonBlockSummary } from './filter';
+  import { adjacentInTrack, lessonTrack, lessonsInTrack, TRACK_BY_ID } from './tracks';
+  import { lessonPersonIds } from './lesson-quiz';
+  import { buildLessonGamePools, GAME_MIN, lessonGameSummary, mapsForLesson } from './lesson-links';
+  import { matchShelfBook, recommendationsForLesson } from './lesson-reading';
+  import { HISTORICAL_MAPS } from '$lib/modules/maps/atlas';
   import RecallStep from './RecallStep.svelte';
   import { lessonDates } from './dates';
   import type { RecallAttempt } from './recall';
@@ -43,14 +51,60 @@
   /** Pictures of the lesson: `[section][paragraph]`. */
   const figures = lesson ? lessonFigures(lesson.sections) : [];
   const period = lesson ? kb.periodById.get(lesson.period) : undefined;
-  const adj = lesson ? adjacentLessons(kb.lessons, lesson.id) : {};
+  const track = lesson ? lessonTrack(lesson) : 'core';
+  const trackMeta = TRACK_BY_ID[track];
+  const adj = lesson ? adjacentInTrack(kb.lessons, lesson.id) : {};
   const blockSum = lesson ? lessonBlockSummary(lesson) : null;
+  const personCount = lesson ? lessonPersonIds(lesson).filter((id) => kb.get(id)?.kind === 'person').length : 0;
+  const lessonMaps = lesson ? mapsForLesson(lesson, HISTORICAL_MAPS) : [];
+  const lessonGames = lesson ? lessonGameSummary(buildLessonGamePools(lesson, kb)) : { chronology: 0, sniper: 0, whoami: 0, reign: 0 };
+  const hasLessonGames =
+    lessonGames.chronology >= GAME_MIN.chronology ||
+    lessonGames.sniper >= GAME_MIN.sniper ||
+    lessonGames.whoami >= GAME_MIN.whoami ||
+    lessonGames.reign >= GAME_MIN.reign;
+  function goPracticum(href: string) {
+    if (lesson) leaveFrom(lesson.title);
+    navigate(href);
+  }
+  /** True when this is the final core lesson of its epoch — offer optional Epoch Exam in the practicum. */
+  const isLastCoreInPeriod = (() => {
+    if (!lesson || track !== 'core') return false;
+    const periodCore = lessonsInTrack(kb.lessons, 'core').filter((l) => l.period === lesson.period);
+    return periodCore.length > 0 && periodCore[periodCore.length - 1]!.id === lesson.id;
+  })();
   const firstSecWith = (types: readonly Block['type'][]) =>
     lesson ? lesson.sections.findIndex((s) => s.blocks?.some((b) => types.includes(b.type))) : -1;
   const firstDocSec = firstSecWith(['document']);
   const firstDebateSec = firstSecWith(['debate']);
-  const firstEssaySec = firstSecWith(['argument', 'essay']);
+  const firstEssaySec = firstSecWith(['argument', 'essay-builder', 'essay']);
+  const firstMapSec = firstSecWith(['map']);
+  const firstDecisionSec = firstSecWith(['decision']);
   let tocOpen = $state(false);
+  let shelfBooks = $state<BookMeta[]>([]);
+  const readingList = $derived(
+    lesson
+      ? recommendationsForLesson({
+          lesson,
+          coreBooks: coreBooksFor(lesson.period),
+          guideRead: guideFor(lesson.period).read,
+          catalogSources: kb.sources,
+          shelfBooks,
+        })
+      : [],
+  );
+
+  /** Deterministic project ID matching `extractDocumentProjects` (`lessonId:s{sec}:doc{docIdx}`). */
+  function docProjectIdFor(sec: { blocks?: Block[] }, sectionIndex: number, blockIndex: number): string | undefined {
+    if (!lesson) return undefined;
+    const blocks = sec.blocks ?? [];
+    if (blocks[blockIndex]?.type !== 'document') return undefined;
+    let docIdx = 0;
+    for (let idx = 0; idx < blockIndex; idx++) {
+      if (blocks[idx]?.type === 'document') docIdx++;
+    }
+    return `${lesson.id}:s${sectionIndex}:doc${docIdx}`;
+  }
 
   const SCALES = [0.9, 1, 1.1, 1.22, 1.34] as const;
   let scaleIdx = $state(1);
@@ -95,6 +149,7 @@
     // Back from a link (an entity card, «Даты урока»): the very spot that was being read, once the text is laid out.
     const backTo = router.direction === 'back' ? router.savedScroll() : null;
     st = (await courseState())[lesson.id];
+    shelfBooks = await db.books.toArray().catch(() => []);
     const s = await lessonSession(lesson.id);
     if (s) {
       shown = Math.min(s.shown, total);
@@ -204,7 +259,7 @@
     {#each paras as para, k (k)}
       {@html lessonHtml(para)}
       {#if figures[i]?.[k]?.length}<LessonFigures figs={figures[i]![k]!} onopen={openEntity} />{/if}
-      {#each sec.blocks ?? [] as b, n (n)}{#if (b.at ?? paras.length) === k + 1}<LessonBlock {b} />{/if}{/each}
+      {#each sec.blocks ?? [] as b, n (n)}{#if (b.at ?? paras.length) === k + 1}<LessonBlock {b} docProjectId={docProjectIdFor(sec, i, n)} lessonTitle={lesson?.title} />{/if}{/each}
     {/each}
   </div>
 {/snippet}
@@ -231,7 +286,7 @@
     <PageHeader title="Урок" back="/course" />
     <EmptyState title="Урок не найден" text="Возможно, он был в пакете, который сейчас выключен."><Button href="/course">К курсу</Button></EmptyState>
   {:else}
-    <PageHeader title={lesson.title} eyebrow="{period?.short ?? ''} · урок {lesson.order}" back="/course">
+    <PageHeader title={lesson.title} eyebrow="{period?.short ?? ''}{track !== 'core' ? ` · ${trackMeta.title}` : ''} · урок {lesson.order}" back="/course">
       {#snippet actions()}
         <div class="font-ctl" role="group" aria-label="Размер шрифта">
           <button type="button" class="fbtn" aria-label="Уменьшить шрифт" disabled={scaleIdx === 0} onclick={() => bumpScale(-1)}>А−</button>
@@ -248,6 +303,7 @@
           <div class="row meta">
             {#if lesson.minutes}<span class="row muted"><Clock size={15} /> {lesson.minutes} мин</span>{/if}
             <span class="row muted"><ListChecks size={15} /> {pluralN(lesson.quiz.length, WORDS.question)} в проверке</span>
+            {#if track !== 'core'}<Badge tone="neutral">{trackMeta.title}</Badge>{/if}
             {#if st?.done}<Badge tone="success">пройден</Badge>{/if}
           </div>
           {#if lesson.question}
@@ -276,6 +332,16 @@
             <div class="toc-body">
               {#if (blockSum && blockSum.total > 0) || lesson.literature?.length}
                 <div class="toc-jumps">
+                  {#if firstMapSec >= 0 && blockSum?.maps}
+                    <button type="button" class="tjump" onclick={() => jumpToSection(firstMapSec)}>
+                      <Compass size={13} /> {pluralN(blockSum.maps, WORDS.map)}
+                    </button>
+                  {/if}
+                  {#if firstDecisionSec >= 0 && blockSum?.decisions}
+                    <button type="button" class="tjump" onclick={() => jumpToSection(firstDecisionSec)}>
+                      <GitFork size={13} /> {pluralN(blockSum.decisions, WORDS.decision)}
+                    </button>
+                  {/if}
                   {#if firstDocSec >= 0 && blockSum?.documents}
                     <button type="button" class="tjump" onclick={() => jumpToSection(firstDocSec)}>
                       <ScrollText size={13} /> {pluralN(blockSum.documents, WORDS.document)}
@@ -300,18 +366,24 @@
               {/if}
               <ol class="toc-list">
                 {#each lesson.sections as sec, i (i)}
+                  {@const hasMap = sec.blocks?.some((b) => b.type === 'map')}
+                  {@const hasDec = sec.blocks?.some((b) => b.type === 'decision')}
                   {@const hasDoc = sec.blocks?.some((b) => b.type === 'document')}
                   {@const hasDeb = sec.blocks?.some((b) => b.type === 'debate')}
-                  {@const hasEssay = sec.blocks?.some((b) => b.type === 'argument' || b.type === 'essay')}
+                  {@const hasEssay = sec.blocks?.some((b) => b.type === 'argument' || b.type === 'essay-builder' || b.type === 'essay')}
+                  {@const hasCompare = sec.blocks?.some((b) => b.type === 'system' || b.type === 'source-compare')}
                   <li>
                     <button type="button" class="toc-item" class:opened={i < shown} onclick={() => jumpToSection(i)}>
-                      <span class="toc-n num">{i + 1}</span>
+                      <span class="toc-n num"><span class="cn-t">{i + 1}</span></span>
                       <span class="grow">{sec.title}</span>
-                      {#if hasDoc || hasDeb || hasEssay}
+                      {#if hasMap || hasDec || hasDoc || hasDeb || hasEssay || hasCompare}
                         <span class="toc-tags">
+                          {#if hasMap}<span>карта</span>{/if}
+                          {#if hasDec}<span>развилка</span>{/if}
                           {#if hasDoc}<span>док.</span>{/if}
                           {#if hasDeb}<span>спор</span>{/if}
                           {#if hasEssay}<span>эссе</span>{/if}
+                          {#if hasCompare}<span>разбор</span>{/if}
                         </span>
                       {/if}
                     </button>
@@ -396,9 +468,49 @@
               <p class="muted small">На эти работы можно ссылаться в эссе: фамилия с инициалами и название — как здесь.</p>
               <ul class="lit">
                 {#each lesson.literature as w (w.who + w.work)}
-                  <li><strong>{w.who}</strong> «{w.work}»{#if w.year} ({w.year}){/if}{#if w.note}<span class="muted"> — {w.note}</span>{/if}</li>
+                  {@const onShelf = matchShelfBook(w, shelfBooks)}
+                  <li>
+                    <strong>{w.who}</strong> «{w.work}»{#if w.year} ({w.year}){/if}{#if w.note}<span class="muted"> — {w.note}</span>{/if}
+                    {#if onShelf}
+                      <button type="button" class="shelf-chip" onclick={() => goPracticum(`/read/${onShelf.id}`)}>
+                        <BookOpen size={12} /> Читать в Библиотеке
+                      </button>
+                    {/if}
+                  </li>
                 {/each}
               </ul>
+            </section>
+          {/if}
+          {#if readingList.length}
+            <section class="sec" id="sec-reading">
+              <h2 class="h"><Library size={18} /> Что почитать из монографий</h2>
+              <p class="muted small">Книги и главы для углубления по этой теме. Если файл загружен в Библиотеку, он откроется прямо отсюда.</p>
+              <div class="read-cards">
+                {#each readingList as r (r.who + r.work)}
+                  <div class="read-card surface">
+                    <div class="rc-body">
+                      <strong>{#if r.who}{r.who} · {/if}«{r.work}»</strong>
+                      {#if r.chapters}<span class="rc-ch">{r.chapters}</span>{/if}
+                      <small class="muted">{r.why}</small>
+                    </div>
+                    {#if r.bookId}
+                      <button type="button" class="rc-open" onclick={() => goPracticum(`/read/${r.bookId}`)}>
+                        <BookOpen size={13} />
+                        <span>Читать{#if r.bookProgress && r.bookProgress > 0.01} · {Math.round(r.bookProgress * 100)}%{/if}</span>
+                        <ArrowRight size={13} />
+                      </button>
+                    {/if}
+                  </div>
+                {/each}
+              </div>
+              <div class="lib-acts">
+                <button type="button" class="lib-go" onclick={() => goPracticum('/library')}>
+                  <Library size={14} /> Открыть Библиотеку <ArrowRight size={14} />
+                </button>
+                <button type="button" class="lib-go ghost" onclick={() => goPracticum('/reading')}>
+                  <BookOpen size={14} /> Весь список книг
+                </button>
+              </div>
             </section>
           {/if}
         {/if}
@@ -421,7 +533,7 @@
               {/if}
               <li>
                 <span class="si"><ListChecks size={16} /></span>
-                <span class="grow">Проверка: {pluralN(lesson.quiz.length, WORDS.question)} без текста перед глазами; вернётся через 2, 7 и 21 день</span>
+                <span class="grow">Проверка: {pluralN(lesson.quiz.length, WORDS.question)}{personCount > 0 ? ' + личности урока' : ''} без текста перед глазами; вернётся через 2, 7 и 21 день</span>
               </li>
             </ol>
             {#if hasDates && !st?.dates}
@@ -431,6 +543,93 @@
               <Button full icon={ListChecks} onclick={check}>{st?.done ? 'Пройти проверку' : 'Начать проверку'}</Button>
             {/if}
           </Card>
+
+          {#if (blockSum?.documents ?? 0) > 0 || (blockSum?.debates ?? 0) > 0 || lessonMaps.length > 0 || hasLessonGames || isLastCoreInPeriod}
+            <section class="practicum surface" aria-label="Практикум урока">
+              <div class="pr-head">
+                <span class="eyebrow">Практикум урока</span>
+                <p class="muted small">Закрепите тему на картах, документах, спорах историков и играх — вернуться сюда можно кнопкой «← К уроку».</p>
+              </div>
+              <div class="pr-grid">
+                {#if lessonMaps.length > 0}
+                  <button type="button" class="pr-link" onclick={() => goPracticum(`/maps?lesson=${encodeURIComponent(lesson.id)}&mode=atlas`)}>
+                    <span class="pr-ico"><Compass size={16} /></span>
+                    <span class="pr-txt">
+                      <strong>Карты урока</strong>
+                      <small class="muted">{pluralN(lessonMaps.length, WORDS.map)} · {lessonMaps.slice(0, 2).map((m) => m.shortTitle).join(', ')}</small>
+                    </span>
+                    <ArrowRight size={15} class="pr-arr" />
+                  </button>
+                {/if}
+                {#if (blockSum?.documents ?? 0) > 0}
+                  <button type="button" class="pr-link" onclick={() => goPracticum(`/course/projects?lesson=${encodeURIComponent(lesson.id)}`)}>
+                    <span class="pr-ico"><ScrollText size={16} /></span>
+                    <span class="pr-txt">
+                      <strong>Документы урока</strong>
+                      <small class="muted">{pluralN(blockSum?.documents ?? 0, WORDS.document)} · формат ВсОШ (50 б.)</small>
+                    </span>
+                    <ArrowRight size={15} class="pr-arr" />
+                  </button>
+                {/if}
+                {#if (blockSum?.debates ?? 0) > 0}
+                  <button type="button" class="pr-link" onclick={() => goPracticum(`/course/debates?period=${encodeURIComponent(lesson.period)}`)}>
+                    <span class="pr-ico"><Scale size={16} /></span>
+                    <span class="pr-txt">
+                      <strong>Споры историков эпохи</strong>
+                      <small class="muted">Историография и аргументы для эссе</small>
+                    </span>
+                    <ArrowRight size={15} class="pr-arr" />
+                  </button>
+                {/if}
+                <button type="button" class="pr-link" onclick={() => goPracticum('/cards')}>
+                  <span class="pr-ico"><Layers size={16} /></span>
+                  <span class="pr-txt">
+                    <strong>Карточки на повторение</strong>
+                    <small class="muted">Даты и термины по интервалам FSRS</small>
+                  </span>
+                  <ArrowRight size={15} class="pr-arr" />
+                </button>
+                {#if isLastCoreInPeriod && period}
+                  <button type="button" class="pr-link exam" onclick={() => goPracticum(`/course/exam/${lesson.period}`)}>
+                    <span class="pr-ico"><Award size={16} /></span>
+                    <span class="pr-txt">
+                      <strong>Рубежный зачёт: {period.short}</strong>
+                      <small class="muted">Свежие вопросы без повторов · можно пропустить</small>
+                    </span>
+                    <ArrowRight size={15} class="pr-arr" />
+                  </button>
+                {/if}
+              </div>
+
+              {#if hasLessonGames}
+                <div class="pr-games">
+                  <span class="eyebrow pr-games-lbl">Закрепить урок в играх</span>
+                  <div class="pr-games-grid">
+                    {#if lessonGames.chronology >= GAME_MIN.chronology}
+                      <button type="button" class="gpill" onclick={() => goPracticum(`/games/chronology?lesson=${encodeURIComponent(lesson.id)}`)}>
+                        <Swords size={14} /> <span>Хронология</span>
+                      </button>
+                    {/if}
+                    {#if lessonGames.sniper >= GAME_MIN.sniper}
+                      <button type="button" class="gpill" onclick={() => goPracticum(`/games/sniper?lesson=${encodeURIComponent(lesson.id)}`)}>
+                        <Crosshair size={14} /> <span>Год-снайпер</span>
+                      </button>
+                    {/if}
+                    {#if lessonGames.whoami >= GAME_MIN.whoami}
+                      <button type="button" class="gpill" onclick={() => goPracticum(`/games/whoami?lesson=${encodeURIComponent(lesson.id)}`)}>
+                        <UserSearch size={14} /> <span>Кто я?</span>
+                      </button>
+                    {/if}
+                    {#if lessonGames.reign >= GAME_MIN.reign}
+                      <button type="button" class="gpill" onclick={() => goPracticum(`/games/reign?lesson=${encodeURIComponent(lesson.id)}`)}>
+                        <Crown size={14} /> <span>При ком?</span>
+                      </button>
+                    {/if}
+                  </div>
+                </div>
+              {/if}
+            </section>
+          {/if}
           </div>
         {/if}
 
@@ -462,34 +661,65 @@
   .fbtn { border: 0; background: none; padding: 6px 9px; font-family: var(--font-read); font-size: var(--text-xs); font-weight: 700; color: var(--ink-2); cursor: pointer; line-height: 1; }
   .fbtn:first-child { border-right: 1px solid var(--line); }
   .fbtn:disabled { opacity: 0.35; cursor: default; }
-  .bar { position: sticky; top: calc(var(--safe-top) + var(--header-h) + var(--sp-3)); z-index: 10; padding: 4px 0 6px; background: var(--bg); }
+  .bar {
+    position: sticky;
+    top: calc(var(--safe-top) + var(--header-h) + var(--sp-4) + var(--winter-top-pad, 0px));
+    z-index: 15;
+    margin: 0 calc(-1 * var(--page-x));
+    padding: 5px var(--page-x) 7px;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(18px) saturate(1.3);
+    -webkit-backdrop-filter: blur(18px) saturate(1.3);
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 42%, transparent);
+  }
   .body { display: flex; flex-direction: column; gap: var(--sp-4); padding-bottom: var(--sp-6); }
   .read { display: flex; flex-direction: column; gap: var(--sp-4); }
   .read[hidden] { display: none; }
-  .final { scroll-margin-top: 84px; }
+  .final { scroll-margin-top: 96px; }
   .was { margin: 0 0 var(--sp-2); font-size: var(--text-sm); font-weight: 650; color: var(--danger); }
   .was.ok { color: var(--success); }
   .meta { gap: var(--sp-3); flex-wrap: wrap; font-size: var(--text-xs); }
   .meta .row { gap: 4px; }
   .goals-t { display: flex; align-items: center; gap: 6px; font-weight: 700; margin: var(--sp-3) 0 var(--sp-1); color: var(--c); }
-  .goals, .sum { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; line-height: 1.45; }
-  .small { font-size: var(--text-sm); line-height: 1.45; }
+  .goals, .sum { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; line-height: 1.48; }
+  .small { font-size: var(--text-sm); line-height: 1.48; }
   .acts { gap: var(--sp-2); flex-wrap: wrap; margin-top: var(--sp-2); }
-  .h { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: var(--text-xl); margin: 0 0 var(--sp-2); }
-  .n { display: inline-grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 50%; background: var(--c); color: #fff; font-size: var(--text-sm); }
-  .sec { scroll-margin-top: 84px; }
-  .text { font-family: var(--font-read); font-size: calc(var(--text-md, 1.05rem) * var(--lesson-scale, 1)); line-height: 1.65; color: var(--ink); }
-  .text :global(p) { margin: 0 0 0.85em; }
+  .h { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: var(--text-xl); margin: 0 0 var(--sp-3); }
+  .n {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    flex: none;
+    border-radius: 50%;
+    padding: 0;
+    line-height: 1;
+    letter-spacing: 0;
+    text-indent: 0;
+    text-align: center;
+    background: var(--c);
+    color: #fff;
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 700;
+    font-variant-numeric: lining-nums proportional-nums;
+    font-feature-settings: normal;
+    contain: layout paint;
+  }
+  .sec { scroll-margin-top: 96px; }
+  .text { font-family: var(--font-read); font-size: calc(var(--text-md, 1.05rem) * var(--lesson-scale, 1)); line-height: 1.68; color: var(--ink); }
+  .text :global(p) { margin: 0 0 0.9em; }
   .lesson :global(.ref) { display: inline; padding: 0 2px; margin: 0; border: 0; background: none; font: inherit; color: var(--c); text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; cursor: pointer; }
-  .check, .warm .ask { margin-top: var(--sp-3); padding: var(--sp-3); border-radius: var(--r-md); border: 1px dashed color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 5%, var(--surface)); }
+  .check, .warm .ask { margin-top: var(--sp-3); padding: var(--sp-4); border-radius: var(--r-lg); border: 1px solid color-mix(in srgb, var(--c) 28%, var(--line)); background: color-mix(in srgb, var(--c) 4%, var(--surface)); }
   .check .eyebrow { color: var(--c); }
-  .ask-q { font-weight: 650; margin: 4px 0 var(--sp-2); line-height: 1.4; }
+  .ask-q { font-weight: 650; margin: 4px 0 var(--sp-2); line-height: 1.42; }
   .exp { margin-top: var(--sp-2); font-size: var(--text-sm); color: var(--ink-2); }
-  blockquote { margin: 0 0 var(--sp-2); padding: var(--sp-2) var(--sp-3); border-left: 3px solid var(--c); font-family: var(--font-read); font-size: var(--text-sm); color: var(--ink-2); }
-  .cq { margin: var(--sp-3) 0 0; padding: var(--sp-2) var(--sp-3); border-radius: var(--r-md); border-left: 4px solid var(--c); background: color-mix(in srgb, var(--c) 7%, var(--surface)); }
+  blockquote { margin: 0 0 var(--sp-2); padding: 12px 14px; border-radius: var(--r-md); border: 1px solid color-mix(in srgb, var(--c) 20%, var(--line)); background: var(--surface-2); font-family: var(--font-read); font-size: var(--text-sm); color: var(--ink-2); }
+  .cq { margin: var(--sp-3) 0 0; padding: 13px 15px; border-radius: var(--r-md); border: 1px solid color-mix(in srgb, var(--c) 24%, var(--line)); background: color-mix(in srgb, var(--c) 6%, var(--surface)); }
   .cq .eyebrow { display: inline-flex; align-items: center; gap: 5px; color: var(--c); }
-  .cq p { margin: 4px 0 0; font-family: var(--font-read); font-size: var(--text-md, 1.05rem); font-weight: 600; line-height: 1.4; }
-  .lit { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; font-size: var(--text-sm); line-height: 1.45; }
+  .cq p { margin: 5px 0 0; font-family: var(--font-read); font-size: var(--text-md, 1.05rem); font-weight: 600; line-height: 1.44; }
+  .lit { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; font-size: var(--text-sm); line-height: 1.48; }
   .views { --gap: var(--sp-2); }
   .view { display: flex; flex-direction: column; gap: 4px; padding: var(--sp-3); border-radius: var(--r-md); font-size: var(--text-sm); line-height: 1.5; }
   .who { font-weight: 700; text-align: left; }
@@ -497,7 +727,26 @@
   .skip { align-self: center; margin-top: 4px; padding: 4px; border: 0; background: none; color: var(--ink-3); font: inherit; font-size: var(--text-xs); cursor: pointer; }
   .steps { list-style: none; margin: var(--sp-2) 0 var(--sp-3); padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: var(--text-sm); line-height: 1.4; }
   .steps li { display: flex; gap: 8px; align-items: flex-start; }
-  .si { display: grid; place-items: center; width: 24px; height: 24px; flex: none; border-radius: 50%; background: var(--surface); color: var(--c); }
+  .si {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex: none;
+    border-radius: 50%;
+    padding: 0;
+    line-height: 1;
+    letter-spacing: 0;
+    text-indent: 0;
+    text-align: center;
+    font-family: var(--font-ui);
+    font-variant-numeric: lining-nums proportional-nums;
+    font-feature-settings: normal;
+    contain: layout paint;
+    background: var(--surface);
+    color: var(--c);
+  }
   .steps li.done .si { background: var(--success); color: #fff; }
   .lnk { padding: 0; border: 0; background: none; color: var(--c); font: inherit; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .reread { padding: var(--sp-3); border-radius: var(--r-md); background: var(--surface); }
@@ -555,10 +804,20 @@
     height: 22px;
     flex: none;
     border-radius: 50%;
-    display: grid;
-    place-items: center;
-    font-size: var(--text-xs);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 1;
+    letter-spacing: 0;
+    text-indent: 0;
+    text-align: center;
+    font-family: var(--font-ui);
+    font-size: 12px;
     font-weight: 700;
+    font-variant-numeric: lining-nums proportional-nums;
+    font-feature-settings: normal;
+    contain: layout paint;
     background: var(--surface-2);
     color: var(--ink-3);
   }
@@ -577,4 +836,139 @@
   .lnav.next { text-align: right; align-items: flex-end; }
   .lnav-dir { display: inline-flex; align-items: center; gap: 4px; color: var(--ink-3); font-weight: 600; }
   .lnav strong { font-size: var(--text-sm); line-height: 1.3; }
+  .final { display: flex; flex-direction: column; gap: var(--sp-3); }
+  .practicum { padding: var(--sp-3) var(--sp-4); border-radius: var(--r-lg); display: flex; flex-direction: column; gap: var(--sp-2); }
+  .pr-head { display: flex; flex-direction: column; gap: 2px; }
+  .pr-head p { margin: 0; }
+  .pr-grid { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
+  .pr-link {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    width: 100%;
+    text-align: left;
+    font: inherit;
+    padding: var(--sp-2) var(--sp-3);
+    border-radius: var(--r-md);
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color var(--dur-1) ease, background var(--dur-1) ease;
+  }
+  .pr-link:hover { border-color: color-mix(in srgb, var(--c) 50%, var(--line)); }
+  .pr-link.exam {
+    border-color: color-mix(in srgb, var(--c) 45%, var(--line));
+    background: color-mix(in srgb, var(--c) 7%, var(--surface));
+  }
+  .pr-ico {
+    width: 32px;
+    height: 32px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: var(--r-sm);
+    background: color-mix(in srgb, var(--c) 12%, var(--surface));
+    color: var(--c);
+  }
+  .pr-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+  .pr-txt strong { font-size: var(--text-sm); line-height: 1.25; }
+  .pr-txt small { font-size: var(--text-xs); line-height: 1.3; }
+  .pr-link :global(.pr-arr) { color: var(--ink-3); flex: none; }
+  .pr-games {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: var(--sp-2);
+    border-top: 1px solid var(--line);
+  }
+  .pr-games-lbl { font-size: 10.5px; }
+  .pr-games-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .gpill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 10px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--text-xs);
+    font-weight: 650;
+    cursor: pointer;
+    transition: border-color var(--dur-1) ease, background var(--dur-1) ease;
+  }
+  .gpill:hover { border-color: color-mix(in srgb, var(--c) 50%, var(--line)); background: color-mix(in srgb, var(--c) 6%, var(--surface)); }
+  .gpill :global(svg) { color: var(--c); flex: none; }
+  .shelf-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 6px;
+    padding: 2px 8px;
+    border-radius: var(--r-full);
+    border: 1px solid color-mix(in srgb, var(--c) 45%, var(--line));
+    background: color-mix(in srgb, var(--c) 10%, var(--surface));
+    color: var(--c);
+    font: inherit;
+    font-size: var(--text-2xs);
+    font-weight: 650;
+    cursor: pointer;
+    vertical-align: middle;
+  }
+  .read-cards { display: flex; flex-direction: column; gap: 8px; margin-top: var(--sp-2); }
+  .read-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 11px 13px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--line);
+  }
+  .rc-body { display: flex; flex-direction: column; gap: 3px; }
+  .rc-body strong { font-size: var(--text-sm); line-height: 1.3; }
+  .rc-ch {
+    align-self: flex-start;
+    font-size: var(--text-2xs);
+    font-weight: 650;
+    color: var(--c);
+    padding: 2px 7px;
+    border-radius: var(--r-full);
+    background: color-mix(in srgb, var(--c) 10%, var(--surface));
+  }
+  .rc-body small { font-size: var(--text-xs); line-height: 1.4; }
+  .rc-open {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: var(--r-full);
+    border: 1px solid color-mix(in srgb, var(--c) 45%, var(--line));
+    background: color-mix(in srgb, var(--c) 11%, var(--surface));
+    color: var(--c);
+    font: inherit;
+    font-size: var(--text-xs);
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .lib-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--sp-2); }
+  .lib-go {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: var(--r-full);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--c);
+    font: inherit;
+    font-size: var(--text-xs);
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .lib-go.ghost { color: var(--ink-2); }
 </style>

@@ -21,6 +21,8 @@ export interface LessonBlockSummary {
   debates: number;
   essays: number;
   arguments: number;
+  maps: number;
+  decisions: number;
   total: number;
 }
 
@@ -64,6 +66,8 @@ export function lessonBlockSummary(lesson: Pick<LessonItem, 'sections'>): Lesson
   let debates = 0;
   let essays = 0;
   let args = 0;
+  let maps = 0;
+  let decisions = 0;
   let total = 0;
   for (const sec of lesson.sections) {
     for (const b of sec.blocks ?? []) {
@@ -71,10 +75,12 @@ export function lessonBlockSummary(lesson: Pick<LessonItem, 'sections'>): Lesson
       if (b.type === 'document') documents++;
       else if (b.type === 'debate') debates++;
       else if (b.type === 'essay') essays++;
-      else if (b.type === 'argument') args++;
+      else if (b.type === 'argument' || b.type === 'essay-builder') args++;
+      else if (b.type === 'map') maps++;
+      else if (b.type === 'decision') decisions++;
     }
   }
-  return { documents, debates, essays, arguments: args, total };
+  return { documents, debates, essays, arguments: args, maps, decisions, total };
 }
 
 export function courseStats(

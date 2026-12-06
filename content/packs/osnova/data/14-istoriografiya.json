@@ -32,7 +32,6 @@
       "wiki": "Миллер, Герхард Фридрих",
       "image": "images/persons/p-miller.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Герхард Фридрих Миллер (Мюллер), русско-немецкий историограф, естествоиспытатель и путешественник. Действительный член Императорской Академии наук и художеств в Санкт-Петербурге",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Gerhard_Friedrich_M%C3%BCller_01.jpg"
@@ -70,9 +69,7 @@
       "wiki": "Шлёцер, Август Людвиг",
       "image": "images/persons/p-shletser.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1779",
-        "about": "Изображение: Август Шлёцер",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:August_Ludwig_Schl%C3%B6zer.jpg"
       }
@@ -109,7 +106,6 @@
       "imageInfo": {
         "author": "Василий Григорьевич Перов",
         "date": "1872 (по ст. ст.)",
-        "about": "Изображение: Михаил Погодин",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Michail_Pogodin.jpg"
       }
@@ -144,7 +140,6 @@
       "wiki": "Соловьёв, Сергей Михайлович",
       "image": "images/persons/p-solovev-sergey.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Соловьёв, Сергей Михайлович (историк) (1820-1879)",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Sergey_Solovyov.jpg"
@@ -216,7 +211,6 @@
       "wiki": "Костомаров, Николай Иванович",
       "image": "images/persons/p-kostomarov.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Никола́й Ива́нович Костома́ров",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Kostomarov_7.jpg"
@@ -253,7 +247,6 @@
       "image": "images/persons/p-klyuchevskiy.webp",
       "imageInfo": {
         "author": "Матэ, Василий Васильевич",
-        "about": "Изображение: Василий Ключевский",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Vasily_Klyuchevsky_2.jpg"
       }
@@ -326,9 +319,7 @@
       "wiki": "Покровский, Михаил Николаевич",
       "image": "images/persons/p-pokrovskiy.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1930",
-        "about": "Изображение: Михаил Покровский",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Pokrovsky_1930.jpg"
       }
@@ -365,8 +356,6 @@
       "image": "images/persons/p-melgunov.webp",
       "imageInfo": {
         "title": "Мельгунов С П",
-        "author": "Неизвестный автор",
-        "about": "Изображение: Сергей Мельгунов",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B5%D0%BB%D1%8C%D0%B3%D1%83%D0%BD%D0%BE%D0%B2_%D0%A1_%D0%9F.gif"
       }
@@ -401,9 +390,7 @@
       "wiki": "Вернадский, Георгий Владимирович",
       "image": "images/persons/p-vernadskiy-georgiy.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1909",
-        "about": "Изображение: Георгий Вернадский",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:George_Vernandsky_1909.jpg"
       }
@@ -440,7 +427,6 @@
       "image": "images/persons/p-gumilev.webp",
       "imageInfo": {
         "title": "ЛевГумилёв1934",
-        "author": "Неизвестный автор",
         "date": "1934",
         "about": "Лев Николаевич Гумилёв в 1934 году",
         "license": "Общественное достояние",
@@ -545,7 +531,6 @@
       "wiki": "Веселовский, Степан Борисович",
       "image": "images/persons/p-veselovskiy.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Степан Борисович Веселовский — российский историк, археограф, академик АН СССР",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Veselovskiy_SB.jpg"
@@ -638,7 +623,6 @@
       "wiki": "Тарле, Евгений Викторович",
       "image": "images/persons/p-tarle.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1903",
         "about": "Фотопортрет Е. В. Тарле с группового снимка выпуска Курсов Лесгафта 1903 года",
         "license": "Общественное достояние",
@@ -676,7 +660,6 @@
       "image": "images/persons/p-milov.webp",
       "imageInfo": {
         "date": "2004",
-        "about": "ru:Милов, Леонид Васильевич",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:L.V.Milov.jpg"
       }
@@ -709,10 +692,8 @@
       "wiki": "Миронов, Борис Николаевич",
       "image": "images/persons/p-mironov-boris.webp",
       "imageInfo": {
-        "title": "Профессор Миронов Б.Н. в библиотеке Германского исторического института. Здание ИНИОН РАН. 29.11.2011",
-        "author": "Бабкинъ Михаилъ",
+        "title": "Б. Н. Миронов",
         "date": "2011",
-        "about": "Изображение: Борис Миронов",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D1%80%D0%BE%D1%84%D0%B5%D1%81%D1%81%D0%BE%D1%80_%D0%9C%D0%B8%D1%80%D0%BE%D0%BD%D0%BE%D0%B2_%D0%91.%D0%9D._%D0%B2_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B5_%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%B8%D0%BD%D1%81%D1%82%D0%B8%D1%82%D1%83%D1%82%D0%B0._%D0%97%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5_%D0%98%D0%9D%D0%98%D0%9E%D0%9D_%D0%A0%D0%90%D0%9D._29.11.2011.jpg"
       }
@@ -748,7 +729,6 @@
       "image": "images/persons/p-payps.webp",
       "imageInfo": {
         "date": "2004",
-        "about": "Изображение: Ричард Пайпс",
         "license": "CC BY 2.5",
         "source": "https://commons.wikimedia.org/wiki/File:Richard_Pipes_2004.JPG"
       }
@@ -786,7 +766,6 @@
       "image": "images/persons/p-konkvest.webp",
       "imageInfo": {
         "date": "1987",
-        "about": "Изображение: Роберт Конквест",
         "license": "CC0",
         "source": "https://commons.wikimedia.org/wiki/File:Robert_Conquest_(cropped).jpg"
       }

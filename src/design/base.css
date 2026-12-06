@@ -107,6 +107,22 @@ input, textarea, select {
 .num {
   font-variant-numeric: tabular-nums;
 }
+/* Sub-pixel optical centering for digits and Roman numerals inside circular badges (Blink/Android WebView). */
+.cn-t,
+.cn-sm,
+.cn-roman {
+  display: block;
+  line-height: 1;
+}
+.cn-t {
+  transform: translateY(0.035em);
+}
+.cn-sm {
+  transform: translateY(-0.03em);
+}
+.cn-roman {
+  transform: translateY(0.11em);
+}
 .clamp-2 {
   display: -webkit-box;
   -webkit-line-clamp: 2;

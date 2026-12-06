@@ -140,15 +140,19 @@
     width: 110px;
     height: 110px;
     border-radius: 50%;
-    display: grid;
-    place-content: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 0 0;
     background: radial-gradient(circle at 35% 30%, #f6dc98, #b0822f 70%);
     border: 3px double #7a561a;
     color: #3d2a08;
     box-shadow: 0 8px 24px rgba(120, 80, 20, 0.4);
+    text-align: center;
   }
-  .rank-seal .cls { font-family: var(--font-display); font-weight: 700; font-size: 38px; line-height: 1; }
-  .rank-seal .eyebrow { color: #5a3f0d; }
+  .rank-seal .cls { font-family: var(--font-display); font-weight: 700; font-size: 38px; line-height: 1; letter-spacing: 0; }
+  .rank-seal .eyebrow { color: #5a3f0d; padding-left: 0.14em; }
   .confirm-title { font-size: var(--text-xl); }
   .actions { justify-content: flex-end; margin-top: var(--sp-2); }
 </style>

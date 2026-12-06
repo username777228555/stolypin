@@ -7,6 +7,13 @@ export type ThemePref = 'system' | 'light' | 'dark';
 export type Accent = 'crimson' | 'malachite' | 'cobalt' | 'gold';
 export type ReaderTheme = 'paper' | 'sepia' | 'night' | 'contrast';
 export type ReaderFont = 'literata' | 'old' | 'sans';
+export type OlympiadTrack = 'vsosh' | 'list' | 'deep';
+
+export interface OlympiadGoal {
+  kind: OlympiadTrack;
+  /** Target olympiad date in YYYY-MM-DD (optional). */
+  date?: string;
+}
 
 export interface Settings {
   theme: ThemePref;
@@ -30,6 +37,8 @@ export interface Settings {
   remindStreak: boolean;
   /** Помощь Василия (ИИ): разрешена проверка ответов через сервер приложения (core/ai.svelte.ts). */
   ai: boolean;
+  /** Персональный олимпиадный маршрут: цель (ВсОШ / перечневые / углублённо) и целевая дата. */
+  olympiad: OlympiadGoal | null;
   packs: Record<string, boolean>;
   reader: {
     fontSize: number;
@@ -57,6 +66,7 @@ const DEFAULTS: Settings = {
   remindAsked: false,
   remindStreak: true,
   ai: false,
+  olympiad: null,
   packs: {},
   reader: { fontSize: 108, lineHeight: 1.55, theme: 'paper', font: 'literata', justify: true, flow: 'paginated' },
 };

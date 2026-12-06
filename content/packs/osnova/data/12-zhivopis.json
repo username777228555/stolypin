@@ -18,7 +18,6 @@
       "importance": 2,
       "image": "images/culture/c-zvenigorodskiy-chin.webp",
       "imageInfo": {
-        "date": "2014",
         "about": "Звенигородский чин (Третьяковская галерея)",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Zvenigorodskiy_chin_(Tretyakov_gallery)_-_by_shakko_01.JPG"
@@ -68,8 +67,6 @@
       "image": "images/culture/c-tserkov-voinstvuyushchaya.webp",
       "imageInfo": {
         "title": "Благословенно воинство Небесного Царя",
-        "author": "Неизвестный автор",
-        "about": "Изображение: Икона «Благословенно воинство Небесного Царя» («Церковь воинствующая»)",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Blessed_Be_the_Host_of_the_King_of_Heaven%E2%80%A6_-_Google_Art_Project.jpg"
       },
@@ -95,7 +92,6 @@
         "title": "Владимир и Рогнеда",
         "author": "Антон Павлович Лосенко",
         "date": "1770",
-        "about": "Изображение: «Владимир и Рогнеда»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Anton_Losenko_-_Vladimir_and_Rogneda_-_Google_Art_Project.jpg"
       }
@@ -142,7 +138,7 @@
       "imageInfo": {
         "author": "Матвеев, Андрей Матвеевич",
         "date": "1729",
-        "about": "Вскоре по возвращении из-за границы Матвеев женился на дочери кузнечного мастера Канцелярии от строений Ирине Степановне Антроповой, двоюродной сестре своего ученика Алексея Антропова. В это время ему было двадцать семь лет, а ей —…",
+        "about": "Вскоре по возвращении из-за границы Матвеев женился на дочери кузнечного мастера Канцелярии от строений Ирине Степановне Антроповой, двоюродной сестре своего ученика Алексея Антропова.",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Andrei_Matveev_-_Selfportrait_with_wife.jpg"
       }
@@ -166,7 +162,6 @@
       "imageInfo": {
         "author": "Фёдор Степанович Рокотов",
         "date": "1772",
-        "about": "Изображение: «Портрет А. П. Струйской»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Fedor_Rokotov_-_%D0%9F%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82_%D0%90.%D0%9F.%D0%A1%D1%82%D1%80%D1%83%D0%B9%D1%81%D0%BA%D0%BE%D0%B9_-_Google_Art_Project.jpg"
       }
@@ -216,7 +211,6 @@
         "title": "Портрет Екатерины Хрущевой и княжны Екатерины Хованской",
         "author": "Дмитрий Григорьевич Левицкий",
         "date": "1773",
-        "about": "Изображение: Портреты смолянок",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Dmitry_Levitsky_-_Portrait_of_Ekaterina_Khruschova_and_Ekaterina_Khovanskaya_-_Google_Art_Project.jpg"
       }
@@ -239,7 +233,6 @@
       "imageInfo": {
         "author": "Владимир Лукич Боровиковский",
         "date": "1797",
-        "about": "Изображение: «Портрет М. И. Лопухиной»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Vladimir_Borovikovskiy_-_%D0%9F%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82_%D0%9C.%D0%98.%D0%9B%D0%BE%D0%BF%D1%83%D1%85%D0%B8%D0%BD%D0%BE%D0%B9_-_Google_Art_Project.jpg"
       },
@@ -263,7 +256,6 @@
       "imageInfo": {
         "author": "Владимир Лукич Боровиковский",
         "date": "1794",
-        "about": "Изображение: «Екатерина II на прогулке в Царскосельском парке»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Catherine_II_walking_by_V.Borovikovskiy_(1794,_Tretyakov_gallery).jpg"
       },
@@ -289,7 +281,6 @@
         "title": "Портрет Александра Сергеевича Пушкина (1799—1837)",
         "author": "Орест Адамович Кипренский",
         "date": "1827",
-        "about": "Изображение: «Портрет А. С. Пушкина» Кипренского",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Orest_Kiprensky_-_%D0%9F%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82_%D0%BF%D0%BE%D1%8D%D1%82%D0%B0_%D0%90.%D0%A1.%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%D0%B0_-_Google_Art_Project.jpg"
       }
@@ -314,7 +305,6 @@
         "title": "Портрет лейб-гусарского полковника Е.В.Давыдова",
         "author": "Орест Адамович Кипренский",
         "date": "1809",
-        "about": "Изображение: «Портрет Е. В. Давыдова»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Orest_Kiprensky_-_Portrait_of_Life_Guard_Colonel_Yevgraf_Davydov_-_Google_Art_Project.jpg"
       }
@@ -337,7 +327,6 @@
       "imageInfo": {
         "author": "Василий Андреевич Тропинин",
         "date": "1823",
-        "about": "Изображение: «Кружевница»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Tropinin_lacemaker.jpg"
       },
@@ -361,7 +350,6 @@
       "imageInfo": {
         "author": "Алексей Гаврилович Венецианов",
         "date": "первая половина 1820-х",
-        "about": "Изображение: «На пашне. Весна»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Aleksey_Venetsianov_-_%D0%9D%D0%B0_%D0%BF%D0%B0%D1%88%D0%BD%D0%B5._%D0%92%D0%B5%D1%81%D0%BD%D0%B0_-_Google_Art_ProjectFXD.jpg"
       },
@@ -386,7 +374,6 @@
       "imageInfo": {
         "author": "Карл Павлович Брюллов",
         "date": "1832",
-        "about": "Изображение: «Всадница»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Karl_Bryullov_(Bryullo)_-_%D0%92%D1%81%D0%B0%D0%B4%D0%BD%D0%B8%D1%86%D0%B0_-_Google_Art_Project.jpg"
       }
@@ -409,7 +396,6 @@
       "imageInfo": {
         "author": "Павел Андреевич Федотов",
         "date": "1848",
-        "about": "Изображение: «Сватовство майора»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Pavel_Fedotov_-_%D0%A1%D0%B2%D0%B0%D1%82%D0%BE%D0%B2%D1%81%D1%82%D0%B2%D0%BE_%D0%BC%D0%B0%D0%B9%D0%BE%D1%80%D0%B0_-_Google_Art_Project.jpg"
       },
@@ -433,7 +419,6 @@
       "imageInfo": {
         "title": "Девятый вал",
         "date": "1850",
-        "about": "Изображение: «Девятый вал»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Hovhannes_Aivazovsky_-_The_Ninth_Wave_-_Google_Art_Project.jpg"
       },
@@ -483,7 +468,6 @@
         "title": "Тройка. Ученики-мастеровые везут воду",
         "author": "Василий Григорьевич Перов",
         "date": "1866",
-        "about": "Изображение: «Тройка. Ученики мастеровые везут воду»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%A2%D1%80%D0%BE%D0%B9%D0%BA%D0%B0_-_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D0%B8%D0%B9_%D0%93%D1%80%D0%B8%D0%B3%D0%BE%D1%80%D1%8C%D0%B5%D0%B2%D0%B8%D1%87_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2_(1866).jpg"
       }
@@ -507,7 +491,6 @@
         "title": "Грачи прилетели",
         "author": "Алексей Кондратьевич Саврасов",
         "date": "1871",
-        "about": "Изображение: «Грачи прилетели»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:RooksBackOfSavrasov.jpg"
       },
@@ -531,7 +514,6 @@
       "imageInfo": {
         "author": "Иван Иванович Шишкин / Константин Аполлонович Савицкий",
         "date": "1889",
-        "about": "Изображение: «Утро в сосновом лесу»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Shishkin,_Ivan_-_Morning_in_a_Pine_Forest.jpg"
       },
@@ -555,7 +537,6 @@
       "imageInfo": {
         "author": "Иван Николаевич Крамской",
         "date": "1883",
-        "about": "Изображение: «Неизвестная»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Kramskoy_Portrait_of_a_Woman.jpg"
       },
@@ -580,7 +561,6 @@
       "imageInfo": {
         "author": "Иван Николаевич Крамской",
         "date": "1872",
-        "about": "Изображение: «Христос в пустыне»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Christ_in_the_Wilderness_-_Ivan_Kramskoy_-_Google_Cultural_Institute.jpg"
       }
@@ -628,7 +608,6 @@
       "imageInfo": {
         "author": "Илья Ефимович Репин",
         "date": "(1870 - 1873)",
-        "about": "Изображение: «Бурлаки на Волге»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Ilya_Repin_-_Barge_Haulers_on_the_Volga_-_Google_Art_Project.jpg"
       },
@@ -652,7 +631,6 @@
       "imageInfo": {
         "author": "Илья Ефимович Репин",
         "date": "1885",
-        "about": "Изображение: «Иван Грозный и сын его Иван 16 ноября 1581 года»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Iv%C3%A1n_el_Terrible_y_su_hijo,_por_Ili%C3%A1_Repin.jpg"
       },
@@ -676,7 +654,6 @@
       "image": "images/culture/c-krestnyy-khod-kursk.webp",
       "imageInfo": {
         "author": "Илья Ефимович Репин",
-        "about": "Изображение: «Крестный ход в Курской губернии»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Ilya_Repin_-_%D0%9A%D1%80%D0%B5%D1%81%D1%82%D0%BD%D1%8B%D0%B9_%D1%85%D0%BE%D0%B4_%D0%B2_%D0%9A%D1%83%D1%80%D1%81%D0%BA%D0%BE%D0%B9_%D0%B3%D1%83%D0%B1%D0%B5%D1%80%D0%BD%D0%B8%D0%B8_-_Google_Art_Project.jpg"
       },
@@ -701,7 +678,6 @@
       "imageInfo": {
         "author": "Илья Ефимович Репин",
         "date": "Неизвестная дата",
-        "about": "Изображение: «Запорожцы пишут письмо турецкому султану»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Ilja_Jefimowitsch_Repin_-_Reply_of_the_Zaporozhian_Cossacks_-_Yorck.jpg"
       },
@@ -725,7 +701,7 @@
       "image": "images/culture/c-ne-zhdali.webp",
       "imageInfo": {
         "author": "Илья Ефимович Репин",
-        "about": "Замысел картины возник на подъёме, связанном с завершением «Крестного хода». Здесь всё взято в упор; автор явно присутствует где-то рядом, наблюдает, слушает, спорит. Мы находим его справа на переднем плане по характерной голове, знакомой…",
+        "about": "Замысел картины возник на подъёме, связанном с завершением «Крестного хода». Здесь всё взято в упор; автор явно присутствует где-то рядом, наблюдает, слушает, спорит.",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Ilya_Repin_Unexpected_visitors.jpg"
       },
@@ -750,7 +726,6 @@
         "title": "Торжественное заседание Государственного совета 7 мая 1901 года в день столетнего юбилея со дня его учреждения",
         "author": "Илья Ефимович Репин",
         "date": "1903",
-        "about": "Изображение: «Торжественное заседание Государственного совета 7 мая 1901 года»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Ilya_Repin_-_Ceremonial_Sitting_of_the_State_Council_on_7_May_1901_Marking_the_Centenary_of_its_Foundation_-_Google_Art_Project.jpg"
       },
@@ -775,7 +750,6 @@
         "title": "Утро стрелецкой казни",
         "author": "Василий Иванович Суриков",
         "date": "1881",
-        "about": "Изображение: «Утро стрелецкой казни»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Surikov_streltsi.jpg"
       },
@@ -797,10 +771,9 @@
       "importance": 2,
       "image": "images/culture/c-menshikov-v-berezove.webp",
       "imageInfo": {
-        "title": "Картина «Меншиков в Берёзово». Художник В.И. Суриков (1888), Третьяковская галерея, Москва",
+        "title": "Меншиков в Берёзове",
         "author": "Василий Иванович Суриков",
         "date": "1888",
-        "about": "Изображение: «Меншиков в Берёзове»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:SurikovMenshikovBerezovo.jpg"
       },
@@ -872,7 +845,6 @@
         "title": "Переход Суворова через Альпы в 1799 году",
         "author": "Василий Иванович Суриков",
         "date": "1899",
-        "about": "Изображение: «Переход Суворова через Альпы»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Vasily_Surikov_-_Suvorov_Crossing_the_Alps_in_1799_-_Google_Art_Project.jpg"
       },
@@ -897,7 +869,6 @@
         "title": "Взятие снежного городка",
         "author": "Василий Иванович Суриков",
         "date": "1891",
-        "about": "Изображение: «Взятие снежного городка»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:SurikovSnowFortress.jpg"
       },
@@ -921,7 +892,6 @@
       "image": "images/culture/c-bogatyri.webp",
       "imageInfo": {
         "author": "Виктор Михайлович Васнецов",
-        "about": "Изображение: «Богатыри»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Viktor_Vasnetsov_-_%D0%91%D0%BE%D0%B3%D0%B0%D1%82%D1%8B%D1%80%D0%B8_-_Google_Art_Project.jpg"
       },
@@ -946,7 +916,6 @@
         "title": "Витязь на распутье",
         "author": "Виктор Михайлович Васнецов",
         "date": "1882",
-        "about": "Изображение: «Витязь на распутье»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:19-v_2h_Vasnetsov.jpg"
       },
@@ -969,7 +938,6 @@
       "image": "images/culture/c-posle-poboishcha-igorya.webp",
       "imageInfo": {
         "date": "1880",
-        "about": "Изображение: «После побоища Игоря Святославича с половцами»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:After_the_battle_of_Igor_Svyatoslavich_with_the_Cumans_par_Victor_Mikhailovich_Vasnetsov.jpg",
         "title": "После побоища Игоря Святославича с половцами",
@@ -995,7 +963,6 @@
       "imageInfo": {
         "author": "Василий Васильевич Верещагин",
         "date": "1871",
-        "about": "Изображение: «Апофеоз войны»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Apotheosis.jpg"
       },
@@ -1021,7 +988,6 @@
         "title": "Наполеон на Бородинских высотах (1897)",
         "author": "Василий Васильевич Верещагин",
         "date": "1897",
-        "about": "Изображение: «Наполеон I на Бородинских высотах»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Vereshchagin_Napoleon_near_Borodino.jpg"
       }
@@ -1044,7 +1010,7 @@
       "imageInfo": {
         "author": "Кившенко, Алексей Данилович",
         "date": "1880",
-        "about": "Картина Алексея Кившенко «Совет в Филях», написанная в 1880 году в качестве иллюстрации к роману Л. Н. Толстого «Война и мир». На картине слева изображён сидящий отдельно генерал от инфантерии М. И. Кутузов, справа от него за столом по…",
+        "about": "Картина Алексея Кившенко «Совет в Филях», написанная в 1880 году в качестве иллюстрации к роману Л. Н. Толстого «Война и мир». На картине слева изображён сидящий отдельно генерал от инфантерии М. И.",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Kutuzov_fili.jpg"
       },
@@ -1164,7 +1130,6 @@
       "imageInfo": {
         "author": "Константин Дмитриевич Флавицкий",
         "date": "1864",
-        "about": "Изображение: «Княжна Тараканова»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Tarakanova.jpg"
       },
@@ -1188,7 +1153,6 @@
       "image": "images/culture/c-videnie-otroku-varfolomeyu.webp",
       "imageInfo": {
         "author": "Михаил Васильевич Нестеров",
-        "about": "Изображение: «Видение отроку Варфоломею»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Mikhail_Nesterov_001.jpg"
       },
@@ -1212,7 +1176,6 @@
       "imageInfo": {
         "author": "Валентин Серов",
         "date": "1887",
-        "about": "Изображение: «Девочка с персиками»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Valentin_Serov_-_%D0%94%D0%B5%D0%B2%D0%BE%D1%87%D0%BA%D0%B0_%D1%81_%D0%BF%D0%B5%D1%80%D1%81%D0%B8%D0%BA%D0%B0%D0%BC%D0%B8._%D0%9F%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82_%D0%92.%D0%A1.%D0%9C%D0%B0%D0%BC%D0%BE%D0%BD%D1%82%D0%BE%D0%B2%D0%BE%D0%B9_-_Google_Art_Project.jpg"
       },
@@ -1236,7 +1199,6 @@
       "image": "images/culture/c-petr-i-serova.webp",
       "imageInfo": {
         "author": "Валентин Серов",
-        "about": "Изображение: «Пётр I» Серова",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Serov_%E2%80%94_Peter_the_Great.jpg"
       }
@@ -1257,10 +1219,9 @@
       "importance": 2,
       "image": "images/culture/c-demon-sidyashchiy.webp",
       "imageInfo": {
-        "title": "Демон (сидящий). Государственная Третьяковская галерея, зал № 33",
+        "title": "Демон сидящий",
         "author": "Михаил Александрович Врубель",
         "date": "1890",
-        "about": "Изображение: «Демон сидящий»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Vrubel_Demon.jpg"
       },
@@ -1285,7 +1246,6 @@
         "title": "Купчиха за чаем",
         "author": "Борис Михайлович Кустодиев",
         "date": "1918",
-        "about": "Изображение: «Купчиха за чаем»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Boris_Kustodiev_-_Merchant%27s_Wife_at_Tea_-_Google_Art_Project.jpg"
       },
@@ -1310,7 +1270,6 @@
         "title": "Большевик",
         "author": "Борис Михайлович Кустодиев",
         "date": "1920",
-        "about": "Изображение: «Большевик»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Bolshevik_-_Kustodiev.jpg"
       },
@@ -1358,7 +1317,6 @@
       "imageInfo": {
         "author": "Исаак Бродский",
         "date": "1930",
-        "about": "Изображение: «В. И. Ленин в Смольном в 1917 году»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Brodski_lenin.jpg"
       },
@@ -1408,7 +1366,6 @@
       "imageInfo": {
         "author": "Василий Васильевич Кандинский",
         "date": "1913",
-        "about": "Изображение: «Композиция VII»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Composition_VII_-_Wassily_Kandinsky,_GAC.jpg"
       },
@@ -1431,7 +1388,6 @@
       "image": "images/culture/c-rabochiy-i-kolkhoznitsa.webp",
       "imageInfo": {
         "date": "2010",
-        "about": "Изображение: «Рабочий и колхозница»",
         "license": "CC BY 2.0",
         "source": "https://commons.wikimedia.org/wiki/File:Worker_and_Kolkhoz_Woman_Monument_(4326069520).jpg"
       },
@@ -1456,7 +1412,6 @@
       "imageInfo": {
         "author": "Константин Егорович Маковский",
         "date": "1883",
-        "about": "Изображение: «Боярский свадебный пир в XVII веке».",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%9A_%D0%95_%D0%9C%D0%B0%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%91%D0%BE%D1%8F%D1%80%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%B2%D0%B0%D0%B4%D0%B5%D0%B1%D0%BD%D1%8B%D0%B9_%D0%BF%D0%B8%D1%80_%D0%B2_xvii_%D0%B2%D0%B5%D0%BA%D0%B5_1883.jpg"
       }
@@ -1479,7 +1434,6 @@
       "imageInfo": {
         "author": "Рябушкин, Андрей Петрович",
         "date": "1895",
-        "about": "Изображение: «Московская улица XVII века в праздничный день».",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Andrei_Ryabushkin_-_Seventeenth-Century_Moscow_Street_on_a_Public_Holiday_-_Google_Art_Project.jpg"
       },
@@ -1504,7 +1458,6 @@
       "imageInfo": {
         "author": "Сергей Васильевич Иванов",
         "date": "1908",
-        "about": "Изображение: «Юрьев день»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:S._V._Ivanov._Yuri%27s_Day._(1908).jpg"
       }
@@ -1528,7 +1481,6 @@
         "title": "Земство обедает",
         "author": "Григорий Григорьевич Мясоедов",
         "date": "1872",
-        "about": "Изображение: «Земство обедает»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Grigorij_Grigorjewitsch_Mjassojedow_001.jpg"
       },
@@ -1553,7 +1505,6 @@
       "image": "images/culture/c-dama-v-golubom.webp",
       "imageInfo": {
         "author": "Константин Андреевич Сомов",
-        "about": "Изображение: «Дама в голубом»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Konstantin_Somov_-_%D0%94%D0%B0%D0%BC%D0%B0_%D0%B2_%D0%B3%D0%BE%D0%BB%D1%83%D0%B1%D0%BE%D0%BC._%D0%9F%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82_%D0%95.%D0%9C.%D0%9C%D0%B0%D1%80%D1%82%D1%8B%D0%BD%D0%BE%D0%B2%D0%BE%D0%B9_-_Google_Art_Project.jpg"
       }
@@ -1576,7 +1527,7 @@
       "imageInfo": {
         "author": "Николай Константинович Рерих",
         "date": "1901",
-        "about": "Н.К.Рерих \"Заморские гости\". Серия \"Начало Руси. Славяне\". 1901. Холст, масло. 85x112,5 см. Государственная Третьяковская галерея, Москва",
+        "about": "Серия «Начало Руси. Славяне». Государственная Третьяковская галерея, Москва",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Nicholas_Roerich,_Guests_from_Overseas.jpg"
       },
@@ -1602,7 +1553,7 @@
         "title": "Императрица Елизавета Петровна в Царском Селе",
         "author": "Лансере, Евгений Евгеньевич",
         "date": "1905",
-        "about": "Работа была создана как иллюстрация к книге А. Н. Бенуа «Царское Село в царствование императрицы Елизаветы Петровны». Книга А. Н. Бенуа была издана в 1910 году в Санкт-Петербурге Товариществом Р. Голике и А. Вильборг, но иллюстрация…",
+        "about": "Работа была создана как иллюстрация к книге А. Н. Бенуа «Царское Село в царствование императрицы Елизаветы Петровны». Книга А. Н. Бенуа была издана в 1910 году в Санкт-Петербурге Товариществом Р. Голике и А.",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Eliabeth_lanceret.jpg"
       }

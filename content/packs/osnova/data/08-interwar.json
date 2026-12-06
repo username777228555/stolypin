@@ -85,8 +85,7 @@
       "details": "Международно-правовое признание Советского государства — это хронологический порядок установления дипломатических отношений РСФСР и (с 30 декабря 1922 года) СССР с другими государствами. Первыми советскую Россию признали соседние Эстония (2 февраля 1920 года), Литва (12 июля 1920 года) и Латвия (11 августа 1920 года). «Полоса признаний» 1924 года началась с Великобритании (2 февраля) и Италии (7 февраля), затем последовали Норвегия (13 февраля), Австрия (25 февраля), Греция (8 марта) и Швеция (15 марта); осенью СССР признала Франция (28 октября 1924 года), а в январе 1925 года — Япония (20 января). Ранее, 16 марта 1921 года, Великобритания признала советское правительство де-факто, заключив торговое соглашение.",
       "image": "images/events/e-polosa-priznaniy.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "date": "Снято: 7 февраля 1924",
+        "date": "1924",
         "about": "Иллюстрация к событию ««Полоса признаний» СССР»",
         "license": "CC BY-SA 3.0 de",
         "source": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-00270,_Rom,_Italienisch-russischer_Vertrag.jpg"
@@ -112,7 +111,6 @@
         "p-lenin"
       ],
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1924",
         "about": "Иллюстрация к событию «Смерть В. И. Ленина»",
         "license": "Общественное достояние",
@@ -142,7 +140,6 @@
       ],
       "image": "images/events/e-xiv-sezd-vkp-b.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Иллюстрация к событию «XIV съезд ВКП(б): разгром «новой оппозиции»»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Delegates_to_the_14th_Congress_of_the_Russian_Communist_Party_(Bolsheviks).jpeg"
@@ -209,7 +206,6 @@
       "image": "images/events/e-vysylka-trotskogo.webp",
       "imageInfo": {
         "title": "Лев Давидович Троцкий",
-        "author": "Неизвестный автор",
         "about": "Иллюстрация к событию «Высылка Льва Троцкого из СССР»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B5%D0%B2_%D0%94%D0%B0%D0%B2%D0%B8%D0%B4%D0%BE%D0%B2%D0%B8%D1%87_%D0%A2%D1%80%D0%BE%D1%86%D0%BA%D0%B8%D0%B9.jpg"
@@ -238,7 +234,6 @@
       ],
       "imageInfo": {
         "title": "Шахтинское Дело",
-        "author": "Неизвестный автор",
         "about": "Иллюстрация к событию «Шахтинское дело»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%A8%D0%B0%D1%85%D1%82%D0%B8%D0%BD%D1%81%D0%BA%D0%BE%D0%B5_%D0%94%D0%B5%D0%BB%D0%BE.jpg"
@@ -292,7 +287,7 @@
       "image": "images/events/e-god-velikogo-pereloma.webp",
       "imageInfo": {
         "author": "Фотокорреспондент Ю. Н. Частов",
-        "date": "1997-11",
+        "date": "1997",
         "about": "Лозунг «План — закон, выполнение — долг, перевыполнение — честь!» в здании Ольховско-Батьковского торфяного предприятия в Кубринске, Переславский район",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Pn-slogan-zakon.jpg"
@@ -395,8 +390,7 @@
       "place": "Запорожье",
       "image": "images/events/e-dneproges.webp",
       "imageInfo": {
-        "title": "Дніпрогес з висоти",
-        "date": "2018",
+        "title": "Днепрогэс",
         "about": "ДнепроГЭС в Запорожье, Украина",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%BD%D1%96%D0%BF%D1%80%D0%BE%D0%B3%D0%B5%D1%81_%D0%B7_%D0%B2%D0%B8%D1%81%D0%BE%D1%82%D0%B8.jpg"
@@ -421,7 +415,6 @@
       "imageInfo": {
         "title": "Памятник Ленину комс.пл",
         "author": "Александр Барденцев",
-        "date": "2003",
         "about": "Памятник В.И. Ленину: площадь Комсомольская, Магнитогорск, Челябинская область",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D1%83_%D0%BA%D0%BE%D0%BC%D1%81.%D0%BF%D0%BB.jpg"
@@ -449,7 +442,6 @@
       ],
       "image": "images/events/e-belomorkanal.webp",
       "imageInfo": {
-        "date": "2017",
         "about": "Карта Беломорско-Балтийского канала (Республика Карелия)",
         "license": "CC0",
         "source": "https://commons.wikimedia.org/wiki/File:Map_of_the_White_Sea-Baltic_Canal.svg"
@@ -495,7 +487,6 @@
         "p-stalin"
       ],
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1934",
         "about": "Похороны Кирова. Вдова покойного Мария Маркус у гроба",
         "license": "Общественное достояние",
@@ -608,7 +599,6 @@
       ],
       "image": "images/events/e-delo-tukhachevskogo.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1927",
         "about": "Иллюстрация к событию ««Дело военных» (Тухачевского)»",
         "license": "Общественное достояние",
@@ -640,8 +630,6 @@
       ],
       "image": "images/events/e-bolshoy-terror.webp",
       "imageInfo": {
-        "date": "2018",
-        "about": "Мемориальный знак «Последний адрес» представляет собой пластину из нержавеющей стали размером 11 на 19 см, на которую наносятся сведения о репрессированном при советской власти человеке: его имя, профессия, а также даты рождения, ареста,…",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Last_Address_Sign_-_Moscow,_Orlovo-Davydovsky_Lane,_2_(2018-08-26)_35.jpg"
       },
@@ -730,7 +718,7 @@
       ],
       "image": "images/events/e-pakt-molotova-ribbentropa.webp",
       "imageInfo": {
-        "date": "Снято: 23 августа 1939",
+        "date": "1939",
         "about": "Иллюстрация к событию «Пакт Молотова — Риббентропа»",
         "license": "CC BY-SA 3.0 de",
         "source": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-H27337,_Moskau,_Stalin_und_Ribbentrop_im_Kreml.jpg"
@@ -831,7 +819,6 @@
       "image": "images/events/e-perelet-chkalova.webp",
       "imageInfo": {
         "title": "Валерий Павлович Чкалов",
-        "author": "Неизвестный автор",
         "date": "1938",
         "about": "Герой Советского Союза Валерий Павлович Чкалов",
         "license": "Общественное достояние",
@@ -1062,7 +1049,6 @@
       "wiki": "XVII съезд ВКП(б)",
       "image": "images/events/e-xvii-sezd-vkp-b.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1934",
         "about": "Первый день работы съезда. Отчётный доклад И.В.Сталина",
         "license": "Общественное достояние",
@@ -1122,8 +1108,7 @@
       "wiki": "Процесс шестнадцати",
       "image": "images/events/e-protsess-shestnadtsati.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "date": "1945-06",
+        "date": "1945",
         "about": "Иллюстрация к событию «Первый московский процесс («процесс шестнадцати»)»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Moscow_Trial_1945.jpg"
@@ -1172,7 +1157,6 @@
       "wiki": "Гражданская война в Испании",
       "image": "images/events/e-pomoshch-sssr-ispanskoy-respublike.webp",
       "imageInfo": {
-        "date": "2020",
         "about": "Иллюстрация к событию «Помощь СССР Испанской республике»",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Collage_guerra_civile_spagnola.png"
@@ -1204,7 +1188,6 @@
       "image": "images/events/e-pokhod-v-zapadnuyu-ukrainu-i-belorussiyu.webp",
       "imageInfo": {
         "author": "Пястолов Евгений",
-        "date": "2007",
         "about": "Четвертый раздел Польши 1939 год",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Second_World_War_Europe_1939_map_ru.png"
@@ -1272,7 +1255,6 @@
       "wiki": "Национально-территориальное размежевание в Средней Азии",
       "image": "images/events/e-razmezhevanie-sredney-azii-1924.webp",
       "imageInfo": {
-        "date": "2012",
         "about": "Советская Средняя Азия в 1922 году",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:SovietCentralAsia1922ru.svg"
@@ -1363,7 +1345,6 @@
       "wiki": "Волгоградский тракторный завод",
       "image": "images/events/e-stalingradskiy-traktornyy-zavod.webp",
       "imageInfo": {
-        "date": "2011",
         "about": "Проходные Волгоградского тракторного завода",
         "license": "CC BY 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Volgograd_Tractor_Factory_001.JPG"
@@ -1610,8 +1591,7 @@
       "wiki": "Туркестано-Сибирская магистраль",
       "image": "images/events/e-turksib.webp",
       "imageInfo": {
-        "title": "Знак-3-года-Турксибу",
-        "date": "14 февраля 2006 (дата первоначальной…",
+        "title": "Памятный знак к трёхлетию Турксиба",
         "about": "Нагрудный знак \"Трехлетие Турксиба\"",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%BD%D0%B0%D0%BA-3-%D0%B3%D0%BE%D0%B4%D0%B0-%D0%A2%D1%83%D1%80%D0%BA%D1%81%D0%B8%D0%B1%D1%83.jpg"
@@ -1635,7 +1615,6 @@
       "wiki": "Сибиряков (ледокол)",
       "image": "images/events/e-sibiryakov-1932.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Иллюстрация к событию «Плавание «Сибирякова» и создание Главсевморпути»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Icebreaker_J%C3%A4%C3%A4karhu.jpg"
@@ -1713,7 +1692,6 @@
       "wiki": "Антикоминтерновский пакт",
       "image": "images/events/e-antikominternovskiy-pakt.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1936",
         "about": "Иллюстрация к событию «Антикоминтерновский пакт»",
         "license": "Общественное достояние",
@@ -1741,7 +1719,7 @@
       "wiki": "Северный полюс-1",
       "image": "images/events/e-severnyy-polyus-1.webp",
       "imageInfo": {
-        "date": "1938; 11 ноября 2007 (дата…",
+        "date": "1938",
         "about": "Почтовая марка СССР. Члены станции \"Северный полюс\" на борту парохода \"Таймыр\". 1938, ЦФА № 604",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:1938_CPA_604_picture.jpg"
@@ -1784,7 +1762,6 @@
       "wiki": "Мюнхенское соглашение",
       "image": "images/events/e-myunkhenskoe-soglashenie.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Иллюстрация к событию «Мюнхенское соглашение»",
         "license": "CC BY-SA 3.0 de",
         "source": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-R69173,_M%C3%BCnchener_Abkommen,_Staatschefs.jpg"
@@ -1896,7 +1873,6 @@
       "image": "images/events/e-osnovanie-komsomolska-na-amure-1932.webp",
       "imageInfo": {
         "title": "Комсомольск-на-Амуре Дом со шпилем",
-        "date": "2008",
         "about": "Комсомольск-на-Амуре, «Дом со шпилем» (здание по ул. Ленина, 21)",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BC%D1%81%D0%BE%D0%BC%D0%BE%D0%BB%D1%8C%D1%81%D0%BA-%D0%BD%D0%B0-%D0%90%D0%BC%D1%83%D1%80%D0%B5_%D0%94%D0%BE%D0%BC_%D1%81%D0%BE_%D1%88%D0%BF%D0%B8%D0%BB%D0%B5%D0%BC.jpg"
@@ -1986,8 +1962,6 @@
         "Стал главным подсудимым на последнем московском процессе 1938 года и был расстрелян."
       ],
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "about": "Изображение: Бухарин",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:N.I._Bukharin_(1888-1938).jpg"
       },
@@ -2023,7 +1997,6 @@
       ],
       "imageInfo": {
         "date": "1920",
-        "about": "Изображение: Зиновьев",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Grigorii_Zinovieff_1920.jpg"
       },
@@ -2058,8 +2031,6 @@
       ],
       "image": "images/persons/p-kamenev.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "about": "Изображение: Каменев",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Lev_Kamenev_1920s.jpg"
       },
@@ -2098,7 +2069,6 @@
         "Смещён с поста главы правительства в 1930-м, а через восемь лет расстрелян по приговору последнего московского процесса."
       ],
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Алексей Рыков, советский государственный деятель",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Alexei_Rykov.jpg"
@@ -2197,7 +2167,6 @@
       ],
       "imageInfo": {
         "date": "ок. 1947",
-        "about": "Изображение: Молотов",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:V.M._Molotov_TASS_Portrait_Trim_Edit.jpg"
       },
@@ -2280,7 +2249,6 @@
       "imageInfo": {
         "title": "Киров Сергей Миронович (фото М. Калашникова)",
         "author": "Михаил Михайлович Калашников",
-        "about": "Изображение: Киров",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%80%D0%BE%D0%B2_%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9_%D0%9C%D0%B8%D1%80%D0%BE%D0%BD%D0%BE%D0%B2%D0%B8%D1%87_(%D1%84%D0%BE%D1%82%D0%BE_%D0%9C._%D0%9A%D0%B0%D0%BB%D0%B0%D1%88%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%D0%B0).jpg"
       },
@@ -2323,9 +2291,7 @@
         "Два года спустя сам осуждён как «член антисоветского заговора» и расстрелян."
       ],
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1936",
-        "about": "Изображение: Ягода",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:1936_genrich_grigorijewitsch_jagoda.jpg"
       },
@@ -2362,7 +2328,6 @@
         "Смещён в конце 1938-го, когда преемником назначили кавказского куратора; погиб под следствием."
       ],
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1938",
         "about": "Николай Иванович Ежов",
         "license": "Общественное достояние",
@@ -2403,8 +2368,6 @@
         "После смерти вождя в 1953 году арестован и расстрелян по приговору военного трибунала."
       ],
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "about": "Изображение: Берия",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Lavrentiy_Beria_portrait_2.jpg"
       },
@@ -2446,7 +2409,6 @@
         "В годы Великой Отечественной занимался эвакуацией промышленности и партизанским движением; пережил почти всех соратников, умер в 1969-м."
       ],
       "imageInfo": {
-        "about": "Изображение: Ворошилов",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:K.E._Voroshilov_TASS_Portrait_Trim_Edit.jpg"
       },
@@ -2478,7 +2440,6 @@
         "В июне 1937 года объявлен главой «военно-фашистского заговора» и расстрелян вместе с группой полководцев."
       ],
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Михаил Николаевич Тухачевский",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Mikhail_Tukhachevsky.jpg"
@@ -2507,7 +2468,6 @@
         "Его именем назвали город Кадиевка, где он добывал уголь."
       ],
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1938",
         "about": "Стаханов Алексей Григорьевич",
         "license": "Общественное достояние",
@@ -2540,7 +2500,6 @@
       ],
       "imageInfo": {
         "title": "Валерий Павлович Чкалов",
-        "author": "Неизвестный автор",
         "date": "1938",
         "about": "Герой Советского Союза Валерий Павлович Чкалов",
         "license": "Общественное достояние",
@@ -2576,9 +2535,7 @@
         "Его смерть в 1936 году обросла слухами об убийстве; именем названы Литературный институт и город на Оке."
       ],
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1927",
-        "about": "Изображение: Горький",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Maxim_Gorky_1927_(cropped).png"
       },
@@ -2608,9 +2565,7 @@
         "Его картина 1938 года о разгроме крестоносцев на льду Чудского озера стала классикой патриотического кино."
       ],
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "ок. 1940",
-        "about": "Изображение: Эйзенштейн",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Sergei_Eisenstein_02.jpg"
       },
@@ -2675,8 +2630,6 @@
         "Получил Нобелевскую премию по литературе в 1965 году."
       ],
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "about": "Изображение: Шолохов",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Mikhail_Sholokhov_1960.jpg"
       },
@@ -2712,7 +2665,6 @@
       "image": "images/persons/p-ordzhonikidze.webp",
       "imageInfo": {
         "date": "1937",
-        "about": "Изображение: Серго Орджоникидзе",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Sergo_Ordzhonikidze_in_Uniform.jpg"
       }
@@ -2743,7 +2695,7 @@
       "wiki": "Вышинский, Андрей Януарьевич",
       "image": "images/persons/p-vyshinskiy.webp",
       "imageInfo": {
-        "date": "Снято: 1 июня 1940",
+        "date": "1940",
         "about": "«Вышинский». Юрист и дипломат, академик АН СССР А. Я. Вышинский (1883 - 1954 г. г.). Россия, Москва",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:RIAN_archive_7781_Vyshinsky.jpg"
@@ -2807,7 +2759,6 @@
       "image": "images/persons/p-vavilov.webp",
       "imageInfo": {
         "date": "1933",
-        "about": "Изображение: Николай Вавилов",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Nikolai_Vavilov_NYWTS.jpg"
       }
@@ -2838,7 +2789,6 @@
       "image": "images/persons/p-tupolev.webp",
       "imageInfo": {
         "title": "А.Н. Туполев 1944",
-        "author": "Неизвестный автор",
         "date": "1944",
         "about": "Генерал-майор авиационно-технической службы Андрей Николаевич Туполев",
         "license": "Общественное достояние",
@@ -2871,8 +2821,6 @@
       "wiki": "Чичерин, Георгий Васильевич",
       "image": "images/persons/p-chicherin.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "about": "Изображение: Георгий Чичерин",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Georgy_Chicherin_1920s.jpg"
       }
@@ -2904,8 +2852,6 @@
       "wiki": "Сокольников, Григорий Яковлевич",
       "image": "images/persons/p-sokolnikov.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "about": "Изображение: Григорий Сокольников",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:No-nb_bldsa_1c112_Grigory_Sokolnikov.jpg"
       }
@@ -2936,9 +2882,7 @@
       "wiki": "Пятаков, Георгий Леонидович",
       "image": "images/persons/p-pyatakov.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1922",
-        "about": "Изображение: Георгий Пятаков",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Georgy_Pyatakov_1922.jpg"
       }
@@ -2969,9 +2913,7 @@
       "wiki": "Радек, Карл Бернгардович",
       "image": "images/persons/p-radek.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1919",
-        "about": "Изображение: Карл Радек",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Karl_Radek_1.jpg"
       }
@@ -3036,7 +2978,6 @@
       "wiki": "Ярославский, Емельян Михайлович",
       "image": "images/persons/p-yaroslavskiy.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1917",
         "about": "Ярославский, Емельян Михайлович",
         "license": "Общественное достояние",
@@ -3069,8 +3010,6 @@
       "wiki": "Томский, Михаил Павлович",
       "image": "images/persons/p-tomskiy.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "about": "Изображение: Михаил Томский",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:MichailTomski.jpg"
       }
@@ -3103,9 +3042,7 @@
       "wiki": "Красин, Леонид Борисович",
       "image": "images/persons/p-krasin.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1926",
-        "about": "Изображение: Леонид Красин",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Krasin_Leonid_1926.jpg"
       }
@@ -3137,7 +3074,6 @@
       "wiki": "Кржижановский, Глеб Максимилианович",
       "image": "images/persons/p-krzhizhanovskiy.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1904",
         "about": "Русский революционер, большевик Глеб Максимилианович Кржижановский (1872-1959)",
         "license": "Общественное достояние",
@@ -3170,7 +3106,6 @@
       "wiki": "Мичурин, Иван Владимирович",
       "image": "images/persons/p-michurin.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1936",
         "about": "И.В.Мичурин",
         "license": "Общественное достояние",
@@ -3203,7 +3138,6 @@
       "image": "images/persons/p-kuybyshev.webp",
       "imageInfo": {
         "title": "Валериан Владимирович Куйбышев",
-        "author": "Неизвестный автор",
         "about": "Валериан Владимирович Куйбышев",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B0%D0%BB%D0%B5%D1%80%D0%B8%D0%B0%D0%BD_%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B8%D1%87_%D0%9A%D1%83%D0%B9%D0%B1%D1%8B%D1%88%D0%B5%D0%B2.jpg"
@@ -3234,7 +3168,6 @@
       "wiki": "Якир, Иона Эммануилович",
       "image": "images/persons/p-yakir.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Иона Эммануилович Якир (1896-1937), военачальник времён Гражданской войны, здесь «Командующий армии 1-го ранга» (ОФ9a)",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Yakir_Iona.jpg"
@@ -3265,7 +3198,6 @@
       "wiki": "Уборевич, Иероним Петрович",
       "image": "images/persons/p-uborevich.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Иероним Петрович Уборевич",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:IP_Uborevich.jpg"
@@ -3297,7 +3229,6 @@
       "wiki": "Шмидт, Отто Юльевич",
       "image": "images/persons/p-shmidt-otto.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1938",
         "about": "Герой Советского Союза Отто Шмидт",
         "license": "Общественное достояние",
@@ -3330,7 +3261,6 @@
       "image": "images/persons/p-papanin.webp",
       "imageInfo": {
         "title": "Папанин Иван Дмитриевич 1",
-        "author": "Неизвестный автор",
         "about": "Иван Дмитриевич Папанин, фото ТАСС в период с 1938 по 1940 год",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BF%D0%B0%D0%BD%D0%B8%D0%BD_%D0%98%D0%B2%D0%B0%D0%BD_%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D0%B5%D0%B2%D0%B8%D1%87_1.jpg"
@@ -3394,7 +3324,6 @@
       "wiki": "Ангелина, Прасковья Никитична",
       "image": "images/persons/p-angelina.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1936",
         "about": "Прасковья \"Паша\" Никитична Ангелина. Участница стахановского движения в годы первых пятилеток, бригадир тракторной бригады МТС, . Депутат Верховного Совета СССР I-V созывов",
         "license": "Общественное достояние",
@@ -3428,7 +3357,6 @@
       "image": "images/persons/p-polikarpov.webp",
       "imageInfo": {
         "title": "Николай Николаевич Поликарпов",
-        "author": "Неизвестный автор",
         "date": "1941",
         "about": "Герой Социалистического Труда Николай Николаевич Поликарпов",
         "license": "Общественное достояние",
@@ -3462,7 +3390,6 @@
       "imageInfo": {
         "title": "Михаил-Булгаков",
         "date": "1928",
-        "about": "Изображение: Михаил Булгаков",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB-%D0%91%D1%83%D0%BB%D0%B3%D0%B0%D0%BA%D0%BE%D0%B2.jpg"
       }
@@ -3492,9 +3419,7 @@
       "wiki": "Платонов, Андрей Платонович",
       "image": "images/persons/p-platonov-andrey.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "до 1951 / 1973",
-        "about": "Изображение: Андрей Платонов",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Andrei_Platonov_1973.png"
       }
@@ -3560,7 +3485,6 @@
       "image": "images/persons/p-tolstoy-aleksey.webp",
       "imageInfo": {
         "author": "ИППИ",
-        "about": "Изображение: Алексей Толстой",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:ANTolstoy.jpg"
       }
@@ -3590,8 +3514,6 @@
       "wiki": "Островский, Николай Алексеевич",
       "image": "images/persons/p-ostrovskiy-nikolay.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "about": "Изображение: Николай Островский",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:N_Ostrovskiy.jpg"
       }
@@ -3624,8 +3546,6 @@
       "image": "images/persons/p-fadeev.webp",
       "imageInfo": {
         "title": "Александр Александрович Фадеев (портрет)",
-        "author": "Неизвестный автор",
-        "about": "Изображение: Александр Фадеев",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D0%BE%D0%B2%D0%B8%D1%87_%D0%A4%D0%B0%D0%B4%D0%B5%D0%B5%D0%B2_(%D0%BF%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82).jpg"
       }
@@ -3656,7 +3576,6 @@
       "wiki": "Прокофьев, Сергей Сергеевич",
       "image": "images/persons/p-prokofev.webp",
       "imageInfo": {
-        "about": "Изображение: Сергей Прокофьев",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Sergei_Prokofiev_circa_1918_over_Chair_Bain.jpg"
       }
@@ -3686,8 +3605,6 @@
       "wiki": "Дунаевский, Исаак Осипович",
       "image": "images/persons/p-dunaevskiy.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "about": "Изображение: Исаак Дунаевский",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Isaak_Dunaevsky.jpg"
       }
@@ -3718,7 +3635,6 @@
       "image": "images/persons/p-aleksandrov-grigoriy.webp",
       "imageInfo": {
         "date": "1934",
-        "about": "Изображение: Григорий Александров",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Grigori_Aleksandrov_in_his_30s.jpg"
       }
@@ -3751,7 +3667,6 @@
         "title": "Довженко Олександр3",
         "author": "н",
         "date": "1923",
-        "about": "Олександр Довженко під час навчання в приватній мистецькій школі в Берліні. 1923 р",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%BE%D0%B2%D0%B6%D0%B5%D0%BD%D0%BA%D0%BE_%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%803.jpg"
       }
@@ -3783,7 +3698,6 @@
       "imageInfo": {
         "author": "Михаил Васильевич Нестеров",
         "date": "1940",
-        "about": "Изображение: Вера Мухина",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Mikhail_Nesterov,_Vera_Mukhina,_1940,_Tretyakov_Gallery_26668;_from_goskatalog.ru.jpg"
       }
@@ -3847,7 +3761,6 @@
       "imageInfo": {
         "author": "Исаак Бродский",
         "date": "1935",
-        "about": "Изображение: Александр Родченко",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:1935-alexander_rodschenko.jpg"
       }
@@ -3879,7 +3792,6 @@
       "image": "images/persons/p-tatlin.webp",
       "imageInfo": {
         "title": "Татлин",
-        "author": "Неизвестный автор",
         "date": "1900-е",
         "about": "Татлин в матросской блузе",
         "license": "Общественное достояние",
@@ -3911,7 +3823,6 @@
       "wiki": "Мельников, Константин Степанович",
       "image": "images/persons/p-melnikov-konstantin.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Константин Мельников, русский архитектор",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Melnikov.jpg"
@@ -3944,7 +3855,6 @@
       "imageInfo": {
         "author": "Илюхин Б.С",
         "date": "1990",
-        "about": "Изображение: Борис Иофан",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Covers_of_the_Soviet_Union,_1990._%D0%98%D0%BE%D1%84%D0%B0%D0%BD_%D0%91%D0%BE%D1%80%D0%B8%D1%81_%D0%9C%D0%B8%D1%85%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B8%D1%87.jpg"
       }
@@ -3974,7 +3884,6 @@
       "wiki": "Орлова, Любовь Петровна",
       "image": "images/persons/p-orlova.webp",
       "imageInfo": {
-        "about": "Изображение: Любовь Орлова",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Lyubov_Orlova_in_1945.jpg"
       }
@@ -4005,8 +3914,6 @@
       "wiki": "Димитров, Георгий",
       "image": "images/persons/p-dimitrov.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "about": "Изображение: Георгий Димитров",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Georgi_Dimitrow.png"
       }
@@ -4039,7 +3946,6 @@
       "image": "images/persons/p-mannergeym.webp",
       "imageInfo": {
         "date": "1919",
-        "about": "Изображение: Маннергейм",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Carl_Gustaf_Mannerheim_3.jpg"
       }
@@ -4070,8 +3976,6 @@
       "wiki": "Риббентроп, Иоахим фон",
       "image": "images/persons/p-ribbentrop.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "about": "Изображение: Риббентроп",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-H04810,_Joachim_von_Ribbentrop.jpg"
       }
@@ -4101,7 +4005,6 @@
       "wiki": "Бабель, Исаак Эммануилович",
       "image": "images/persons/p-babel.webp",
       "imageInfo": {
-        "about": "Изображение: Исаак Бабель",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Isaac_Babel.jpg"
       }
@@ -4131,7 +4034,6 @@
       "wiki": "Хармс, Даниил Иванович",
       "image": "images/persons/p-kharms.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1932",
         "about": "Даниил Хармс",
         "license": "Общественное достояние",
@@ -4195,7 +4097,6 @@
       "wiki": "Чаянов, Александр Васильевич",
       "image": "images/persons/p-chayanov.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Чаянов Александр Васильевич (Иван Кремлёв) (1888-1937) - советский русский общественный деятель, учёный-экономист, аграрник, писатель",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Chaianov_Alex_Vas.jpg"
@@ -4227,7 +4128,6 @@
       "image": "images/persons/p-kondratev.webp",
       "imageInfo": {
         "title": "Николай Кондратьев",
-        "author": "Неизвестный автор",
         "about": "Николай Дмитриевич Кондратьев (1892-1938) - русский экономист",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B9_%D0%9A%D0%BE%D0%BD%D0%B4%D1%80%D0%B0%D1%82%D1%8C%D0%B5%D0%B2.JPG"
@@ -4291,9 +4191,7 @@
       "image": "images/persons/p-grizodubova.webp",
       "imageInfo": {
         "title": "Валентина Степановна Гризодубова, 1938",
-        "author": "Неизвестный автор",
         "date": "1938",
-        "about": "Изображение: Валентина Гризодубова",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B0%D0%BB%D0%B5%D0%BD%D1%82%D0%B8%D0%BD%D0%B0_%D0%A1%D1%82%D0%B5%D0%BF%D0%B0%D0%BD%D0%BE%D0%B2%D0%BD%D0%B0_%D0%93%D1%80%D0%B8%D0%B7%D0%BE%D0%B4%D1%83%D0%B1%D0%BE%D0%B2%D0%B0,_1938.jpg"
       }
@@ -4361,7 +4259,6 @@
       "wiki": "Кукрыниксы",
       "image": "images/persons/p-kukryniksy.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1933",
         "about": "Кукрыниксы — творческий коллектив советских художников-графиков и живописцев: Михаил Куприянов (1903—1991), Порфирий Крылов (1902—1990) и Николай Соколов (1903—2000)",
         "license": "Общественное достояние",
@@ -4389,7 +4286,6 @@
       "image": "images/culture/c-mavzoley-lenina.webp",
       "imageInfo": {
         "date": "2006",
-        "about": "Изображение: Мавзолей Ленина",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Mauzoleumlenina_(cropped).jpeg"
       },
@@ -4440,9 +4336,8 @@
       "image": "images/culture/c-tikhiy-don.webp",
       "imageInfo": {
         "title": "Обложка Роман-газеты 1928 г",
-        "author": "Неизвестный автор",
         "date": "1928",
-        "about": "В журнале «Роман-газета» (изд-во «Московский рабочий») в конце 1928 года печатают первые две книги романа Михаила Шолохова «Тихий Дон» . Предисловие Александра Серафимовича. Рисунки Б. Покровского. В издании «Роман-газеты» каждая глава…",
+        "about": "В журнале «Роман-газета» (изд-во «Московский рабочий») в конце 1928 года печатают первые две книги романа Михаила Шолохова «Тихий Дон» . Предисловие Александра Серафимовича. Рисунки Б. Покровского.",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%B1%D0%BB%D0%BE%D0%B6%D0%BA%D0%B0_%D0%A0%D0%BE%D0%BC%D0%B0%D0%BD-%D0%B3%D0%B0%D0%B7%D0%B5%D1%82%D1%8B_1928_%D0%B3.jpg"
       },
@@ -4467,7 +4362,6 @@
       "image": "images/culture/c-podnyataya-tselina.webp",
       "imageInfo": {
         "title": "Поднятая целина 1937",
-        "date": "2011",
         "about": "М. Шолохов \"Поднятая целина\" Государственное издание \"Художественная литература\" 1937 года выпуска",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BE%D0%B4%D0%BD%D1%8F%D1%82%D0%B0%D1%8F_%D1%86%D0%B5%D0%BB%D0%B8%D0%BD%D0%B0_1937.jpeg"
@@ -4534,7 +4428,6 @@
       "image": "images/culture/c-bronenosets-potemkin.webp",
       "imageInfo": {
         "date": "1925",
-        "about": "Изображение: «Броненосец „Потёмкин“»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Battleship_Potemkin-Ship_portrait.jpg"
       },
@@ -4742,7 +4635,6 @@
       "image": "images/culture/c-dom-melnikova.webp",
       "imageInfo": {
         "date": "2021",
-        "about": "Изображение: Дом Мельникова",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Melnikov_House,_May_2021.jpg"
       }
@@ -4828,9 +4720,7 @@
       "wiki": "Пётр Первый (роман)",
       "image": "images/culture/c-petr-pervyy-tolstogo.webp",
       "imageInfo": {
-        "title": "Книга \"Пётр Первый",
-        "author": "Автор фото Бекжан Бектенбай",
-        "date": "12 сентября 2021 (в соответствии с…",
+        "title": "Издание романа «Пётр Первый»",
         "about": "Роман А.Н.Толстого \"Пётр Первый\".Москва,издательство Художественная литература,серия Библиотека классики.Советская литература.1981 год,портрет автора,иллюстрации",
         "license": "CC BY 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BD%D0%B8%D0%B3%D0%B0_%22%D0%9F%D1%91%D1%82%D1%80_%D0%9F%D0%B5%D1%80%D0%B2%D1%8B%D0%B9%22.jpg"
@@ -4973,7 +4863,6 @@
       "image": "images/culture/c-belaya-gvardiya.webp",
       "imageInfo": {
         "title": "Белая-гвардия-1927",
-        "author": "Неизвестный автор",
         "date": "1927",
         "about": "Издание романа М.Булгакова \"Белая Гвардия\", 1927",
         "license": "Общественное достояние",
@@ -5114,8 +5003,6 @@
       "wiki": "Петя и волк",
       "image": "images/culture/c-petya-i-volk.webp",
       "imageInfo": {
-        "date": "2016",
-        "about": "Изображение: Симфоническая сказка «Петя и волк»",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:David_Bowie_Narrates_Prokofiev%27s_Peter_and_the_Wolf.png"
       }
@@ -5138,7 +5025,7 @@
       "imageInfo": {
         "title": "Неожиданное приложение",
         "author": "Иван Андреевич Малютин",
-        "about": "Обложка первого номера советского сатирического журнала «Крокодил»: № 1 (13), тринадцатый выпуск иллюстрированного приложения к «Рабочей газете» и первый номер, изданный как «Крокодил». На обложке изображён крокодил, прорывающийся сквозь…",
+        "about": "Обложка первого номера советского сатирического журнала «Крокодил»: № 1 (13), тринадцатый выпуск иллюстрированного приложения к «Рабочей газете» и первый номер, изданный как «Крокодил».",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%B1%D0%BB%D0%BE%D0%B6%D0%BA%D0%B0_I_%D0%BD%D0%BE%D0%BC%D0%B5%D1%80%D0%B0_%D0%B6%D1%83%D1%80%D0%BD%D0%B0%D0%BB%D0%B0_%C2%AB%D0%9A%D1%80%D0%BE%D0%BA%D0%BE%D0%B4%D0%B8%D0%BB%C2%BB.jpg"
       }
@@ -5178,8 +5065,6 @@
       "wiki": "Орден Ленина",
       "image": "images/culture/c-orden-lenina.webp",
       "imageInfo": {
-        "date": "2011",
-        "about": "Изображение: Орден Ленина",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Order_of_Lenin_badge_with_ribbon.png"
       }
@@ -8935,6 +8820,50 @@
                   "договор с государством; дали малую долю продукции"
                 ]
               ]
+            },
+            {
+              "type": "system",
+              "title": "Экономическая модель: «военный коммунизм» → НЭП (1921–1928)",
+              "stages": [
+                {
+                  "label": "Военный коммунизм",
+                  "period": "1918 — март 1921",
+                  "summary": "Продразвёрстка, всеобщая национализация, запрет свободной торговли и натуральные пайки.",
+                  "nodes": [
+                    {
+                      "title": "Продразвёрстка",
+                      "role": "Принудительное изъятие продовольствия у деревни; частный рынок под запретом.",
+                      "weak": "Подорвала стимулы крестьян к производству и вызвала восстания 1920–1921 гг."
+                    },
+                    {
+                      "title": "Главкизм и обесцененные «совзнаки»",
+                      "role": "Директивное распределение сверху при гиперинфляции."
+                    }
+                  ]
+                },
+                {
+                  "label": "Новая экономическая политика (НЭП)",
+                  "period": "1921 — 1928",
+                  "summary": "Сочетание рынка «внизу» (деревня, торговля, мелкие заводы) и государственных «командных высот» «наверху».",
+                  "nodes": [
+                    {
+                      "title": "Продналог и свобода торговли",
+                      "role": "Заранее известный налог (ниже продразвёрстки); излишки крестьянин продавал на рынке; разрешены аренда земли и наёмный труд."
+                    },
+                    {
+                      "title": "«Командные высоты» и тресты на хозрасчёте",
+                      "role": "Крупная промышленность, транспорт, банки и монополия внешней торговли остались у государства, но тресты переводились на самоокупаемость; мелкие предприятия сдавались в аренду и концессии.",
+                      "weak": "Государственные тресты-монополисты завышали цены на промтовары, породив «ножницы цен» 1923 года."
+                    },
+                    {
+                      "title": "Денежная реформа Г. Я. Сокольникова (1922–1924)",
+                      "role": "Выпуск обеспеченного золотом червонца стабилизировал финансы и торговлю.",
+                      "weak": "К концу 1920-х фиксированные заниженные закупочные цены государства на хлеб разрушили рыночное равновесие и вызвали хлебозаготовительный кризис 1927–1928 гг."
+                    }
+                  ]
+                }
+              ],
+              "note": "НЭП быстро восстановил сельское хозяйство и торговлю (уже к 1925–1927 гг.), но оставался внутренне противоречивым: однопартийная политическая монополия и курс на форсированную индустриализацию вступали в конфликт с рыночной деревней."
             }
           ],
           "check": [
@@ -9129,29 +9058,46 @@
               "note": "Спор идёт о том, что погубило нэп — идеология партии, логика модернизации, противоречия власти и общества или исход борьбы за власть. Экономист В. М. Кудров при этом считает 1920-е годы временем самых высоких темпов роста советской экономики."
             },
             {
-              "type": "argument",
-              "task": "Выявить причины свёртывания нэпа",
-              "thesis": "Нэп свернули потому, что рыночная экономика вступила в противоречие с диктатурой партии и курсом на форсированную индустриализацию, а кризис 1927–1928 годов руководство решило чрезвычайными мерами.",
-              "args": [
+              "type": "essay-builder",
+              "task": "Выявить экономические и политико-идеологические причины свёртывания НЭПа в конце 1920-х годов",
+              "thesis": "НЭП был свёрнут не из-за исчерпания рыночных механизмов самих по себе, а из-за столкновения многоукладной экономики с курсом сталинского руководства на форсированную индустриализацию, подогретым кризисом хлебозаготовок 1927–1928 годов и «военной тревогой».",
+              "steps": [
                 {
-                  "fact": "Кризисы повторялись: «ножницы цен» 1923 года, трудности 1925 года, хлебозаготовительный кризис 1927–1928 годов; закупочные цены на хлеб держали низкими, промышленных товаров не хватало.",
-                  "analysis": "Государство управляло ценами, а не доверяло их рынку, и каждый раз сталкивалось с нежеланием крестьян продавать хлеб.",
-                  "conclusion": "Противоречия рынка и государственного регулирования не были решены."
+                  "role": "fact",
+                  "text": "В 1923–1928 гг. НЭП пережил серию системных сбоев — «ножницы цен» (1923), товарный голод (1925) и острый хлебозаготовительный кризис зимы 1927–1928 гг., когда крестьяне отказались продавать зерно государству по заниженным закупочным ценам."
                 },
                 {
-                  "fact": "Партия видела в нэпе отступление: нэпманов облагали высокими налогами и лишали избирательных прав, «левые» требовали индустриализации за счёт деревни.",
-                  "analysis": "Рынок плохо уживался с идеологией, враждебной частной собственности.",
-                  "view": "Е. Г. Гимпельсон («Новая экономическая политика Ленина — Сталина») считал ключевым фактором свёртывания нэпа политический догматизм большевиков.",
-                  "conclusion": "Идеология толкала к отказу от рынка."
+                  "role": "analysis",
+                  "text": "Государство не могло одновременно держать низкие цены на хлеб для финансирования индустриализации и сохранять рыночный стимул у крестьян — рыночная логика НЭПа вошла в прямое противоречие с планами сверхбыстрого промышленного рывка."
                 },
                 {
-                  "fact": "В 1928 году Сталин потребовал судить держателей хлеба как спекулянтов; Бухарина, Рыкова и Томского объявили «правым уклоном», в 1928–1929 годах ввели карточки и вытеснили частника.",
-                  "analysis": "Победа сталинской группы в борьбе за власть сделала чрезвычайные меры системой.",
-                  "view": "Ю. М. Голанд («Разрушение нэпа») показывает, что после XIV съезда сталинское лобби усилилось, а 1926–1927 годы стали временем ухода от экономической целесообразности к идеологическому диктату.",
-                  "conclusion": "Исход политической борьбы решил судьбу нэпа."
+                  "role": "fact",
+                  "text": "На фоне «военной тревоги» 1927 года (разрыв дипотношений с Великобританией) и внутрипартийной победы И. В. Сталина над «правым уклоном» Н. И. Бухарина (1928–1929) власть перешла к чрезвычайным мерам изъятия хлеба (ст. 107 УК) и вытеснению частника."
+                },
+                {
+                  "role": "analysis",
+                  "text": "Значительная часть партийного аппарата и рабочих изначально воспринимала НЭП как временное «отступление» перед «нэпманами» и «кулаками», поэтому силовой возврат к администрированию нашёл широкую поддержку внутри ВКП(б)."
+                },
+                {
+                  "role": "view",
+                  "text": "В историографии (В. П. Данилов, Ю. П. Бокарев, А. Ноув) спор идёт о том, был ли НЭП обречён структурно или существовала «бухаринская альтернатива» постепенного развития через кооперацию — однако политический выбор 1928–1929 гг. закрыл рыночный путь."
                 }
               ],
-              "conclusion": "Нэп погубило сочетание нерешённых экономических противоречий, враждебной рынку идеологии и победы Сталина в борьбе за власть; «год великого перелома» оформил отказ от него."
+              "traps": [
+                {
+                  "text": "НЭП был свёрнут в 1928 году по личному требованию В. И. Ленина на XV съезде партии.",
+                  "why": "Грубая хронологическая ошибка: В. И. Ленин умер в январе 1924 года; в своих последних работах («О кооперации», 1923) он, напротив, писал о длительном развитии социализма через кооперацию в рамках НЭПа."
+                },
+                {
+                  "text": "В годы НЭПа государство приватизировало крупные заводы, железные дороги и внешнюю торговлю.",
+                  "why": "Фактическая ошибка: «командные высоты» (крупная промышленность, транспорт, банки, монополия внешней торговли) оставались в руках государства."
+                },
+                {
+                  "text": "Свёртывание НЭПа произошло на фоне глубокого спада сельского хозяйства, не восстановившегося после Гражданской войны.",
+                  "why": "Ошибка: к 1926–1927 гг. сельское хозяйство в целом восстановило довоенный уровень 1913 года; кризис 1927–1928 гг. касался не урожая, а нежелания крестьян сдавать хлеб по заниженным госценам."
+                }
+              ],
+              "conclusion": "Таким образом, свёртывание НЭПа стало результатом не «провала рынка», а осознанного политико-экономического поворота сталинского руководства к командной мобилизации ресурсов ради форсированной индустриализации."
             }
           ],
           "check": [
@@ -9478,7 +9424,8 @@
           "points": 4,
           "explain": "Не путайте кризис сбыта 1923 года («ножницы цен») и хлебозаготовительный кризис 1927–1928 годов."
         }
-      ]
+      ],
+      "track": "core"
     },
     {
       "id": "l-interwar-sssr",
@@ -9610,6 +9557,45 @@
                   "a": "Если национальные республики будет давить русская бюрократия, право выхода останется на бумаге и не защитит народы."
                 }
               ]
+            },
+            {
+              "type": "system",
+              "title": "Два проекта объединения советских республик (1922) → Конституция СССР 1924 года",
+              "stages": [
+                {
+                  "label": "План «автономизации» (И. В. Сталин, 1922)",
+                  "period": "август — сентябрь 1922",
+                  "summary": "Вхождение Украины, Белоруссии и Закавказья в состав РСФСР на правах автономных республик.",
+                  "nodes": [
+                    {
+                      "title": "Единая РСФСР с автономиями",
+                      "role": "Наркоматы РСФСР автоматически становились высшими для всех республик; право выхода не предусматривалось.",
+                      "weak": "Вызвал острый протест руководства Грузии («грузинское дело») и Украины и резкую критику В. И. Ленина за «великорусский шовинизм»."
+                    },
+                    {
+                      "title": "Централизованная партия РКП(б)",
+                      "role": "Компартии всех республик и так подчинялись единому ЦК в Москве на правах областных организаций."
+                    }
+                  ]
+                },
+                {
+                  "label": "Союз равных республик (СССР, 30 декабря 1922 / Конституция 1924)",
+                  "period": "с 1922–1924 годов",
+                  "summary": "Формально федерация суверенных республик с правом выхода — при фактическом унитаризме через единую партию.",
+                  "nodes": [
+                    {
+                      "title": "Четыре учредителя: РСФСР, УССР, БССР, ЗСФСР",
+                      "role": "Равноправный договорный союз (позднее расширенный в ходе размежевания в Средней Азии); в Конституции 1924 г. закреплено право свободного выхода из СССР."
+                    },
+                    {
+                      "title": "Съезд Советов СССР, ЦИК (Союзный Совет и Совет Национальностей) и СНК",
+                      "role": "Двухпалатный ЦИК представлял интересы и населения, и национальных республик; политика «коренизации» продвигала национальные языки и кадры.",
+                      "weak": "Реальная власть оставалась у единого ЦК РКП(б) / ВКП(б), поэтому формальный суверенитет и право выхода на практике не работали — пока в 1990–1991 гг. партийная вертикаль не рухнула."
+                    }
+                  ]
+                }
+              ],
+              "note": "По форме победил ленинский проект федерации (СССР, 30 декабря 1922), но по фактическому механизму управления через единую партию восторжествовал централизм; при этом заложенное в 1922–1924 гг. право выхода сыграло решающую юридическую роль при распаде СССР в 1991 году."
             }
           ],
           "check": [
@@ -9692,6 +9678,27 @@
                   "how": "Обе палаты ЦИК СССР: Совет Союза избирался пропорционально населению, Совет Национальностей представлял республики и автономии независимо от численности."
                 }
               ]
+            },
+            {
+              "type": "source-compare",
+              "title": "Форма и реальность советской федерации: В. И. Ленин (декабрь 1922) vs Конституция СССР (январь 1924)",
+              "question": "Какое скрытое противоречие советского федерализма обнажает сопоставление ленинских заметок 1922 года и текста Конституции СССР 1924 года?",
+              "sources": [
+                {
+                  "label": "В. И. Ленин, «К вопросу о национальностях или об “автономизации”» (30 декабря 1922)",
+                  "author": "В. И. Ленин (продиктовано в день I съезда Советов СССР)",
+                  "date": "30 декабря 1922",
+                  "excerpt": "При таких условиях очень естественно, что «свобода выхода из союза», которой мы оправдываем себя, окажется пустою бумажкой, неспособной защитить российских инородцев от нашествия того истинно русского человека, великоросса, шовиниста, в сущности, подлеца и насильника, каким является типичный русский бюрократ."
+                },
+                {
+                  "label": "Конституция СССР (утверждена II съездом Советов СССР, 31 января 1924)",
+                  "author": "II Всесоюзный съезд Советов",
+                  "date": "31 января 1924",
+                  "excerpt": "Суверенитет союзных республик ограничивается лишь в пределах, указанных в настоящей Конституции… Вне этих пределов каждая союзная республика осуществляет свою государственную власть самостоятельно. Союз ССР охраняет суверенные права союзных республик. … Каждая из союзных республик сохраняет за собой право свободного выхода из Союза."
+                }
+              ],
+              "facts": "Формально Конституция 1924 года закрепила федеративный союз равноправных республик с правом свободного выхода (ст. 4). Но сам Ленин в день провозглашения СССР предупреждал, что при сохранении всесильного центрального аппарата и партийного диктата «свобода выхода» останется «пустою бумажкой».",
+              "bias": "Заметки Ленина были закрытым внутренним письмом руководству партии (в СССР не публиковались до 1956 года), написанным под впечатлением конфликта Сталина и Орджоникидзе с грузинскими коммунистами; Конституция же 1924 года служила официальной витриной «союза равных» внутри страны и за рубежом."
             }
           ],
           "check": [
@@ -9787,29 +9794,46 @@
               ]
             },
             {
-              "type": "argument",
-              "task": "Охарактеризовать национальную политику большевиков в 1920-е годы",
-              "thesis": "Большевики создали федерацию равноправных республик и поддерживали национальные языки и элиты, но реальная власть оставалась у единой партии, а пределы самостоятельности определял центр.",
-              "args": [
+              "type": "essay-builder",
+              "task": "Охарактеризовать особенности и противоречия национальной политики большевиков в 1920-е годы",
+              "thesis": "Национальная политика 1920-х годов сочетала беспрецедентное культурно-административное поощрение нерусских народов («коренизацию» и создание национальных республик) с жёсткой политической централизацией через единую партию.",
+              "steps": [
                 {
-                  "fact": "В 1922 году Ленин отверг сталинский план автономизации; Договор и Конституция 1924 года закрепили союз равных республик с правом выхода и двухпалатный ЦИК.",
-                  "analysis": "Форма государства учитывала национальные чувства и привлекала на сторону советской власти народы окраин.",
-                  "conclusion": "СССР стал федерацией по форме."
+                  "role": "fact",
+                  "text": "30 декабря 1922 г. был образован СССР на основе ленинского проекта равноправной федерации (РСФСР, УССР, БССР, ЗСФСР), закреплённого Конституцией 1924 г. с правом свободного выхода; в 1924–1929 гг. проведено национально-государственное размежевание в Средней Азии (созданы Узбекская, Туркменская, Таджикская ССР)."
                 },
                 {
-                  "fact": "XII съезд (1923) провозгласил коренизацию: выдвижение местных кадров, местные языки в делопроизводстве и школе, алфавиты для бесписьменных народов, национальные районы и сельсоветы.",
-                  "analysis": "Власть укоренялась на окраинах и выращивала национальные элиты.",
-                  "view": "Т. Мартин («Империя «положительной деятельности»») назвал СССР первой в истории «империей позитивной дискриминации».",
-                  "conclusion": "Национальная политика поощряла развитие наций."
+                  "role": "analysis",
+                  "text": "Отказ от сталинского плана «автономизации» позволил интегрировать бывшие окраины Российской империи без новой волны национальных восстаний и дал многим народам собственные границы и государственные институты."
                 },
                 {
-                  "fact": "Республиканские компартии были частями РКП(б); в 1923 году арестовали Султан-Галиева, в 1932–1933 годах резко ограничили украинизацию, в 1938 году русский язык стал обязательным во всех школах.",
-                  "analysis": "Самостоятельность была культурной, но не политической, и центр мог свернуть её в любой момент.",
-                  "view": "Ф. Хирш («Империя наций») видит в советской политике «поддерживаемый государством эволюционизм» — советскую версию колонизаторской миссии.",
-                  "conclusion": "Пределы задавал центр."
+                  "role": "fact",
+                  "text": "С 1923 г. (XII съезд РКП(б)) развернулась политика «коренизации»: делопроизводство, школы, пресса и театры переводились на национальные языки, для десятков малых народов создавалась письменность, выдвигались национальные управленческие кадры."
+                },
+                {
+                  "role": "analysis",
+                  "text": "«Коренизация» способствовала росту грамотности и формированию национальных интеллигенций, однако на практике нередко ущемляла права меньшинств внутри республик и к началу 1930-х гг. стала сворачиваться властью под лозунгом борьбы с «буржуазным национализмом»."
+                },
+                {
+                  "role": "view",
+                  "text": "Историки (Т. Мартин «Империя положительной деятельности», Е. Ю. Борисенок) отмечают парадокс советского федерализма: формула «национальное по форме, социалистическое по содержанию» укрепила советскую власть в 1920-е, но создала те самые национальные элиты и границы, по которым Союз распался в 1991 году."
                 }
               ],
-              "conclusion": "Национальная политика 1920-х годов создала республики, нации и элиты, но в рамках однопартийной системы; федерация на бумаге сочеталась с централизацией на деле."
+              "traps": [
+                {
+                  "text": "В декабре 1922 года СССР был создан по сталинскому плану «автономизации», включившему Украину и Белоруссию в состав РСФСР.",
+                  "why": "Фактическая ошибка: план автономизации был отвергнут под давлением В. И. Ленина; СССР образовался как союз равноправных республик, в который РСФСР вошла наравне с УССР, БССР и ЗСФСР."
+                },
+                {
+                  "text": "Политика «коренизации» 1920-х годов означала принудительную русификацию всех национальных окраин СССР.",
+                  "why": "Прямо противоположно смыслу термина: «коренизация» была поддержкой коренных (титульных) языков, культур и кадров в союзных и автономных республиках."
+                },
+                {
+                  "text": "В 1922 году в число первых учредителей СССР вошли все 15 союзных республик, включая Литву, Латвию и Эстонию.",
+                  "why": "Грубая ошибка: в 1922 г. договор подписали лишь 4 республики (РСФСР, УССР, БССР, ЗСФСР); Прибалтика вошла в состав СССР только в 1940 году."
+                }
+              ],
+              "conclusion": "Национальная политика 1920-х годов стала сложным компромиссом между унитарной партийной властью и федеративно-национальной формой государства, заложившим долгосрочную архитектуру всего советского пространства."
             }
           ],
           "check": [
@@ -10125,7 +10149,8 @@
           "points": 4,
           "explain": "Не путайте Договор об образовании СССР (30 декабря 1922 года) и первую Конституцию СССР (31 января 1924 года)."
         }
-      ]
+      ],
+      "track": "core"
     },
     {
       "id": "l-interwar-vlast",
@@ -10366,6 +10391,48 @@
                   "how": "«Левые» (Троцкий) требовали форсировать индустриализацию за счёт деревни; «правые» (Бухарин) — сохранить нэп и союз с крестьянством. Сталин сначала разгромил левых, затем перенял их курс и разгромил правых."
                 }
               ]
+            },
+            {
+              "type": "system",
+              "title": "Трансформация партийной власти в 1920-е годы: 1923–1924 → 1929 год",
+              "stages": [
+                {
+                  "label": "Коллективное руководство Политбюро",
+                  "period": "1923 — 1925",
+                  "summary": "Соперничество нескольких равновеликих лидеров (Троцкий, Зиновьев, Каменев, Сталин, Бухарин, Рыков) при формальном запрете фракций.",
+                  "nodes": [
+                    {
+                      "title": "Авторитет «старой гвардии» и открытые дискуссии",
+                      "role": "Споры велись на пленумах, съездах и в «Правде» (дискуссии 1923 и 1925 гг.); проигравших ещё не арестовывали."
+                    },
+                    {
+                      "title": "Секретариат ЦК (Генсек И. В. Сталин с апреля 1922)",
+                      "role": "Считавшийся «техническим» аппарат подбирал и распределял секретарей губкомов и обкомов по всей стране.",
+                      "weak": "Позволил Сталину постепенно сформировать лояльное большинство среди делегатов съездов, предопределяя исход голосований."
+                    }
+                  ]
+                },
+                {
+                  "label": "Единоличная власть Генерального секретаря",
+                  "period": "к концу 1929 года",
+                  "summary": "Последовательный разгром всех оппозиций с опорой на аппарат и «ленинский призыв».",
+                  "nodes": [
+                    {
+                      "title": "Поражение «левых» (1923–1927)",
+                      "role": "Сначала «тройка» (Сталин–Зиновьев–Каменев) оттеснила Троцкого; затем блок Сталина с Бухариным разбил «новую» (1925) и «объединённую» (1926–1927) оппозиции — XV съезд исключил их из партии."
+                    },
+                    {
+                      "title": "Разгром «правого уклона» (1928–1929)",
+                      "role": "Перейдя к форсированной индустриализации и коллективизации, Сталин вывел из Политбюро вчерашних союзников — Бухарина, Рыкова и Томского."
+                    },
+                    {
+                      "title": "Резолюция X съезда «О единстве партии» как орудие",
+                      "role": "Запрет фракций позволял объявлять любую критику большинства «антипартийным уклоном»."
+                    }
+                  ]
+                }
+              ],
+              "note": "Победа Сталина стала победой партийного аппарата над революционными ораторами и теоретиками: уже к 50-летию Сталина (декабрь 1929) в стране начал складываться официальный культ личности вождя."
             }
           ],
           "check": [
@@ -10445,29 +10512,67 @@
               "note": "После Ленина в партии господствовала идея «коллективного руководства»: С. Коэн видел его гарантов в узкой группе — «\"основное ядро ленинцев\", пятеро из шести человек, о которых Ленин писал в своем \"Завещании\": Троцкий, Сталин, Каменев, Зиновьев и Бухарин». Спор идёт о том, была ли победа одного из них неизбежной."
             },
             {
-              "type": "argument",
+              "type": "essay-builder",
               "task": "Объяснить причины победы И. В. Сталина во внутрипартийной борьбе 1920-х годов",
-              "thesis": "Сталин победил благодаря контролю над партийным аппаратом, запрету фракций, обезоружившему оппозицию, и тактике, позволившей бить соперников поодиночке.",
-              "args": [
+              "thesis": "И. В. Сталин победил более известных теоретиков и ораторов революции благодаря контролю над кадровым аппаратом ЦК, гибкому маневрированию коалициями (разбивая соперников поодиночке) и выдвижению понятного партийной массе лозунга «построения социализма в одной стране».",
+              "steps": [
                 {
-                  "fact": "В 1922 году Сталин стал генсеком и через аппарат расставлял секретарей, влиявших на выборы делегатов; «ленинский призыв» 1924 года привёл в партию свыше 240 тысяч новичков.",
-                  "analysis": "Контроль над кадрами давал большинство на съездах, а новые члены партии чаще поддерживали аппарат.",
-                  "view": "Л. Д. Троцкий («Преданная революция») видел в победе Сталина победу бюрократии и писал, что «наиболее злокачественным продуктом изолированности и отсталости является спрут бюрократизма».",
-                  "conclusion": "Аппарат стал главной опорой генсека."
+                  "role": "fact",
+                  "text": "С апреля 1922 г. Сталин занимал пост Генерального секретаря ЦК РКП(б) и контролировал Учраспред — подбор и назначение региональных секретарей и делегатов партийных съездов; после смерти Ленина (1924) в партию по «ленинскому призыву» влилось более 240 тыс. новых членов."
                 },
                 {
-                  "fact": "Резолюция X съезда «О единстве партии» запретила фракции; оппозицию 1923 года осудили как «мелкобуржуазный уклон», а в 1927 году Троцкого и Зиновьева исключили из партии.",
-                  "analysis": "Любая организованная критика превращалась в нарушение дисциплины.",
-                  "conclusion": "Запрет фракций обезоружил оппозицию."
+                  "role": "analysis",
+                  "text": "Новые партийцы и региональный аппарат были обязаны карьерой Секретариату ЦК и не имели личной памяти о дореволюционных заслугах Троцкого, Зиновьева или Бухарина, что обеспечивало Сталину гарантированное большинство на съездах."
                 },
                 {
-                  "fact": "Сталин бил соперников поодиночке: с Зиновьевым и Каменевым — против Троцкого, с Бухариным — против «новой» и объединённой оппозиции, затем перенял курс «левых» и разгромил «правых».",
-                  "analysis": "Тактика «центриста» и раскол соперников позволили ему остаться последним из ленинского «ядра».",
-                  "view": "Д. И. Апальков («Коллективное руководство большевистской партии как модель власти…») считает, что пост генсека не был определяющим: судьба коллективного руководства зависела от способности вождей соблюдать его негласные правила.",
-                  "conclusion": "Победу решили тактика и ошибки соперников."
+                  "role": "fact",
+                  "text": "Сталин умело использовал тактику временных блоков и резолюцию X съезда «О единстве партии»: в 1923–1924 гг. в союзе с Зиновьевым и Каменевым он оттеснил Троцкого, в 1925–1927 гг. вместе с Бухариным разгромил «новую» и «объединённую» оппозицию, а в 1928–1929 гг. расправился с «правым уклоном» Бухарина и Рыкова."
+                },
+                {
+                  "role": "fact",
+                  "text": "Идеологически Сталин противопоставил «перманентной революции» Троцкого простой и обнадёживающий тезис о возможности построения социализма в одной, отдельно взятой стране (1924–1925)."
+                },
+                {
+                  "role": "view",
+                  "text": "Историки (О. В. Хлевнюк, С. Коэн) показывают, что соперники Сталина (особенно Зиновьев и Каменев в 1924 г., скрывшие «Письмо к съезду») недооценили его политическую волю и аппаратную хватку, а когда объединились в 1926 г., время уже было упущено."
                 }
               ],
-              "conclusion": "Победа Сталина стала результатом сочетания аппаратной власти, однопартийной диктатуры с запретом фракций и умелой тактики; к 1929 году коллективное руководство сменилось единоличной властью."
+              "traps": [
+                {
+                  "text": "Сталин одержал победу в 1924 году, поскольку В. И. Ленин в «Письме к съезду» прямо назвал его своим единственным преемником.",
+                  "why": "Прямо противоположно источнику: в «Письме к съезду» (декабрь 1922 — январь 1923) Ленин предложил переместить Сталина с поста Генсека из-за грубости и «необъятной власти»."
+                },
+                {
+                  "text": "Уже в 1925–1927 годах Сталин расстрелял Троцкого, Зиновьева, Каменева и Бухарина.",
+                  "why": "Хронологическая ошибка: в 1920-е гг. оппонентов снимали с постов, исключали из партии или ссылали (Троцкого выслали из СССР в 1929 г.); физическое уничтожение бывших соратников произошло на Московских процессах 1936–1938 гг. (Троцкого убили в Мексике в 1940 г.)."
+                },
+                {
+                  "text": "Н. И. Бухарин в 1928–1929 годах требовал немедленной сплошной коллективизации, а Сталин защищал НЭП.",
+                  "why": "Всё наоборот: именно Бухарин («правый уклон») защищал сохранение НЭПа и постепенную кооперацию, а Сталин перешёл к форсированной индустриализации и коллективизации."
+                }
+              ],
+              "conclusion": "Таким образом, к 1929 году сочетание аппаратного контроля, политической гибкости и созвучия настроениям нового партийного слоя превратило Сталина из «одного из равных» в единоличного вождя СССР."
+            },
+            {
+              "type": "source-compare",
+              "title": "Предупреждение и диагноз: В. И. Ленин (1922) vs Л. Д. Троцкий (1936)",
+              "question": "Как два главных деятеля Октября объясняли возвышение И. В. Сталина и перерождение партийного аппарата?",
+              "sources": [
+                {
+                  "label": "В. И. Ленин, «Письмо к съезду» (декабрь 1922 — январь 1923)",
+                  "author": "В. И. Ленин",
+                  "date": "1922–1923",
+                  "excerpt": "Тов. Сталин, сделавшись генсеком, сосредоточил в своих руках необъятную власть, и я не уверен, сумеет ли он всегда достаточно осторожно пользоваться этой властью. … Сталин слишком груб… Поэтому я предлагаю товарищам обдумать способ перемещения Сталина с этого места и назначить на это место другого человека…"
+                },
+                {
+                  "label": "Л. Д. Троцкий, «Преданная революция» (в эмиграции, 1936)",
+                  "author": "Л. Д. Троцкий",
+                  "date": "1936",
+                  "excerpt": "«Теория» социализма в отдельной стране, самим Сталиным нигде, кстати сказать, не изложенная и не обоснованная, сводилась к той достаточно бесплодной внеисторической мысли, что, благодаря естественным богатствам страны, социалистическое общество может быть построено в географических границах СССР. <…> Но наиболее злокачественным продуктом изолированности и отсталости является спрут бюрократизма."
+                }
+              ],
+              "facts": "Ленин ещё в конце 1922 г. увидел опасность концентрации кадровой власти в руках Генсека и предложил сместить Сталина, но в мае 1924 г. Зиновьев и Каменев спасли Сталина, не дав опубликовать «Завещание». К 1936 г. изгнанный Троцкий констатировал торжество бюрократического аппарата, выдвинувшего привлекательный для уставшего от революций слоя лозунг «социализма в одной стране».",
+              "bias": "Ленин видел проблему прежде всего в личных чертах Сталина и расколе Политбюро (не ставя под сомнение саму однопартийную диктатуру). Троцкий в эмиграции давал резкую полемическую оценку победившему противнику, объясняя своё поражение «бюрократическим термидором», но замалчивая собственный вклад в создание репрессивно-командных практик 1918–1921 гг."
             }
           ],
           "check": [
@@ -10798,7 +10903,8 @@
           "points": 4,
           "explain": "Не путайте «новую оппозицию» (1925, Зиновьев и Каменев) и объединённую оппозицию (1926–1927, вместе с Троцким)."
         }
-      ]
+      ],
+      "track": "core"
     },
     {
       "id": "l-interwar-industrializatsiya",
@@ -10915,6 +11021,50 @@
                 ]
               ],
               "note": "Уже в 1929–1930 годах задания произвольно повышали: выплавку чугуна к концу первой пятилетки подняли с 10 до 17 млн тонн, а выплавили в 1932 году около 6 млн."
+            },
+            {
+              "type": "system",
+              "title": "Перестройка экономики СССР: НЭП → командно-плановая индустриализация (1928–1937)",
+              "stages": [
+                {
+                  "label": "Многоукладная экономика НЭПа",
+                  "period": "1921 — 1928",
+                  "summary": "Государственные тресты на хозрасчёте, частная торговля и мелкое крестьянское хозяйство; ориентировочные «контрольные цифры» Госплана.",
+                  "nodes": [
+                    {
+                      "title": "Рыночный обмен города и деревни",
+                      "role": "Темпы промышленного роста зависели от платежеспособного спроса деревни и объёма добровольных хлебозаготовок.",
+                      "weak": "Не обеспечивала сверхбыстрого перераспределения капитала в тяжёлое машиностроение и ВПК."
+                    },
+                    {
+                      "title": "Сбалансированное развитие групп «А» и «Б»",
+                      "role": "Лёгкая и пищевая промышленность давали товары для обмена на хлеб."
+                    }
+                  ]
+                },
+                {
+                  "label": "Форсированная индустриализация пятилеток",
+                  "period": "1928 — 1937 (I и II пятилетки)",
+                  "summary": "Директивное планирование, абсолютный приоритет тяжёлой индустрии (группа «А») и мобилизация внутренних источников накопления.",
+                  "nodes": [
+                    {
+                      "title": "Директивный пятилетний план (Госплан и ВСНХ/наркоматы)",
+                      "role": "Устанавливал обязательные задания по валовому выпуску (ДнепроГЭС, Магнитка, Кузнецк, СТЗ, Уралмаш, ГАЗ).",
+                      "weak": "Постоянное завышение планов («пятилетка в четыре года») вело к штурмовщине, перекосам и низкому качеству товаров ширпотреба."
+                    },
+                    {
+                      "title": "Внутренние источники финансирования",
+                      "role": "Перекачка средств из деревни (коллективизация и экспорт зерна), займы у населения, инфляция, «Торгсин», продажа музейных ценностей и принудительный труд заключённых ГУЛАГа (Беломорканал и др.).",
+                      "weak": "Оплачена резким падением уровня жизни населения, карточной системой (1929–1935) и трагедией деревни."
+                    },
+                    {
+                      "title": "Энтузиазм и мобилизация труда",
+                      "role": "Ударничество, стахановское движение (с 1935 г.), массовая подготовка инженеров и рабочих кадров наряду с жёсткой трудовой дисциплиной."
+                    }
+                  ]
+                }
+              ],
+              "note": "За две пятилетки СССР превратился из аграрной страны в индустриально-аграрную державу с собственным станкостроением, авиацией и танкопромом — но командная система закрепила хронический дефицит потребительских товаров и нерыночный механизм управления."
             }
           ],
           "check": [
@@ -11118,30 +11268,46 @@
               "note": "Спор идёт о двух вещах: был ли форсированный рывок необходим для выживания страны в войне и могла ли модернизация пройти с меньшими жертвами."
             },
             {
-              "type": "argument",
-              "task": "Оценить итоги индустриализации 1930-х годов",
-              "thesis": "Индустриализация превратила СССР в индустриальную державу и подготовила основу обороны, но была оплачена разорением деревни, падением уровня жизни и принудительным трудом.",
-              "args": [
+              "type": "essay-builder",
+              "task": "Оценить экономические и социальные итоги советской индустриализации 1928–1937 годов",
+              "thesis": "Форсированная индустриализация за одно десятилетие создала мощную тяжёлую и оборонную промышленность, обеспечившую экономическую независимость СССР и победу в будущей войне, но была оплачена огромной социальной ценой и диспропорциями командной экономики.",
+              "steps": [
                 {
-                  "fact": "К 1937 году СССР, по официальным данным, вышел на первое место в Европе и второе в мире по объёму промышленного производства; возникли тракторная, автомобильная, авиационная, химическая отрасли, на Урале и в Сибири — вторая промышленная база.",
-                  "analysis": "Аграрная страна стала индустриальной и создала основу оборонной промышленности, которая станет опорой в войне.",
-                  "view": "Г. И. Ханин («Три варианта первого пятилетнего плана…») считает курс обусловленным огромным отставанием СССР от конкурентов.",
-                  "conclusion": "Экономический рывок состоялся."
+                  "role": "fact",
+                  "text": "В годы I (1928–1932) и II (1933–1937) пятилеток были построены тысячи крупных предприятий — ДнепроГЭС, Магнитогорский и Кузнецкий металлургические комбинаты, Сталинградский и Харьковский тракторные заводы, ГАЗ, Уралмаш, Турксиб; ликвидирована безработица (1930)."
                 },
                 {
-                  "fact": "Доля горожан выросла с 18 % по переписи 1926 года до 33 % в 1939 году; миллионы крестьян стали рабочими, выросли инженерные кадры.",
-                  "analysis": "Индустриализация изменила структуру общества.",
-                  "view": "А. С. Сенявский («Урбанизация России в XX веке») подчёркивает, что форсированная индустриализация «обеспечила высокую социальную мобильность».",
-                  "conclusion": "Общество стало городским."
+                  "role": "analysis",
+                  "text": "СССР вышел на 2-е место в мире по общему объёму промышленного производства (после США) и преодолел зависимость от импорта машин и вооружений, создав индустриальную базу на Востоке (Урал, Кузбасс), спасшую страну в 1941–1942 гг."
                 },
                 {
-                  "fact": "Средства изъяли у деревни, что привело к голоду 1932–1933 годов; до 1935 года действовали карточки, широко применялся труд заключённых; реальные темпы роста были ниже официальных.",
-                  "analysis": "Цена рывка была огромной, а часть ресурсов растратила гонка темпов.",
-                  "view": "О. В. Хлевнюк и Е. А. Осокина доказывают, что «высокая цена сталинской модернизации не была ни единственно возможной, ни оправданной».",
-                  "conclusion": "Рывок оплачен жизнями и уровнем жизни."
+                  "role": "fact",
+                  "text": "В то же время планы I пятилетки в натуральных показателях не были выполнены, лёгкая и пищевая промышленность (группа «Б») хронически отставали, в 1929–1935 гг. действовали карточки, реальные доходы упали, а на крупнейших стройках (Беломорканал, канал Москва–Волга, Норильск) широко использовался принудительный труд ГУЛАГа."
+                },
+                {
+                  "role": "analysis",
+                  "text": "Ставка на внутренние источники накопления («перекачка» из коллективизированной деревни, экспорт хлеба в голодные годы, инфляция и репрессии против «спецов» — Шахтинское дело, дело Промпартии) сделала индустриализацию чрезвычайно затратной и гуманитарно тяжёлой."
+                },
+                {
+                  "role": "view",
+                  "text": "Историки (О. В. Хлевнюк, Р. Дэвис, А. К. Соколов) подчёркивают двойственность итога: созданная в 1930-е гг. мобилизационная индустрия выдержала испытание Второй мировой войной, но оказалась неспособна к переходу на интенсивное мирное развитие в послевоенные десятилетия."
                 }
               ],
-              "conclusion": "Индустриализация дала стране тяжёлую промышленность и городское общество, но её методы — изъятие у деревни, принуждение и штурмовщина — сделали цену рывка огромной; спор о том, была ли она неизбежной, продолжается."
+              "traps": [
+                {
+                  "text": "Советская индустриализация 1930-х годов финансировалась преимущественно за счёт крупных долгосрочных кредитов США и Великобритании.",
+                  "why": "Фактическая ошибка: из-за аннулирования царских долгов (1918) Запад не давал СССР крупных долгосрочных кредитов; индустриализация опиралась на внутренние источники (экспорт зерна, леса, нефти, золота, займы у населения), хотя иностранные инженеры и оборудование действительно закупались за валюту."
+                },
+                {
+                  "text": "В годы первых двух пятилеток приоритет отдавался лёгкой промышленности (группа «Б»), что обеспечило изобилие потребительских товаров.",
+                  "why": "Прямо противоположно реальности: абсолютный приоритет имела тяжёлая и оборонная промышленность (группа «А»), а население жило в условиях дефицита и карточной системы 1929–1935 гг."
+                },
+                {
+                  "text": "Стахановское движение началось ещё в 1928 году с первого дня первой пятилетки.",
+                  "why": "Ошибка датировки: рекорд шахтёра А. Г. Стаханова (102 тонны угля за смену — в 14 раз выше нормы) состоялся в ночь на 31 августа 1935 года, в годы второй пятилетки."
+                }
+              ],
+              "conclusion": "Индустриализация 1930-х годов решила задачу военно-промышленного рывка и урбанизации страны, но утвердила директивную экономику с постоянным перекосом в пользу тяжёлой индустрии в ущерб уровню жизни."
             }
           ],
           "check": [
@@ -11471,7 +11637,8 @@
           "points": 4,
           "explain": "Не путайте Шахтинское дело (1928) и процесс «Промпартии» (1930)."
         }
-      ]
+      ],
+      "track": "core"
     },
     {
       "id": "l-interwar-kollektivizatsiya",
@@ -11684,6 +11851,27 @@
                   "how": "Колхозникам платили не деньгами, а по трудодням — из того, что оставалось после расчётов с государством."
                 }
               ]
+            },
+            {
+              "type": "source-compare",
+              "title": "Два месяца «великого перелома»: речь 27 декабря 1929 года vs «Головокружение от успехов» (2 марта 1930)",
+              "question": "Как и почему изменилась риторика И. В. Сталина в отношении темпов и методов коллективизации всего за два месяца?",
+              "sources": [
+                {
+                  "label": "И. В. Сталин, речь на конференции аграрников-марксистов (27 декабря 1929)",
+                  "author": "И. В. Сталин",
+                  "date": "27 декабря 1929",
+                  "excerpt": "Теперь мы имеем возможность вести решительное наступление на кулачество, сломить его сопротивление, ликвидировать его как класс и заменить его производство производством колхозов и совхозов. … Мы перешли от политики ограничения эксплуататорских тенденций кулачества к политике ликвидации кулачества как класса."
+                },
+                {
+                  "label": "И. В. Сталин, статья «Головокружение от успехов» («Правда», 2 марта 1930)",
+                  "author": "И. В. Сталин",
+                  "date": "2 марта 1930",
+                  "excerpt": "Нельзя насаждать колхозы силой. Это было бы глупо и реакционно. Колхозное движение должно опираться на активную поддержку основных масс крестьянства."
+                }
+              ],
+              "facts": "После декабрьского сигнала Сталина и постановления ЦК от 5 января 1930 г. по всей стране развернулось принудительное загоняние крестьян в колхозы (к марту «коллективизировали» свыше 50% дворов) и раскулачивание. Это вызвало массовый забой скота и тысячи крестьянских восстаний, угрожавших сорвать весенний сев. Статьёй 2 марта 1930 г. Сталин временно отступил, свалив всю вину за насилие на «перегибы» местных работников — после чего из колхозов вышло более половины крестьян, но уже с осени 1930 г. нажим возобновился.",
+              "bias": "Оба текста принадлежат одному автору и показывают классический приём сталинской пропаганды: отдать жёсткую политическую директиву («ликвидация как класса»), а при угрозе социального взрыва выступить в роли «мудрого вождя», осаживающего «ретивых исполнителей на местах»."
             }
           ],
           "check": [
@@ -11822,29 +12010,46 @@
           "text": "Государство добилось своей цели: хлеб оказался под его контролем, заготовки выросли, а миллионы крестьян ушли в города и на стройки, дав индустриализации рабочие руки. Возникла система, позволившая в войну мобилизовать продовольствие.\n\nНо сельское хозяйство понесло тяжёлый урон. Поголовье скота сократилось почти вдвое и вернулось к уровню 1928 года лишь в 1950-е годы; производство зерна в 1930-е годы росло медленно. Были уничтожены самые умелые хозяева, у крестьян отняли интерес к труду. Часть экономистов считает, что из-за потерь скота и падения производства чистый вклад деревни в индустриализацию оказался меньше, чем ожидали её организаторы.\n\nОсобенно остры споры о голоде. На Украине его называют Голодомором; Украина и ряд государств признали его геноцидом украинского народа. Многие историки, в том числе российские, считают голод общей трагедией зерновых районов СССР — Украины, Кубани, Поволжья, Казахстана, вызванной политикой сталинского руководства, но без цели истребить определённый народ. **Большинство исследователей сходятся в одном: голод 1932–1933 годов был следствием политики власти, а не только природы.**",
           "blocks": [
             {
-              "type": "argument",
-              "task": "Оценить последствия коллективизации",
-              "thesis": "Коллективизация дала государству контроль над хлебом и рабочие руки для индустриализации, но разорила деревню и обернулась голодом, унёсшим миллионы жизней.",
-              "args": [
+              "type": "essay-builder",
+              "task": "Оценить социально-экономические и демографические последствия сплошной коллективизации (1929–1934)",
+              "thesis": "Сплошная коллективизация обеспечила государству гарантированное изъятие хлеба и переток миллионов рабочих рук в города для индустриализации, но разрушила традиционную деревню, подорвала животноводство и привела к катастрофическому голоду 1932–1933 годов.",
+              "steps": [
                 {
-                  "fact": "К 1937 году в колхозах состояло около 93 % хозяйств; колхозы сдавали хлеб государству по низким ценам, а доля заготовок в валовом сборе выросла с 14,7 % в 1928 году до 36,9 % в 1932 году.",
-                  "analysis": "Государство получило контроль над хлебом для городов, армии и экспорта, а миллионы крестьян ушли в города и на стройки.",
-                  "view": "Н. А. Ивницкий («Голод 1932–1933 годов: кто виноват?») показывает, что доля заготовок росла при снижении валовых сборов.",
-                  "conclusion": "Цель изъятия хлеба была достигнута."
+                  "role": "fact",
+                  "text": "В 1929–1933 гг. миллионы единоличных хозяйств были объединены в колхозы; по постановлению от 30 января 1930 г. раскулачиванию подверглись сотни тысяч крестьянских семей (свыше 1,8 млн человек отправлены в спецпоселения, наиболее «активные» — в лагеря и под расстрел)."
                 },
                 {
-                  "fact": "Поголовье скота сократилось почти вдвое и восстановилось лишь в 1950-е годы; в 1930–1931 годах выслали около 1,8 млн человек, в том числе самых умелых хозяев.",
-                  "analysis": "Сельское хозяйство надолго потеряло потенциал, а крестьяне — интерес к труду.",
-                  "conclusion": "Деревня была разорена."
+                  "role": "analysis",
+                  "text": "Уничтожение самого предприимчивого и зажиточного слоя крестьянства («кулаков» и крепких середняков), а также массовый забой скота крестьянами перед вступлением в колхоз (поголовье скота сократилось почти вдвое) на десятилетия подорвали производительность сельского хозяйства."
                 },
                 {
-                  "fact": "Голод 1932–1933 годов унёс, по разным оценкам, от 5–7 до 8 млн жизней; закон «о трёх колосках», запрет выезда из голодающих районов, паспорта, которых колхозники не получили.",
-                  "analysis": "Неурожай превратила в катастрофу политика изъятия хлеба и отказа в помощи.",
-                  "view": "В. П. Данилов и И. Е. Зеленин («Организованный голод») видят в законе 7 августа 1932 года, выступлении Сталина и директиве января 1933 года цепь акций по организации «великого голода».",
-                  "conclusion": "Цена коллективизации — миллионы жизней."
+                  "role": "fact",
+                  "text": "Несмотря на падение сборов зерна, государство в 1931–1932 гг. резко увеличило обязательные хлебозаготовки и экспорт зерна ради закупки промышленного оборудования; 7 августа 1932 г. был принят «закон о трёх колосках», а в декабре 1932 г. введена паспортная система, не дававшая паспортов колхозникам."
+                },
+                {
+                  "role": "analysis",
+                  "text": "Чрезмерные изъятия хлеба и запрет на выезд из голодающих районов породили страшный голод 1932–1933 гг. на Украине, Северном Кавказе, в Поволжье, Центральном Черноземье и Казахстане (унесший, по оценкам демографов, от 5 до 7 млн жизней), а колхозники оказались фактически прикреплены к земле за почти бесплатные трудодни."
+                },
+                {
+                  "role": "view",
+                  "text": "Историки (В. П. Данилов, В. В. Кондрашин, Н. А. Ивницкий) показывают, что колхозный строй выполнил фискальную задачу государства — дал хлеб и рабочую силу для пятилеток, — но ценой долгосрочной деградации деревни, с последствиями которой СССР не справился до самого 1991 года."
                 }
               ],
-              "conclusion": "Коллективизация решила задачу, которую ставило руководство, — поставила хлеб под контроль государства, — но превратила колхоз в форму государственного управления деревней и обошлась стране голодом и разорением сельского хозяйства."
+              "traps": [
+                {
+                  "text": "Коллективизация 1929–1933 годов сопровождалась удвоением поголовья скота и резким ростом благосостояния колхозников.",
+                  "why": "Прямо противоположно фактам: поголовье крупного рогатого скота, свиней и овец сократилось почти вдвое (уровень 1928 г. по многим видам скота восстановили лишь в 1950-е гг.), а деревня пережила голод 1932–1933 гг."
+                },
+                {
+                  "text": "Статья И. В. Сталина «Головокружение от успехов» (март 1930) означала окончательный отказ от коллективизации и возвращение к НЭПу.",
+                  "why": "Ошибка: это было лишь временное тактическое отступление перед весенним севом 1930 года; уже с осени 1930 г. началась новая волна коллективизации, и к 1937 г. в колхозах состояло свыше 90% дворов."
+                },
+                {
+                  "text": "После введения паспортной системы в декабре 1932 года все колхозники получили паспорта и право свободно переезжать в города.",
+                  "why": "Прямо противоположно реальности: колхозникам паспортов не выдавали (без справки сельсовета уехать из деревни было почти невозможно); массовая паспортизация села прошла лишь в 1974–1981 гг."
+                }
+              ],
+              "conclusion": "Коллективизация решила тактическую задачу перекачки ресурсов на индустриализацию, но создала глубоко неэффективную и социально несправедливую аграрную систему, оплаченную миллионами человеческих жизней."
             }
           ],
           "check": [
@@ -12178,7 +12383,8 @@
           "points": 4,
           "explain": "Не путайте постановление о сроках коллективизации (5 января 1930 года) и постановление о раскулачивании (30 января 1930 года)."
         }
-      ]
+      ],
+      "track": "core"
     },
     {
       "id": "l-interwar-terror",
@@ -12421,6 +12627,27 @@
                 ]
               ],
               "note": "Обвинителем на открытых процессах выступал прокурор СССР А. Я. Вышинский; доказательствами служили признания, полученные на следствии под давлением."
+            },
+            {
+              "type": "source-compare",
+              "title": "1937 год изнутри власти и глазами её жертвы: И. В. Сталин vs Н. И. Бухарин",
+              "question": "Как обосновывал массовые репрессии И. В. Сталин и как оценивал природу происходившего приговорённый Н. И. Бухарин?",
+              "sources": [
+                {
+                  "label": "И. В. Сталин, доклад на февральско-мартовском пленуме ЦК ВКП(б) (3 марта 1937)",
+                  "author": "Генеральный секретарь ЦК ВКП(б) И. В. Сталин",
+                  "date": "3 марта 1937",
+                  "excerpt": "Нужно разбить и отбросить прочь гнилую теорию о том, что с каждым нашим продвижением вперёд классовая борьба у нас должна будто бы всё более и более затухать, что по мере наших успехов классовый враг становится будто бы всё более и более ручным."
+                },
+                {
+                  "label": "Н. И. Бухарин, письмо «Будущему поколению руководителей партии» (февраль 1937)",
+                  "author": "Бывший член Политбюро Н. И. Бухарин (написано перед арестом)",
+                  "date": "февраль 1937",
+                  "excerpt": "Я ухожу из жизни. Я опускаю голову не перед пролетарской секирой, должной быть беспощадной, но и целомудренной. Я чувствую свою беспомощность перед адской машиной, которая, по-видимому, пользуется методами средневековья, обладает исполинской силой, фабрикует организованную клевету, действует смело и уверенно."
+                }
+              ],
+              "facts": "На февральско-мартовском пленуме 1937 года Сталин дал идеологическую санкцию на Большой террор тезисом об «обострении классовой борьбы по мере продвижения к социализму» — всего через три месяца после принятия «самой демократической» Конституции 1936 года. На том же пленуме был арестован Бухарин, заранее продиктовавший жене письмо, где описал механизм фабрикации дел и пыток, сохранив при этом веру в «пролетарскую секиру» революции.",
+              "bias": "Речь Сталина — инструмент мобилизации партийной и карательной машины на поиск «внутренних врагов» (чтобы объяснить провалы и перестраховаться перед войной). Письмо Бухарина — личная исповедь «старого большевика», который ужасается «адской машине» НКВД, но сам не отвергает принципиальную допустимость революционного насилия."
             }
           ],
           "check": [
@@ -12477,6 +12704,50 @@
                   "how": "Приказ № 00447 был направлен против бывших кулаков, уголовников, бывших членов других партий, священников; «национальные операции» — против поляков, немцев, латышей, финнов, бывших работников КВЖД."
                 }
               ]
+            },
+            {
+              "type": "system",
+              "title": "Политико-правовой фасад и реальность конца 1930-х: Конституция 1936 года vs механизм Большого террора",
+              "stages": [
+                {
+                  "label": "Конституционный фасад («Сталинская конституция»)",
+                  "period": "5 декабря 1936 года",
+                  "summary": "Провозглашение победы социализма, всеобщего избирательного права (отмена «лишенцев») и гражданских свобод.",
+                  "nodes": [
+                    {
+                      "title": "Верховный Совет СССР и всеобщие выборы",
+                      "role": "Заменил Съезд Советов; формально закрепил равные прямые тайные выборы, свободу слова, собраний и неприкосновенность личности.",
+                      "weak": "Выборы проходили на безальтернативной основе («блок коммунистов и беспартийных»), а ст. 126 закрепляла руководящую роль единственной партии — ВКП(б)."
+                    },
+                    {
+                      "title": "Официальный образ «счастливой страны»",
+                      "role": "Ориентирован на внутреннюю консолидацию и привлечение симпатий западных демократий перед лицом фашизма."
+                    }
+                  ]
+                },
+                {
+                  "label": "Реальный механизм Большого террора",
+                  "period": "июль 1937 — ноябрь 1938",
+                  "summary": "Централизованные массовые операции НКВД по квотам («лимитам»), открытые показательные процессы и чистка армии.",
+                  "nodes": [
+                    {
+                      "title": "Приказ НКВД № 00447 («кулацкая операция») и «национальные операции»",
+                      "role": "По решению Политбюро регионам спускались твёрдые лимиты на расстрел (1-я категория) и лагеря (2-я категория); дела штамповались внесудебными «тройками» и «двойками».",
+                      "weak": "Местные органы НКВД «перевыполняли план», прося дополнительных лимитов; за 1937–1938 гг. расстреляно свыше 680 тысяч человек."
+                    },
+                    {
+                      "title": "Московские процессы (1936–1938) и «дело военных» (1937)",
+                      "role": "Физическое уничтожение «ленинской гвардии» (Зиновьев, Каменев, Пятаков, Бухарин, Рыков) и высшего комсостава РККА (Тухачевский, Якир, Уборевич, Блюхер, Егоров).",
+                      "weak": "Чистка командного состава обезглавила Красную армию накануне Второй мировой войны, тяжело сказавшись в 1939–1941 гг."
+                    },
+                    {
+                      "title": "ГУЛАГ как часть экономики",
+                      "role": "Сеть исправительно-трудовых лагерей (до 1,5–2 млн заключённых одновременно) обеспечивала дармовой рабочей силой лесоповал, добычу золота и стройки."
+                    }
+                  ]
+                }
+              ],
+              "note": "Документы архивов (публикации 1990–2000-х гг.) окончательно опровергли миф о «стихийном произволе Ежова»: Большой террор был спланирован, запущен и остановлен (ноябрь 1938) прямыми директивами Политбюро и лично И. В. Сталина."
             }
           ],
           "check": [
@@ -12564,29 +12835,46 @@
               "note": "Архивы 1990-х годов показали, что массовые операции планировались в центре; многие историки видят главный мотив в стремлении уничтожить потенциальную «пятую колонну» перед ожидаемой войной. Почти все согласны: без воли Сталина террор такого масштаба был бы невозможен."
             },
             {
-              "type": "argument",
-              "task": "Выявить причины массовых репрессий 1937–1938 годов",
-              "thesis": "Большой террор был порождён диктатурой Сталина и стремлением уничтожить потенциальных врагов перед войной, а усердие местных исполнителей умножило его масштаб.",
-              "args": [
+              "type": "essay-builder",
+              "task": "Выявить причины и исторические последствия Большого террора 1937–1938 годов",
+              "thesis": "Большой террор 1937–1938 годов был централизованной политической кампанией сталинского руководства, направленной на окончательное устранение любых потенциальных соперников и «неблагонадёжных слоёв» перед надвигающейся большой войной, но привёл к тяжёлому ослаблению армии, управления и общества.",
+              "steps": [
                 {
-                  "fact": "Сталин сосредоточил единоличную власть; закон 1 декабря 1934 года упростил расправу; Сталин лично утверждал расстрельные списки на десятки тысяч человек.",
-                  "analysis": "Террор планировался и направлялся из центра.",
-                  "view": "Л. А. Гордон и Э. В. Клопов («Что это было?») писали, что «политическим режимом — только им — были обусловлены массовые репрессии».",
-                  "conclusion": "Источник террора — диктатура."
+                  "role": "fact",
+                  "text": "Поводом к раскручиванию репрессий стало убийство С. М. Кирова (1 декабря 1934) и постановление ЦИК об ускоренном ведении дел о терроре; в 1936–1938 гг. прошли три открытых Московских процесса над бывшими лидерами оппозиции (Зиновьев, Каменев, Бухарин, Рыков), в 1937 г. — «дело Тухачевского» и чистка комсостава РККА."
                 },
                 {
-                  "fact": "Приказ № 00447 был направлен против бывших кулаков, вернувшихся из ссылки, бывших членов других партий, священников, а «национальные операции» — против поляков, немцев, латышей; в Германии правил Гитлер, в Испании шла война.",
-                  "analysis": "Руководство стремилось заранее уничтожить возможную «пятую колонну» перед ожидаемой войной.",
-                  "conclusion": "Террор был превентивной «чисткой тыла»."
+                  "role": "analysis",
+                  "text": "Уничтожая «старую гвардию» и независимых военачальников, Сталин гарантировал абсолютную управляемость партийной и военной вертикали, заменяя прежние кадры молодыми выдвиженцами, лично обязанными ему карьерой."
                 },
                 {
-                  "fact": "Местные руководители просили и получали увеличение лимитов, «тройки» рассматривали дела заочно, доносы и карьерные мотивы раскручивали репрессии.",
-                  "analysis": "Машина репрессий поощряла усердие исполнителей, и террор охватил всё общество.",
-                  "view": "Ю. Н. Жуков и А. Н. Дугин («Тайны архивов НКВД СССР: 1937–1938») подчёркивают роль секретарей обкомов, запрашивавших лимиты, хотя решения о лимитах утверждало Политбюро.",
-                  "conclusion": "Инициатива мест умножила масштаб террора."
+                  "role": "fact",
+                  "text": "Основную массу жертв составили не партийные верхи, а рядовые граждане в ходе массовых операций НКВД (приказ № 00447 от 30 июля 1937 г. и «национальные операции» — польская, немецкая и др.): по данным архивов, за 1937–1938 гг. было арестовано свыше 1,5 млн человек, из них более 681 тыс. расстреляны."
+                },
+                {
+                  "role": "analysis",
+                  "text": "В предчувствии большой войны руководство стремилось превентивно «зачистить» страну от всех социально и этнически «неблагонадёжных» («бывших кулаков», выходцев из сословий, лиц с зарубежными связями), чтобы исключить «пятую колонну» в тылу."
+                },
+                {
+                  "role": "view",
+                  "text": "Историки (О. В. Хлевнюк «Хозяин», В. Н. Земсков) подчёркивают, что террор не укрепил, а ослабил обороноспособность СССР: массовые аресты командиров РККА, авиаконструкторов и наркомов дезорганизовали армию и промышленность накануне 1941 года."
                 }
               ],
-              "conclusion": "Большой террор вырос из природы сталинского режима и страха перед «пятой колонной», а исполнители на местах увеличили его масштаб; в 1937–1938 годах арестовали около 1,6 млн человек и вынесли около 680 тысяч смертных приговоров."
+              "traps": [
+                {
+                  "text": "Большой террор 1937–1938 годов был исключительно инициативой наркома НКВД Н. И. Ежова, действовавшего втайне от Сталина.",
+                  "why": "Опровергнуто архивами: все массовые операции (включая приказ № 00447), региональные лимиты и сотни расстрельных списков утверждались лично Сталиным и Политбюро; смещение Ежова в ноябре 1938 г. стало способом «списать» издержки кампании."
+                },
+                {
+                  "text": "Жертвами репрессий 1937–1938 годов становились исключительно высшие партийные руководители и генералы.",
+                  "why": "Распространённый миф: элита составляла лишь небольшую часть погибших; подавляющее большинство (>90%) расстрелянных и осуждённых по приказу № 00447 и «национальным операциям» были обычными крестьянами, рабочими, служащими и интеллигенцией."
+                },
+                {
+                  "text": "Конституция СССР 1936 года официально закрепила существование внесудебных «троек» НКВД и лишение избирательных прав кулаков.",
+                  "why": "Двойная ошибка: Конституция 1936 г. как раз отменила категорию «лишенцев» и провозгласила неприкосновенность личности — внесудебные «тройки» действовали в вопиющем противоречии с её текстом."
+                }
+              ],
+              "conclusion": "Большой террор окончательно оформил тоталитарный режим личной власти И. В. Сталина, уничтожил любые ростки оппозиции и парализовал общество страхом, нанеся тяжёлый урон кадровому и военному потенциалу СССР."
             }
           ],
           "check": [
@@ -12929,7 +13217,8 @@
           "points": 4,
           "explain": "Не путайте приказ НКВД № 00447 (1937) и постановление ЦИК от 1 декабря 1934 года."
         }
-      ]
+      ],
+      "track": "core"
     },
     {
       "id": "l-interwar-vneshnyaya-1920",
@@ -13037,6 +13326,44 @@
                 }
               ],
               "note": "Автор обзора Е. Н. Емельянова приходит к выводу, что государственные интересы оказались для руководства РКП(б) важнее: выступление в Германии не состоялось, потому что могло вызвать новую европейскую войну, которой тогда хотели избежать и великие державы, и СССР."
+            },
+            {
+              "type": "system",
+              "title": "Двойственность советской внешней политики 1920-х годов: Наркоминдел vs Коминтерн",
+              "stages": [
+                {
+                  "label": "Линия Наркоминдела (Г. В. Чичерин)",
+                  "period": "1921 — 1929",
+                  "summary": "Прагматическая дипломатия: выход из изоляции, мирное сосуществование, торговые договоры и дипломатическое признание.",
+                  "nodes": [
+                    {
+                      "title": "Рапалльский договор с Германией (16 апреля 1922)",
+                      "role": "Взаимный отказ от претензий, восстановление дипотношений, торговля и секретное военно-техническое сотрудничество двух «изгоев» Версаля."
+                    },
+                    {
+                      "title": "«Полоса признаний» (1924–1925)",
+                      "role": "Дипломатическое признание СССР Великобританией, Францией, Италией, Японией и др. (США — только в 1933 г.)."
+                    }
+                  ]
+                },
+                {
+                  "label": "Линия Коминтерна (создан в марте 1919)",
+                  "period": "1919 — 1929",
+                  "summary": "Поддержка мирового революционного движения и компартий за рубежом как «штаба мировой революции».",
+                  "nodes": [
+                    {
+                      "title": "Ставка на революции в Европе и Азии",
+                      "role": "Подготовка восстания в Германии (1923), помощь революции в Китае (Гоминьдан и КПК), поддержка всеобщей забастовки в Англии (1926).",
+                      "weak": "Постоянно подрывала доверие западных правительств к Наркоминделу: в 1927 г. Англия разорвала дипотношения с СССР («военная тревога»), а в 1929 г. вспыхнул конфликт на КВЖД в Китае."
+                    },
+                    {
+                      "title": "Подчинение Коминтерна интересам СССР",
+                      "role": "К концу 1920-х гг. мировой революции не случилось, и Коминтерн фактически превратился в инструмент советской внешней политики (тактика «класс против класса» 1928 г.)."
+                    }
+                  ]
+                }
+              ],
+              "note": "Противоречие между прагматичной дипломатией Наркоминдела и революционной риторикой Коминтерна оставалось главной особенностью внешней политики СССР вплоть до поворота к коллективной безопасности в 1933–1934 гг."
             }
           ],
           "check": [
@@ -13202,29 +13529,46 @@
           "text": "Китайско-Восточная железная дорога через Маньчжурию была построена Россией в 1897–1903 годах и связывала Забайкалье с Владивостоком. По соглашению 1924 года ею управляли совместно СССР и Китай, но фактически дорогой руководила советская администрация. Летом 1929 года маньчжурские власти во главе с маршалом Чжан Сюэляном захватили дорогу и арестовали многих советских служащих. СССР разорвал отношения с Китаем.\n\nДля отпора создали Особую Дальневосточную армию во главе с [[p-blyukher|В. К. Блюхером]], который в 1924–1927 годах был военным советником в Китае. Осенью 1929 года она разбила китайские войска в нескольких операциях, в том числе у станций Чжалайнор и Маньчжурия. Хабаровский протокол 22 декабря 1929 года восстановил прежний порядок на дороге — так завершился [[e-konflikt-na-kvzhd-1929|конфликт на КВЖД]] (1929). США напомнили сторонам о пакте Бриана — Келлога 1928 года об отказе от войны, к которому присоединился и СССР, но Москва отвергла вмешательство.\n\nВ 1930 году больного Чичерина сменил [[p-litvinov|М. М. Литвинов]]. Вскоре обстановка на Востоке изменилась: в 1931 году Япония оккупировала Маньчжурию, а в 1935 году СССР продал КВЖД марионеточному государству Маньчжоу-го. **За десятилетие СССР вышел из изоляции и получил признание большинства государств, но доверия так и не добился**, а главная угроза к началу 1930-х годов сместилась от Англии к Японии, а затем к Германии.",
           "blocks": [
             {
-              "type": "argument",
-              "task": "Охарактеризовать внешнюю политику СССР в 1920-е годы",
-              "thesis": "Советская внешняя политика 1920-х годов сочетала курс на признание и торговлю с курсом на мировую революцию; страна вышла из изоляции, но доверия так и не добилась.",
-              "args": [
+              "type": "essay-builder",
+              "task": "Охарактеризовать главные направления и противоречия внешней политики СССР в 1920-е годы",
+              "thesis": "В 1920-е годы Советский Союз сумел прорвать международную изоляцию и добиться дипломатического признания большинства держав, но внутренняя двойственность между прагматизмом Наркоминдела и революционной активностью Коминтерна постоянно порождала острые кризисы.",
+              "steps": [
                 {
-                  "fact": "Чичерин добивался признания и торговых договоров: в 1921 году — соглашение с Англией, в 1922 году — Рапалльский договор, в 1924–1925 годах — «полоса признаний».",
-                  "analysis": "Советское государство вышло из изоляции и получило доступ к торговле и технике.",
-                  "view": "С. В. Милованов («Историки СССР — РФ о советско-германском военном сотрудничестве…») подчёркивает общие интересы Германии и СССР, исключённых Версальским договором из числа великих держав.",
-                  "conclusion": "Курс на признание принёс результаты."
+                  "role": "fact",
+                  "text": "На Генуэзской конференции (апрель 1922) советская делегация (Г. В. Чичерин) отвергла требования Запада о выплате царских долгов без встречного учёта ущерба от интервенции и заключила с Германией Рапалльский договор (16 апреля 1922), восстановив дипотношения и экономическое сотрудничество."
                 },
                 {
-                  "fact": "Коминтерн готовил революции: осенью 1923 года — восстание в Германии, кончившееся выступлением в Гамбурге; в 1926 году советские профсоюзы помогали бастующим британским горнякам.",
-                  "analysis": "Двойственность курса подрывала доверие к советской дипломатии.",
-                  "view": "М. И. Мельтюхов («Красная Армия и несостоявшаяся революция в Германии (1923)») показывает, что в 1923 году Москва предпочитала локальную революцию без интервенции и большой войны.",
-                  "conclusion": "Государственные интересы постепенно брали верх над революционными."
+                  "role": "analysis",
+                  "text": "Рапалло стало крупным прорывом: расколов единый фронт западных держав, СССР открыл дорогу к «полосе признаний» 1924–1925 годов (Великобритания, Франция, Италия, Япония), необходимой для торговли и закупки технологий."
                 },
                 {
-                  "fact": "В 1927 году — разрыв с Англией, убийство полпреда Войкова и «военная тревога», в 1929 году — конфликт на КВЖД.",
-                  "analysis": "Признание не принесло доверия, а ощущение угрозы войны стало обоснованием форсированной индустриализации.",
-                  "conclusion": "Внешняя угроза повлияла на внутреннюю политику."
+                  "role": "fact",
+                  "text": "Одновременно созданный в Москве Коминтерн (1919) поддерживал зарубежные компартии, попытку революции в Германии (1923), забастовку горняков в Англии (1926) и национально-революционное движение в Китае."
+                },
+                {
+                  "role": "analysis",
+                  "text": "Вмешательство Коминтерна подрывало дипломатические успехи: в мае 1927 г. после налёта на советское торгпредство «АРКОС» Великобритания разорвала отношения с СССР («военная тревога»), а в 1929 г. вспыхнул вооружённый конфликт на КВЖД."
+                },
+                {
+                  "role": "view",
+                  "text": "Историки (А. О. Чубарьян, М. М. Наринский) отмечают, что уже во второй половине 1920-х гг. расчёт на скорую мировую революцию уступил место защите государственных интересов СССР, но недоверие Запада к «экспорту революции» помешало сближению в 1930-е годы."
                 }
               ],
-              "conclusion": "За десятилетие СССР получил признание большинства государств, но двойственность его курса и страх перед войной определили недоверие Запада и форсированный поворот внутри страны."
+              "traps": [
+                {
+                  "text": "В 1924 году в ходе «полосы признаний» Соединённые Штаты Америки первыми из великих держав установили дипломатические отношения с СССР.",
+                  "why": "Фактическая ошибка: в 1924 г. первой среди великих держав СССР признала Великобритания (правительство лейбористов), а США установили дипотношения с СССР последними — лишь в ноябре 1933 года (при Ф. Рузвельте)."
+                },
+                {
+                  "text": "По Рапалльскому договору 1922 года СССР обязался выплатить Германии все долги царского правительства и репарации.",
+                  "why": "Прямо противоположно условиям договора: стороны взаимно отказались от возмещения военных расходов и претензий по долгам и национализированной собственности."
+                },
+                {
+                  "text": "Конфликт на КВЖД в 1929 году был войной СССР против Японии за обладание Южным Сахалином.",
+                  "why": "Фактическая ошибка: в 1929 г. Особая Дальневосточная армия В. К. Блюхера отразила захват Китайско-Восточной железной дороги китайскими (маньчжурскими) войсками Чжан Сюэляна; столкновения с Японией (Хасан, Халхин-Гол) произошли в 1938–1939 гг."
+                }
+              ],
+              "conclusion": "Таким образом, внешняя политика 1920-х годов вывела СССР из блокады через Рапалло и «полосу признаний», но двойственность Наркоминдела и Коминтерна сохранила глубокое взаимное недоверие с западными демократиями."
             }
           ],
           "check": [
@@ -13538,7 +13882,8 @@
           "points": 4,
           "explain": "Не путайте Генуэзскую конференцию и Рапалльский договор (оба — апрель 1922 года)."
         }
-      ]
+      ],
+      "track": "core"
     },
     {
       "id": "l-interwar-bezopasnost",
@@ -13614,6 +13959,45 @@
                   "text": "СССР вступает в Лигу Наций"
                 }
               ]
+            },
+            {
+              "type": "system",
+              "title": "Поворот советской дипломатии 1930-х: Рапалльская линия → Коллективная безопасность (1933–1938)",
+              "stages": [
+                {
+                  "label": "Антиверсальский курс (Рапалло)",
+                  "period": "1922 — 1933",
+                  "summary": "Сближение с Веймарской Германией, критика Лиги Наций и враждебность Коминтерна к европейским социал-демократам («социал-фашистам»).",
+                  "nodes": [
+                    {
+                      "title": "Опора на Германию и изоляция от Лиги Наций",
+                      "role": "Москва видела главную угрозу в Британии и Франции; с приходом Гитлера к власти (январь 1933) эта опора мгновенно рухнула."
+                    },
+                    {
+                      "title": "Раскол антифашистских сил",
+                      "role": "Запрет Коминтерна на союз с социал-демократами облегчил нацистам захват власти в Германии."
+                    }
+                  ]
+                },
+                {
+                  "label": "Курс коллективной безопасности (М. М. Литвинов)",
+                  "period": "1933 — весна 1939",
+                  "summary": "Попытка создать широкий антиагрессивный фронт с западными демократиями против Германии и Японии.",
+                  "nodes": [
+                    {
+                      "title": "Вступление в Лигу Наций (1934) и договоры 1935 года",
+                      "role": "Признание США (1933), вступление СССР в Лигу Наций, пакты о взаимопомощи с Францией и Чехословакией (1935), тактика «Народных фронтов» (VII конгресс Коминтерна, 1935).",
+                      "weak": "Договор с Чехословакией работал лишь при условии помощи Франции, а Польша и Румыния отказывались пропустить Красную армию через свою территорию."
+                    },
+                    {
+                      "title": "Испытание Испанией (1936–1939) и Мюнхеном (1938)",
+                      "role": "СССР поддержал Испанскую республику, но Британия и Франция выбрали политику «невмешательства» и «умиротворения» агрессора (Мюнхенский сговор 1938 г. без участия СССР).",
+                      "weak": "Мюнхен и тупик Московских переговоров лета 1939 г. окончательно убедили Сталина, что Запад пытается направить агрессию Гитлера на Восток, и привели к смене Литвинова на Молотова (май 1939)."
+                    }
+                  ]
+                }
+              ],
+              "note": "Курс на коллективную безопасность был наиболее конструктивной попыткой остановить Гитлера до 1939 года, но провалился из-за взаимного недоверия: Запад боялся коммунизма и не верил в ослабленную репрессиями РККА, а Москва подозревала Лондон и Париж в новом «Мюнхене» за счёт СССР."
             }
           ],
           "check": [
@@ -13853,29 +14237,46 @@
               "note": "Многие авторы, опираясь на оценки самих Молотова и Ворошилова, винят в провале только Запад; другие видят в нём и выбор Москвы, которая вела параллельный диалог с Германией."
             },
             {
-              "type": "argument",
-              "task": "Объяснить, почему политика коллективной безопасности не удалась",
-              "thesis": "Коллективная безопасность не сложилась, потому что союзы не получили военного наполнения, западные державы предпочли «умиротворение», а в 1939 году обе стороны не доверяли друг другу и искали другие решения.",
-              "args": [
+              "type": "essay-builder",
+              "task": "Объяснить, почему политика коллективной безопасности в Европе в 1933–1939 годах потерпела провал",
+              "thesis": "Система коллективной безопасности не сложилась из-за политики «умиротворения» агрессора со стороны Великобритании и Франции, глубокого взаимного идеологического недоверия между Западом и СССР, ослабления РККА репрессиями 1937–1938 гг. и неуступчивости Польши на переговорах 1939 года.",
+              "steps": [
                 {
-                  "fact": "Договоры 1935 года с Францией и Чехословакией не подкрепили военными конвенциями, а «Восточный пакт» сорвали Германия и Польша.",
-                  "analysis": "Система коллективной безопасности так и не стала действующим военным механизмом.",
-                  "conclusion": "Союзы оставались политическими жестами."
+                  "role": "fact",
+                  "text": "В 1934–1935 гг. СССР вступил в Лигу Наций и подписал договоры о взаимопомощи с Францией и Чехословакией, но во время гражданской войны в Испании (1936–1939) западные демократии придерживались «невмешательства», а в сентябре 1938 г. подписали Мюнхенское соглашение, отдав Гитлеру Судетскую область Чехословакии без участия СССР."
                 },
                 {
-                  "fact": "Англия и Франция проводили «умиротворение»: невмешательство в Испании, Мюнхенское соглашение без участия Чехословакии и СССР.",
-                  "analysis": "Западные демократии не были готовы рисковать ради отпора агрессору; в Москве Мюнхен восприняли как попытку направить Германию на восток.",
-                  "view": "П. А. Искендеров («Мюнхенское соглашение 1938 г.: пролог к новой войне») считает внешнюю политику Великобритании одним из ключевых факторов, питавших экспансионизм Германии.",
-                  "conclusion": "Политика умиротворения подорвала коллективную безопасность."
+                  "role": "analysis",
+                  "text": "Мюнхен разрушил доверие к западным гарантиям и показал Москве, что Лондон и Париж готовы уступать Гитлеру Восточную Европу ради сохранения мира на Западе."
                 },
                 {
-                  "fact": "В мае 1939 года Литвинова сменил Молотов; в августе миссии Англии и Франции не имели полномочий, Польша отказалась пропустить Красную армию, а 23 августа в Москву прилетел Риббентроп.",
-                  "analysis": "Взаимное недоверие и готовность Москвы к лавированию между блоками похоронили тройственный союз.",
-                  "view": "М. М. Наринский писал, что смещение Литвинова означало «отход советского руководства от политики коллективной безопасности».",
-                  "conclusion": "От союза отказались обе стороны."
+                  "role": "fact",
+                  "text": "На англо-франко-советских переговорах в Москве (апрель — август 1939) западные делегации прибыли на тихоходном пароходе без полномочий подписывать военную конвенцию, а Польша категорически отказалась пропустить Красную армию через свою территорию."
+                },
+                {
+                  "role": "analysis",
+                  "text": "Со своей стороны Большой террор 1937–1938 гг. и чистка высшего комсостава РККА (Тухачевский и др.) убедили Лондон и Париж в военной слабости и политической ненадёжности СССР, а СССР в свою очередь воевал с Японией у Халхин-Гола (лето 1939) и опасался войны на два фронта."
+                },
+                {
+                  "role": "view",
+                  "text": "Историки (М. М. Наринский, А. О. Чубарьян, Г. Робертс) отмечают общую ответственность сторон: нежелание Лондона и Парижа идти на равноправный военный союз с Москвой и прагматичный цинизм Сталина, сменившего Литвинова на Молотова (май 1939), открыли дорогу пакту с Германией."
                 }
               ],
-              "conclusion": "Коллективная безопасность провалилась из-за слабости самих союзов, политики умиротворения и взаимного недоверия; её крах открыл путь к пакту Молотова — Риббентропа и мировой войне."
+              "traps": [
+                {
+                  "text": "СССР участвовал в Мюнхенской конференции 1938 года и подписал соглашение о разделе Чехословакии вместе с Англией, Францией и Германией.",
+                  "why": "Грубая фактическая ошибка: СССР на Мюнхенскую конференцию вообще не пригласили; советское руководство осудило Мюнхен и заявляло о готовности выполнить обязательства перед Чехословакией."
+                },
+                {
+                  "text": "В боях у озера Хасан (1938) и на реке Халхин-Гол (1939) Красная армия сражалась против германского вермахта.",
+                  "why": "Ошибка: и Хасан, и Халхин-Гол (где победил корпус Г. К. Жукова) были локальными войнами с Японией на Дальнем Востоке и в Монголии, отбившими у Токио желание нападать на СССР в 1941 г."
+                },
+                {
+                  "text": "С 1933 по 1939 год СССР возглавлял антифашистскую Лигу Наций вместе с Германией и Японией.",
+                  "why": "Ошибка: Германия и Япония вышли из Лиги Наций в 1933 г., а СССР вступил в неё в 1934 г. именно ради сдерживания агрессоров (и был исключён в декабре 1939 г. за войну с Финляндией)."
+                }
+              ],
+              "conclusion": "Провал коллективной безопасности летом 1939 года разрушил последний шанс остановить Гитлера единым фронтом, поставив СССР перед выбором между изоляцией в войне на два фронта и сделкой с Германией."
             }
           ],
           "check": [
@@ -14198,7 +14599,8 @@
           "points": 4,
           "explain": "Не путайте договоры о взаимной помощи с Францией и Чехословакией (1935) и Мюнхенское соглашение (1938)."
         }
-      ]
+      ],
+      "track": "core"
     },
     {
       "id": "l-interwar-1939-1941",
@@ -14306,6 +14708,49 @@
                 }
               ],
               "note": "Спор идёт о двух вопросах: был ли у СССР другой выход после Мюнхена и провала переговоров с Западом и можно ли оправдать секретный протокол, решавший судьбу соседей."
+            },
+            {
+              "type": "system",
+              "title": "Внешняя политика СССР накануне войны: 1933–1938 → 1939–1941 годы",
+              "stages": [
+                {
+                  "label": "Коллективная безопасность",
+                  "period": "1933 — весна 1939",
+                  "summary": "Ставка на Лигу Наций, договоры с Францией и Чехословакией и антифашистскую риторику.",
+                  "nodes": [
+                    {
+                      "title": "Попытка союза с Западом",
+                      "role": "М. М. Литвинов добивался обязывающего военного пакта против Германии; зашла в тупик после Мюнхена и летних переговоров 1939 г."
+                    },
+                    {
+                      "title": "Угроза войны на два фронта",
+                      "role": "Летом 1939 г. СССР уже вёл бои с Японией на Халхин-Голе."
+                    }
+                  ]
+                },
+                {
+                  "label": "Пакт с Германией и создание «буферной зоны»",
+                  "period": "август 1939 — июнь 1941",
+                  "summary": "Отсрочка войны с Германией и расширение западных границ ценой раздела Восточной Европы и разрыва с Западом.",
+                  "nodes": [
+                    {
+                      "title": "Пакт Молотова — Риббентропа (23 августа 1939) и секретный протокол",
+                      "role": "Договор о ненападении + разграничение сфер влияния в Восточной Европе; в сентябре — Договор о дружбе и границе.",
+                      "weak": "Помог Германии избежать войны на два фронта в 1939–1940 гг., скомпрометировал СССР морально-политически и уничтожил буферные государства, создав общую советско-германскую границу."
+                    },
+                    {
+                      "title": "Расширение западных границ (1939–1940)",
+                      "role": "Присоединение Западной Украины и Западной Белоруссии (сентябрь 1939), Бессарабии и Северной Буковины (июнь 1940), Прибалтики (лето 1940) и Карельского перешейка по итогам тяжёлой советско-финской войны (1939–1940).",
+                      "weak": "Советско-финская война обнажила слабость РККА (подтолкнув Гитлера к плану «Барбаросса»), а новые укрепления на выдвинутой границе к июню 1941 г. достроить не успели."
+                    },
+                    {
+                      "title": "Пакт о нейтралитете с Японией (13 апреля 1941)",
+                      "role": "Крупный дипломатический успех, позволивший СССР в критические месяцы 1941 года избежать войны на два фронта."
+                    }
+                  ]
+                }
+              ],
+              "note": "Политика 1939–1941 гг. дала СССР почти два года передышки для перевооружения и нейтрализовала Японию, но просчёт Сталина в оценке сроков нападения Гитлера и незавершённость обороны на новых рубежах обернулись катастрофой лета 1941 года."
             }
           ],
           "check": [
@@ -14551,30 +14996,46 @@
               "note": "Версия о подготовке СССР к нападению получила известность после книг В. Суворова; большинство историков считает её не подтверждённой документами. Спор вызывает прежде всего проект плана 15 мая 1941 года."
             },
             {
-              "type": "argument",
-              "task": "Оценить внешнюю политику СССР в 1939–1941 годах",
-              "thesis": "Внешняя политика 1939–1941 годов дала СССР время и пространство, но ценой независимости соседей и союза с агрессором, а выигранное время было использовано не полностью.",
-              "args": [
+              "type": "essay-builder",
+              "task": "Оценить противоречивые итоги внешней политики СССР в 1939–1941 годах (от пакта Молотова — Риббентропа до июня 1941)",
+              "thesis": "Сделка с Германией в августе 1939 года принесла СССР почти 22 месяца отсрочки большой войны, расширение границ и пакт о нейтралитете с Японией, но обернулась тяжёлыми морально-политическими издержками, исчезновением польского буфера и стратегическим просчётом накануне 22 июня 1941 года.",
+              "steps": [
                 {
-                  "fact": "Пакт 23 августа 1939 года и секретный протокол позволили присоединить Западную Украину и Западную Белоруссию, Прибалтику и Бессарабию; граница отодвинулась на сотни километров.",
-                  "analysis": "СССР избежал войны в 1939 году и выиграл почти два года.",
-                  "view": "М. Ю. Мягков пишет, что это было «нежелательное, но единственно возможное решение для СССР в той конкретной обстановке».",
-                  "conclusion": "Пакт дал время и пространство."
+                  "role": "fact",
+                  "text": "23 августа 1939 г. СССР и Германия подписали пакт о ненападении с секретным протоколом о разделе сфер влияния; в 1939–1940 гг. в состав СССР вошли Западная Украина, Западная Белоруссия, Прибалтика, Бессарабия и Северная Буковина, а после «Зимней войны» с Финляндией (ноябрь 1939 — март 1940) граница была отодвинута от Ленинграда."
                 },
                 {
-                  "fact": "Секретный протокол решил судьбу соседних государств без их участия; советизация сопровождалась арестами, Катынью и депортациями; война с Финляндией привела к исключению из Лиги Наций.",
-                  "analysis": "Безопасность покупалась ценой независимости соседей и настроила против СССР значительную часть их населения.",
-                  "view": "А. О. Чубарьян («Канун трагедии») обосновывает аморальность действий руководства, посчитавшего себя вправе решать судьбы соседних народов.",
-                  "conclusion": "Цена — независимость соседей."
+                  "role": "analysis",
+                  "text": "Отсрочка войны почти на два года позволила ускорить выпуск новых образцов вооружений (Т-34, КВ-1, Ил-2, «катюши»), увеличить численность РККА и подписать в апреле 1941 г. пакт о нейтралитете с Японией, избавивший страну от войны на два фронта."
                 },
                 {
-                  "fact": "Финская война обнажила слабость армии; укреплённые районы на новой границе не достроили, перевооружение не завершили, а донесениям о готовящемся нападении Сталин не верил.",
-                  "analysis": "Выигранное время использовали недостаточно.",
-                  "view": "Г. Городецкий («Роковой самообман») показывает, что выводы разведки подгоняли под взгляды Сталина, уверенного, что нападению будет предшествовать ультиматум.",
-                  "conclusion": "Время не было использовано полностью."
+                  "role": "fact",
+                  "text": "Однако пакт развязал Германии руки против Польши, Франции и Европы (получив в своё распоряжение ресурсы континента и советские поставки сырья), СССР был исключён из Лиги Наций (декабрь 1939), а потери в финской войне (~127 тыс. погибших) укрепили уверенность Гитлера в слабости РККА."
+                },
+                {
+                  "role": "analysis",
+                  "text": "Отодвигание границы на 200–300 км на запад дало оперативную глубину, но старая «линия Сталина» была частично разоружена, а новая «линия Молотова» не достроена; к тому же советизация новых территорий с репрессиями и депортациями сделала приграничный тыл ненадёжным."
+                },
+                {
+                  "role": "view",
+                  "text": "В историографии (О. А. Ржешевский, М. И. Мельтюхов, Н. С. Лебедева) пакт 1939 года оценивается по-разному — от вынужденного шага после срыва переговоров с Западом до рокового просчёта, позволившего Гитлеру поодиночке разгромить континентальную Европу перед походом на СССР."
                 }
               ],
-              "conclusion": "Пакт и присоединения 1939–1940 годов отсрочили войну и отодвинули границу, но СССР заплатил за это моральной ценой и встретил удар 1941 года неготовым к нему."
+              "traps": [
+                {
+                  "text": "Секретный протокол к пакту Молотова — Риббентропа никогда не существовал и был опровергнут российскими историками.",
+                  "why": "Фактическая ошибка: существование секретного дополнительного протокола от 23 августа 1939 г. было официально признано II Съездом народных депутатов СССР в декабре 1989 г., а его оригиналы были рассекречены и опубликованы в 1992 году."
+                },
+                {
+                  "text": "Советско-финская война 1939–1940 годов завершилась полным присоединением всей Финляндии к СССР.",
+                  "why": "Ошибка: Финляндия отстояла независимость; по Московскому миру 12 марта 1940 г. к СССР отошли Карельский перешеек с Выборгом, Северное Приладожье и аренда полуострова Ханко."
+                },
+                {
+                  "text": "В апреле 1941 года СССР подписал военный союз с Великобританией и США против Германии.",
+                  "why": "Хронологическая ошибка: в апреле 1941 г. СССР подписал пакт о нейтралитете с Японией; Антигитлеровская коалиция с Британией и США начала складываться лишь после нападения Германии 22 июня 1941 года."
+                }
+              ],
+              "conclusion": "Внешняя политика 1939–1941 гг. решила задачу отсрочки войны и нейтрализации Японии, но не спасла СССР от сокрушительного внезапного удара усилившегося за два года вермахта."
             }
           ],
           "check": [
@@ -14903,7 +15364,8 @@
           "points": 4,
           "explain": "Не путайте договор о ненападении (23 августа 1939) и договор о дружбе и границе (28 сентября 1939)."
         }
-      ]
+      ],
+      "track": "core"
     },
     {
       "id": "l-interwar-obshchestvo",
@@ -15081,6 +15543,49 @@
                   "how": "Карточки распределяли продукты по нормам, зависевшим от места работы; в магазинах Торгсина продукты продавали за золото, серебро и валюту."
                 }
               ]
+            },
+            {
+              "type": "system",
+              "title": "Советская повседневность: общество НЭПа (1920-е) → мобилизационное общество (1930-е)",
+              "stages": [
+                {
+                  "label": "Общество эпохи НЭПа",
+                  "period": "1921 — 1928",
+                  "summary": "Социальное многообразие («нэпманы», единоличники, старые спецы), культурные эксперименты и свободный переезд внутри страны.",
+                  "nodes": [
+                    {
+                      "title": "Ликбез и эксперименты в школе",
+                      "role": "Массовая борьба с неграмотностью, рабфаки для рабочих и крестьян, поиски новых педагогических методик."
+                    },
+                    {
+                      "title": "Свободный рынок труда и безработица",
+                      "role": "Рабочие могли свободно менять место работы; существовали биржи труда и заметная городская безработица."
+                    }
+                  ]
+                },
+                {
+                  "label": "Мобилизационное индустриальное общество",
+                  "period": "1929 — 1940",
+                  "summary": "Беспрецедентная вертикальная мобильность и рост грамотности при жёстком государственном контроле над бытом, передвижением и трудом.",
+                  "nodes": [
+                    {
+                      "title": "Массовое образование и социальные лифты",
+                      "role": "Всеобщее начальное (1930) и семилетнее образование в городах, возвращение классической школы с оценками и учебниками; грамотность населения выросла до ~87% по переписи 1939 г."
+                    },
+                    {
+                      "title": "Урбанизация, коммуналки и карточки",
+                      "role": "За 1926–1939 гг. городское население удвоилось (с 18% до 33%); острый жилищный кризис породил быт коммунальных квартир и бараков, а в 1929–1935 гг. действовали продовольственные карточки и закрытые распределители.",
+                      "weak": "Жёсткая иерархия снабжения закрепила привилегии партийно-хозяйственной номенклатуры на фоне скудного быта большинства."
+                    },
+                    {
+                      "title": "Паспортизация (1932) и Указ 26 июня 1940 года",
+                      "role": "Прописка ограничивала приток в крупные города (колхозники без паспортов), а Указ 1940 г. ввёл 8-часовой рабочий день, 7-дневную неделю и уголовную ответственность за прогул, опоздание (>20 мин) и самовольный уход с завода.",
+                      "weak": "Фактически прикрепил рабочего к предприятию, а колхозника — к колхозу накануне войны."
+                    }
+                  ]
+                }
+              ],
+              "note": "Парадокс 1930-х годов: для миллионов вчерашних крестьян и рабочих эпоха открыла невиданные социальные лифты (образование, профессии инженеров и лётчиков, пафос больших строек) — и одновременно подчинила всю частную жизнь тотальному контролю государства."
             }
           ],
           "check": [
@@ -15221,29 +15726,46 @@
           "text": "Пропаганда предлагала и вдохновляющие примеры. В феврале — апреле 1934 года страна следила за людьми с парохода «Челюскин», раздавленного льдами в Чукотском море: [[e-chelyuskinskaya-epopeya|челюскинская эпопея]] (1934) закончилась спасением всех, кто высадился на лёд, а семь лётчиков стали первыми Героями Советского Союза. В 1935 году шахтёр [[p-stakhanov|А. Г. Стаханов]] нарубил за смену 102 тонны угля, и началось [[e-stakhanovskoe-dvizhenie|стахановское движение]] (1935). В 1937 году экипаж [[p-chkalov|В. П. Чкалова]] совершил [[e-perelet-chkalova|беспосадочный перелёт]] (1937) из Москвы через Северный полюс в США, а через месяц экипаж [[p-gromov-mikhail|М. М. Громова]] прошёл тем же путём ещё дальше ([[e-perelet-gromova|перелёт Громова]], 1937). Ещё раньше ледокольный пароход «[[e-sibiryakov-1932|Сибиряков]]» (1932) экспедиции [[p-shmidt-otto|О. Ю. Шмидта]] впервые прошёл Северный морской путь за одну навигацию; в 1937 году на льдине у полюса начала дрейф станция «[[e-severnyy-polyus-1|Северный полюс-1]]» во главе с [[p-papanin|И. Д. Папаниным]], а в 1938 году лётчицы [[p-grizodubova|В. С. Гризодубова]], П. Д. Осипенко и [[p-raskova|М. М. Раскова]] на самолёте «[[e-perelet-rodina-1938|Родина]]» установили женский мировой рекорд дальности. Рекорды готовили заранее, они вели к повышению норм для всех, но для многих молодых людей героика эпохи была искренней.\n\nКак было устроено это общество, спорят до сих пор. Сторонники [[t-totalitarnaya-shkola|тоталитарной модели]] видели в нём массу, подавленную террором и пропагандой. Историки-[[t-revizionizm|ревизионисты]] с 1970-х годов показали, что у режима была и опора: миллионы выдвиженцев получили образование и карьеру, а люди приспосабливались, пользовались правилами и писали жалобы властям. **Сегодня многие историки соединяют оба взгляда: режим держался и на принуждении, и на реальной поддержке.**",
           "blocks": [
             {
-              "type": "argument",
-              "task": "Охарактеризовать изменения в советском обществе 1920–1930-х годов",
-              "thesis": "За межвоенные десятилетия общество стало грамотным и городским, но неравенство прав сохранялось, а власть к середине 1930-х годов поставила традиционные ценности на службу государству.",
-              "args": [
+              "type": "essay-builder",
+              "task": "Охарактеризовать противоречивые изменения в советском обществе и повседневности в 1920–1930-е годы",
+              "thesis": "В 1920–1930-е годы в СССР произошёл стремительный модернизационный сдвиг — ликвидация массовой неграмотности, урбанизация и формирование новой интеллигенции, — но он сопровождался резким сужением личной свободы, бытовым аскетизмом, антирелигиозной кампанией и жёстким государственным контролем над трудом и передвижением.",
+              "steps": [
                 {
-                  "fact": "Грамотность выросла с 21 % по переписи 1897 года до 81 % в 1939 году; в 1930 году ввели всеобщее начальное обучение; доля горожан выросла с 18 до 33 %.",
-                  "analysis": "Общество стало грамотным и городским, открылись пути социального продвижения.",
-                  "conclusion": "Модернизация изменила облик общества."
+                  "role": "fact",
+                  "text": "В ходе «культурной революции» было введено всеобщее начальное обучение (1930), создана сеть вузов, техникумов и рабфаков; по переписи 1939 г. грамотность населения СССР (9–49 лет) достигла ~87% против ~51% в 1926 г., а доля горожан выросла с 18% до 33%."
                 },
                 {
-                  "fact": "Паспортная система 1932 года обошла колхозников, «лишенцы» до 1936 года были поражены в правах, карточки до 1935 года распределялись по «классовым» нормам, руководителей снабжали закрытые распределители.",
-                  "analysis": "Общество равных на деле делилось на группы с разными правами и снабжением.",
-                  "view": "Ш. Фицпатрик («Повседневный сталинизм») отмечает улучшение жизни в середине десятилетия, но, по оценке М. Ю. Шматова, качество жизни большинства существенно не возросло.",
-                  "conclusion": "Неравенство сохранялось под лозунгами равенства."
+                  "role": "analysis",
+                  "text": "Миллионы выходцев из деревни и рабочих семей получили образование, профессии и быстрое карьерное продвижение, что формировало искренний энтузиазм значительной части молодёжи и массовую социальную опору режима."
                 },
                 {
-                  "fact": "С середины 1930-х годов вернули уроки истории и пятибалльную систему, запретили аборты (1936), прославляли Пушкина и героев русской истории; одновременно разрушали храмы, а в 1937–1938 годах шёл террор.",
-                  "analysis": "Власть сочетала возврат к традиционным ценностям ради укрепления государства с насилием.",
-                  "view": "Н. С. Тимашев («The Great Retreat») видел в этом отход от «коммунистического эксперимента», а М. Ю. Шматов предлагает термин «Великий маневр» — контролируемая мобилизационная политика власти.",
-                  "conclusion": "Традиция поставлена на службу государству."
+                  "role": "fact",
+                  "text": "Одновременно развернулась антирелигиозная кампания («безбожная пятилетка», массовое закрытие и снос храмов — включая храм Христа Спасителя в 1931 г. — и аресты духовенства), в декабре 1932 г. ввели паспорта и прописку без выдачи их колхозникам, а Указ от 26 июня 1940 г. ввёл уголовное наказание за опоздания и уход с работы."
+                },
+                {
+                  "role": "analysis",
+                  "text": "Индустриальный рывок и подготовка к войне превратили повседневность в мобилизационный режим: быт большинства определялся коммуналками, бараками и дефицитом, а свобода совести и свобода выбора труда были фактически ликвидированы."
+                },
+                {
+                  "role": "view",
+                  "text": "Историки повседневности (Ш. Фицпатрик «Повседневный сталинизм», Е. А. Осокина «За фасадом “сталинского изобилия”») показывают, что советский человек 1930-х жил одновременно в двух измерениях — искренней веры в светлое будущее и непрерывного выживания в системе карточек, дефицита и страха."
                 }
               ],
-              "conclusion": "Межвоенное общество прошло путь от революционных экспериментов к сталинской «нормализации», в которой грамотность и городская жизнь соседствовали с неравенством прав и страхом."
+              "traps": [
+                {
+                  "text": "В 1930-е годы советское государство разрешило свободное открытие церквей и отменило антирелигиозную пропаганду.",
+                  "why": "Прямо противоположно фактам: именно на 1930-е гг. пришёлся пик закрытия храмов и репрессий против духовенства; временное смягчение церковной политики произошло лишь в 1943 году, в разгар Великой Отечественной войны."
+                },
+                {
+                  "text": "Указ Президиума Верховного Совета СССР от 26 июня 1940 года сократил рабочий день до 6 часов и разрешил свободный переход между заводами.",
+                  "why": "Всё наоборот: указ 26 июня 1940 г. увеличил рабочий день с 7 до 8 часов, запретил самовольный уход с предприятий и ввёл уголовное наказание за прогул и опоздание более чем на 20 минут."
+                },
+                {
+                  "text": "К концу 1930-х годов большинство жителей СССР жили в отдельных благоустроенных квартирах.",
+                  "why": "Ошибка: массовое переселение в отдельные квартиры («хрущёвки») началось лишь в конце 1950-х гг.; в 1930-е гг. стремительная урбанизация породила острый жилищный кризис, бараки и коммунальные квартиры."
+                }
+              ],
+              "conclusion": "Общество 1920–1930-х годов стало сплавом стремительной социальной модернизации (грамотность, урбанизация, лифты) и жёсткого тоталитарного контроля, сформировавшим советский уклад жизни на десятилетия вперёд."
             }
           ],
           "check": [
@@ -15587,7 +16109,8 @@
           "points": 4,
           "explain": "Не путайте введение паспортной системы (1932) и отмену «лишенства» Конституцией 1936 года."
         }
-      ]
+      ],
+      "track": "core"
     },
     {
       "id": "l-interwar-arktika",

@@ -1,0 +1,69 @@
+name: Release APK (1-click)
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Новая версия (например 0.23.0)'
+        required: true
+        type: string
+      notes:
+        description: 'Описание релиза (оставьте пустым — соберётся автоматически)'
+        required: false
+        default: ''
+        type: string
+
+concurrency:
+  group: release-apk
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    outputs:
+      tag: ${{ steps.bump.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Bump version in package.json and push main
+        id: bump
+        env:
+          NEW_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          if ! echo "$NEW_VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "Неверный формат версии: '$NEW_VERSION'. Ожидается X.Y.Z (например 0.23.0)."
+            exit 1
+          fi
+
+          node -e '
+            const fs = require("fs");
+            const p = "package.json";
+            const raw = fs.readFileSync(p, "utf8");
+            const next = raw.replace(/"version"\s*:\s*"[^"]+"/, `"version": "${process.env.NEW_VERSION}"`);
+            fs.writeFileSync(p, next, "utf8");
+          '
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if ! git diff --quiet package.json; then
+            git add package.json
+            git commit -m "chore(release): v${NEW_VERSION}"
+            git push origin main
+          fi
+
+          echo "tag=v${NEW_VERSION}" >> "$GITHUB_OUTPUT"
+
+  build-and-publish:
+    needs: bump
+    uses: ./.github/workflows/android.yml
+    with:
+      release_tag: ${{ needs.bump.outputs.tag }}
+      release_notes: ${{ inputs.notes }}
+    secrets: inherit

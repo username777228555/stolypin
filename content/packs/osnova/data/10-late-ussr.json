@@ -39,7 +39,7 @@
       "image": "images/events/e-postanovlenie-o-zhurnalakh-zvezda-i-leningrad.webp",
       "imageInfo": {
         "author": "ТАСС",
-        "date": "1941-03",
+        "date": "1941",
         "about": "Председатель Верховного Совета РСФСР Андрей Жданов",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9_%D0%96%D0%B4%D0%B0%D0%BD%D0%BE%D0%B2_(1941)_(cropped).jpg"
@@ -112,7 +112,6 @@
       "place": "Берлин",
       "image": "images/events/e-blokada-berlina.webp",
       "imageInfo": {
-        "date": "2007",
         "about": "Иллюстрация к событию «Берлинский кризис и блокада Западного Берлина»",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:BerlinerBlockadeLuftwege.png"
@@ -157,7 +156,6 @@
       "details": "Испытание РДС-1 было первым ядерным испытанием СССР, первым испытанием на Семипалатинском испытательном полигоне; первым наземным ядерным взрывом СССР.",
       "image": "images/events/e-ispytanie-atomnoy-bomby-1949.webp",
       "imageInfo": {
-        "date": "2008",
         "about": "Атомная бомба, выставленная в Московском Политехническом Музее",
         "license": "CC0",
         "source": "https://commons.wikimedia.org/wiki/File:A-bomb_(RDS-1).jpg"
@@ -230,7 +228,6 @@
         "p-stalin"
       ],
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1953",
         "about": "Иллюстрация к событию «Смерть И. В. Сталина»",
         "license": "Общественное достояние",
@@ -260,7 +257,6 @@
       ],
       "image": "images/events/e-arest-berii.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Иллюстрация к событию «Арест и расстрел Л. П. Берии»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Lavrentiy_Beria_portrait_2.jpg"
@@ -358,7 +354,6 @@
       "image": "images/events/e-vengerskoe-vosstanie.webp",
       "imageInfo": {
         "author": "Главцентроархив",
-        "date": "2024",
         "about": "Фотоколлаж Венгерское восстание (1956)",
         "license": "CC0",
         "source": "https://commons.wikimedia.org/wiki/File:Hungarian_Revolution_of_1956_collage.jpg"
@@ -385,7 +380,6 @@
       ],
       "image": "images/events/e-antipartiynaya-gruppa.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1953",
         "about": "Иллюстрация к событию «Разгром «антипартийной группы»»",
         "license": "Общественное достояние",
@@ -461,8 +455,7 @@
       "imageInfo": {
         "title": "Восток-1",
         "author": "Флорист",
-        "date": "2018",
-        "about": "Макет космического корабля «Восток-1» в павильоне «Космос» на ВДНХ. За ним — цитата К. Э. Циолковского: «Сначала неизбежно идут: мысль, фантазия, сказка. За ними шествует научный расчет. И уже в конце концов исполнение венчает мысль» (см.…",
+        "about": "Макет космического корабля «Восток-1» в павильоне «Космос» на ВДНХ. За ним — цитата К. Э. Циолковского: «Сначала неизбежно идут: мысль, фантазия, сказка. За ними шествует научный расчет. И уже в конце концов исполнение венчает мысль» (см.",
         "license": "CC BY 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D1%81%D1%82%D0%BE%D0%BA-1.jpg"
       },
@@ -543,7 +536,6 @@
       "details": "Датировка события: 16 июня 1963 года — 19 июня 1963 года.",
       "image": "images/events/e-polet-tereshkovoy.webp",
       "imageInfo": {
-        "date": "2002",
         "about": "Иллюстрация к событию «Полёт Валентины Терешковой»",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Vostok_spacecraft.jpg"
@@ -598,7 +590,6 @@
       ],
       "details": "Реформа началась после смещения Хрущёва: совнархозы упразднили и вернули отраслевые министерства, а предприятия перевели на хозрасчёт и сократили число показателей, спускаемых сверху. Восьмую пятилетку (1966–1970) называют «золотой»: по темпам роста она стала одной из самых успешных, в эти годы построили Волжский автозавод в Тольятти и многие другие предприятия. Однако реформа противоречила командной системе: министерства не хотели отдавать полномочия, а «Пражская весна» 1968 года усилила недоверие руководства к рыночным мерам. С начала 1970-х годов, когда выросли доходы от продажи нефти, реформу фактически свернули.",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Иллюстрация к событию «Косыгинская реформа»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Kossygin_Glassboro.jpg"
@@ -624,7 +615,7 @@
       ],
       "imageInfo": {
         "date": "1980",
-        "about": "Почтовый блок СССР «15-летие первого выхода человека в открытый космос», выпущенный 18 марта 1980 года. На марке изображен космонавт СССР в открытом космосе. На полях — Солнце и космос, космический корабль «Восход-2» под управлением П. И.…",
+        "about": "Почтовый блок СССР «15-летие первого выхода человека в открытый космос», выпущенный 18 марта 1980 года. На марке изображен космонавт СССР в открытом космосе. На полях — Солнце и космос, космический корабль «Восход-2» под управлением П. И.",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:1980_CPA_5064.jpg"
       },
@@ -651,7 +642,6 @@
       "image": "images/events/e-vvedenie-voysk-v-chssr.webp",
       "imageInfo": {
         "author": "Главцентроархив",
-        "date": "2025",
         "about": "Фотоколлаж Вторжение в Чехословакию (1968)",
         "license": "CC0",
         "source": "https://commons.wikimedia.org/wiki/File:Invasion_of_Czechoslovakia_collage.jpg"
@@ -678,7 +668,6 @@
       ],
       "image": "images/events/e-zaklyuchenie-helsinkskogo-akta.webp",
       "imageInfo": {
-        "date": "2018",
         "about": "Иллюстрация к событию «Хельсинкский заключительный акт СБСЕ»",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Schlussakte_Helsinki_1975_(KSZE).jpg"
@@ -730,7 +719,6 @@
       "image": "images/events/e-afganskaya-voyna.webp",
       "imageInfo": {
         "author": "Главцентроархив",
-        "date": "2025",
         "about": "Фотоколлаж Афганская война (1979—1989)",
         "license": "CC0",
         "source": "https://commons.wikimedia.org/wiki/File:Soviet-Afghan_War_collage.jpg"
@@ -777,7 +765,7 @@
       "image": "images/events/e-smert-brezhneva.webp",
       "imageInfo": {
         "author": "Владимир Мусаэльян",
-        "date": "Снято: 9 июня 1972",
+        "date": "1972",
         "about": "Иллюстрация к событию «Смерть Л. И. Брежнева»",
         "license": "CC0",
         "source": "https://commons.wikimedia.org/wiki/File:Leonid_Brezjnev,_leider_van_de_Sovjet-Unie,_Bestanddeelnr_925-6564.jpg"
@@ -834,7 +822,6 @@
       "details": "Датировка события: мая 1985 года — 1988 года.",
       "imageInfo": {
         "title": "1-й Всероссийский книгорозыгрыш «Книга вместо водки",
-        "author": "Неизвестный автор",
         "date": "1929",
         "about": "Рекламный плакат «1-й Всероссийский книгорозыгрыш „Книга вместо водки“». Москва ; Ленинград : Государственное издательство, 1929. Цветная литография, 1 лист, 72×51 см, 40 000 экз",
         "license": "Общественное достояние",
@@ -860,7 +847,7 @@
       "image": "images/events/e-chernobylskaya-avariya.webp",
       "imageInfo": {
         "date": "1986",
-        "about": "Исторические сборники Чернобыльской катастрофы Украинского общества дружбы и культурной связи с зарубежными странами (УСДКДС). 26 апреля 1986 года ознаменовало границу между жизнью и смертью. Начался новый отсчет времени. Эта фотография…",
+        "about": "Исторические сборники Чернобыльской катастрофы Украинского общества дружбы и культурной связи с зарубежными странами (УСДКДС). 26 апреля 1986 года ознаменовало границу между жизнью и смертью. Начался новый отсчет времени.",
         "license": "CC BY-SA 2.0",
         "source": "https://commons.wikimedia.org/wiki/File:IAEA_02790015_(5613115146).jpg"
       },
@@ -962,7 +949,6 @@
       ],
       "image": "images/events/e-avgustovskiy-putch.webp",
       "imageInfo": {
-        "date": "2018",
         "about": "Иллюстрация к событию «Августовский путч ГКЧП»",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:August_Coup_montage.png"
@@ -985,8 +971,8 @@
       "place": "Беловежская пуща",
       "image": "images/events/e-belovezhskie-soglasheniya.webp",
       "imageInfo": {
-        "date": "Снято: 8 декабря 1991",
-        "about": "«Подписание Соглашения о ликвидации СССР и создании Содружества Независимых Государств». Президент Украины Леонид Кравчук (слева второй сидит), Председатель Верховного Совета Республики Беларусь Станислав Шушкевич (слева третий сидит) и…",
+        "date": "1991",
+        "about": "«Подписание Соглашения о ликвидации СССР и создании Содружества Независимых Государств».",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:RIAN_archive_848095_Signing_the_Agreement_to_eliminate_the_USSR_and_establish_the_Commonwealth_of_Independent_States.jpg"
       },
@@ -1010,7 +996,6 @@
       ],
       "image": "images/events/e-otstavka-gorbacheva.webp",
       "imageInfo": {
-        "date": "2022",
         "about": "Иллюстрация к событию «Отставка М. С. Горбачёва и конец СССР»",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Changes_in_national_boundaries_after_the_end_of_the_Cold_War.jpg"
@@ -1198,7 +1183,6 @@
       "wiki": "Берлинская стена",
       "image": "images/events/e-berlinskaya-stena.webp",
       "imageInfo": {
-        "date": "2007",
         "about": "Берлинская стена и граница Западного Берлина до 1989 года",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Karte_berliner_mauer_ru.png"
@@ -1264,7 +1248,7 @@
       "wiki": "ОСВ-1",
       "image": "images/events/e-osv-1.webp",
       "imageInfo": {
-        "date": "Снято: 18 июня 1979",
+        "date": "1979",
         "about": "Президент США Джимми Картер и Генеральный секретарь ЦК КПСС Леонид Брежнев подписывают договор ОСВ-II. 18 июня 1979, Вена",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Carter_Brezhnev_sign_SALT_II.jpg"
@@ -1313,7 +1297,7 @@
       "wiki": "Договор о ликвидации ракет средней и меньшей дальности",
       "image": "images/events/e-dogovor-rsmd.webp",
       "imageInfo": {
-        "date": "Снято: 8 декабря 1987",
+        "date": "1987",
         "about": "Иллюстрация к событию «Договор о ликвидации ракет средней и меньшей дальности (РСМД)»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Reagan_and_Gorbachev_signing.jpg"
@@ -1368,7 +1352,6 @@
       "wiki": "Референдум о сохранении СССР",
       "image": "images/events/e-referendum-o-sohranenii-sssr.webp",
       "imageInfo": {
-        "date": "2014",
         "about": "Карта СССР с результатами голосования по республикам на референдуме о сохранении СССР 1991 года. 95-100% Да 90-95% Да 85-90% Да 80-85% Да 75-80% Да 70-75% Да Не участвовала",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Soviet_Union_referendum,_1991_results.svg"
@@ -1430,7 +1413,6 @@
       "wiki": "Советско-югославский конфликт",
       "image": "images/events/e-konflikt-s-yugoslaviey.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1951",
         "about": "Иллюстрация к событию «Советско-югославский конфликт и разрыв с Тито»",
         "license": "Attribution",
@@ -1487,7 +1469,6 @@
       "wiki": "Австрийский государственный договор",
       "image": "images/events/e-avstriyskiy-dogovor-1955.webp",
       "imageInfo": {
-        "date": "2015",
         "about": "Иллюстрация к событию «Австрийский государственный договор»",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Austria_Occupation_Zones_1945-55.svg"
@@ -1571,7 +1552,6 @@
       "wiki": "Договор о запрещении испытаний ядерного оружия в атмосфере, космическом пространстве и под водой",
       "image": "images/events/e-dogovor-o-zapreschenii-ispytaniy-1963.webp",
       "imageInfo": {
-        "date": "2008",
         "about": "Иллюстрация к событию «Договор о запрещении ядерных испытаний в трёх средах»",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:PTBT_Participation.svg"
@@ -1710,7 +1690,7 @@
       "wiki": "Вывод советских войск из Афганистана",
       "image": "images/events/e-vyvod-voysk-iz-afganistana.webp",
       "imageInfo": {
-        "date": "Снято: 15 февраля 1989",
+        "date": "1989",
         "about": "«Вывод советских войск из Афганистана: Мы уходим». Последняя колонна советских войск из Афганистана пересекает границу СССР. Афганистан",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:RIAN_archive_58833_Withdrawal_of_Soviet_troops_from_Afghanistan.jpg"
@@ -1737,7 +1717,6 @@
       "wiki": "Падение Берлинской стены",
       "image": "images/events/e-padenie-berlinskoy-steny.webp",
       "imageInfo": {
-        "date": "2007",
         "about": "Берлинская стена и граница Западного Берлина до 1989 года",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Karte_berliner_mauer_ru.png"
@@ -1808,7 +1787,6 @@
       "wiki": "АвтоВАЗ",
       "image": "images/events/e-vaz-1970.webp",
       "imageInfo": {
-        "date": "2010",
         "about": "Здание заводоуправления АвтоВАЗа, Тольятти, Россия",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:AvtoVAZ_administration_building-5389.JPG"
@@ -1832,7 +1810,6 @@
       "wiki": "Луноход-1",
       "image": "images/events/e-lunokhod-1.webp",
       "imageInfo": {
-        "date": "2009",
         "about": "Макет советского лунохода «Луноход-1». (Оригинальный луноход совершил посадку 17 ноября 1970 года.)",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Soviet_moonrover.JPG"
@@ -1857,7 +1834,6 @@
       "image": "images/events/e-stroitelstvo-bama.webp",
       "imageInfo": {
         "author": "Трансмашхолдинг",
-        "date": "2017",
         "about": "Тепловоз 3ТЭ25К2М с грузовым поездом на БАМе",
         "license": "Attribution",
         "source": "https://commons.wikimedia.org/wiki/File:3TE25K2M-0001_with_train.jpg"
@@ -1931,7 +1907,6 @@
       "wiki": "Катастрофа Boeing 747 под Сахалином",
       "image": "images/events/e-boing-1983.webp",
       "imageInfo": {
-        "date": "2008",
         "about": "Иллюстрация к событию «Уничтожение южнокорейского «Боинга»»",
         "license": "CC BY 2.0",
         "source": "https://commons.wikimedia.org/wiki/File:KAL_Monument.jpg"
@@ -2044,7 +2019,6 @@
       "wiki": "Трагедия 9 апреля",
       "image": "images/events/e-tbilisskie-sobytiya-1989.webp",
       "imageInfo": {
-        "date": "2008",
         "about": "Иллюстрация к событию «Тбилисские события»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:April9victims.jpg"
@@ -2142,7 +2116,6 @@
       "wiki": "Выборы президента РСФСР (1991)",
       "image": "images/events/e-vybory-prezidenta-rsfsr-1991.webp",
       "imageInfo": {
-        "date": "2017",
         "about": "Карта выборов президента Российской Федерации 1991 года по федеральным субъектам. Борис Ельцин Николай Рыжков Аман Тулеев",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:1991_Russian_presidential_election_map_by_federal_subjects.svg"
@@ -2170,7 +2143,6 @@
       "wiki": "Новоогарёвский процесс",
       "image": "images/events/e-novoogarevskiy-protsess.webp",
       "imageInfo": {
-        "date": "2009",
         "about": "Иллюстрация к событию «Новоогарёвский процесс»",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:New_Union_Treaty.svg"
@@ -2274,7 +2246,6 @@
       "image": "images/events/e-universitet-druzhby-narodov-1960.webp",
       "imageInfo": {
         "title": "Вход в РУДН 02.2023 3",
-        "date": "Снято: 15 февраля 2023 (в соответствии…",
         "about": "Вход в РУДН вечером, февраль 2023 года",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%92%D1%85%D0%BE%D0%B4_%D0%B2_%D0%A0%D0%A3%D0%94%D0%9D_02.2023_3.jpg"
@@ -2402,7 +2373,6 @@
       "wiki": "Гражданская война в Анголе",
       "image": "images/events/e-grazhdanskaya-voyna-v-angole.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1976",
         "about": "Бронетехника времён гражданской войны в Анголе, 1976 год",
         "license": "Общественное достояние",
@@ -2432,7 +2402,6 @@
       "wiki": "Эфиопо-сомалийская война",
       "image": "images/events/e-ogadenskaya-voyna.webp",
       "imageInfo": {
-        "date": "2013",
         "about": "Огаден — спорная область Эфиопии, населённая сомалийцами",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Ethio-Somali_War_Map_1977.png"
@@ -2564,7 +2533,7 @@
       "image": "images/persons/p-zhdanov.webp",
       "imageInfo": {
         "author": "ТАСС",
-        "date": "1941-03",
+        "date": "1941",
         "about": "Председатель Верховного Совета РСФСР Андрей Жданов",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9_%D0%96%D0%B4%D0%B0%D0%BD%D0%BE%D0%B2_(1941)_(cropped).jpg"
@@ -2596,7 +2565,6 @@
       "details": "Родился в 1903 году в Тульской губернии, окончил Институт красной профессуры, в 1935–1937 годах возглавлял плановую комиссию Ленинграда, где его выдвинул А. А. Жданов. В войну входил в Государственный Комитет Обороны и отвечал за выпуск вооружения и боеприпасов. Его книга «Военная экономика СССР в период Отечественной войны» (1947) получила Сталинскую премию. В марте 1949 года его сняли со всех постов, 27 октября арестовали, а 1 октября 1950 года расстреляли сразу после приговора. Реабилитирован в 1954 году.",
       "image": "images/persons/p-voznesenskiy.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1938",
         "about": "Николай Алексеевич Вознесенский",
         "license": "Общественное достояние",
@@ -2644,7 +2612,6 @@
       ],
       "imageInfo": {
         "date": "1959",
-        "about": "Изображение: Н. С. Хрущёв",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Nikita_Khrushchev_official_portrait.jpg"
       },
@@ -2676,7 +2643,6 @@
       ],
       "details": "Родился в 1903 году на Симском заводе Уфимской губернии, окончил Крымский университет, в 1930-е годы в Ленинградском физико-техническом институте занимался физикой атомного ядра. В начале войны вместе с А. П. Александровым разрабатывал защиту кораблей от магнитных мин. Первую советскую атомную бомбу испытали 29 августа 1949 года на Семипалатинском полигоне. В последние годы Курчатов выступал за мирное использование атомной энергии. Трижды Герой Социалистического Труда, его имя носят Курчатовский институт и города в Курской области и Казахстане.",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1948",
         "about": "Советский физик, «отец» советской атомной бомбы. Трижды Герой Социалистического Труда. Академик АН СССР и АН Узбекской ССР, доктор физико-математических наук, профессор",
         "license": "Общественное достояние",
@@ -2709,7 +2675,6 @@
       "details": "Родился в 1907 году в Житомире, в юности строил планёры, а в начале 1930-х годов руководил Группой изучения реактивного движения (ГИРД), запустившей первые советские ракеты на жидком топливе. В 1944 году его досрочно освободили, но реабилитировали лишь в 1957 году. С 1946 года он возглавлял Совет главных конструкторов и создавал боевые ракеты, начав с копии немецкой Фау-2. Под его руководством запущены первые станции к Луне, Венере и Марсу, корабли «Восход», состоялись полёт Гагарина и выход Леонова в открытый космос. Королёв умер в 1966 году во время операции, и лишь из некролога страна узнала его имя.",
       "image": "images/persons/p-korolev.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Нина и Сергей Королевы",
         "license": "CC BY 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B8%D0%BD%D0%B0_%D0%B8_%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9_%D0%9A%D0%BE%D1%80%D0%BE%D0%BB%D0%B5%D0%B2%D1%8B_(cropped).jpg"
@@ -2804,8 +2769,7 @@
       ],
       "imageInfo": {
         "author": "Это изображение или видеозапись внесены в каталог Космического центра имени Джонсона…",
-        "date": "1974-04",
-        "about": "Изображение: А. А. Леонов",
+        "date": "1974",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Alexei_Leonov.jpg"
       },
@@ -2846,8 +2810,7 @@
       "image": "images/persons/p-brezhnev.webp",
       "imageInfo": {
         "author": "Владимир Мусаэльян",
-        "date": "Снято: 9 июня 1972",
-        "about": "Изображение: Л. И. Брежнев",
+        "date": "1972",
         "license": "CC0",
         "source": "https://commons.wikimedia.org/wiki/File:Leonid_Brezjnev,_leider_van_de_Sovjet-Unie,_Bestanddeelnr_925-6564.jpg"
       },
@@ -2886,7 +2849,6 @@
       ],
       "imageInfo": {
         "date": "1971",
-        "about": "Изображение: А. Н. Косыгин",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:1971_Wire_Photo_press_conference_in_Ottawa_Canada_Soviet_Premier_Alexei_Kosygin.jpg"
       },
@@ -2951,7 +2913,6 @@
       "image": "images/persons/p-gromyko.webp",
       "imageInfo": {
         "date": "1972",
-        "about": "Изображение: А. А. Громыко",
         "license": "CC BY-SA 3.0 nl",
         "source": "https://commons.wikimedia.org/wiki/File:Andrei_Gromyko_1972.jpg"
       },
@@ -2992,7 +2953,6 @@
       "details": "Генеральный секретарь ЦК КПСС (1982—1984), председатель Президиума Верховного Совета СССР (1983—1984). Юрий Владимирович Андропов (2 [15] июня 1914, станция Нагутская, Ставропольская губерния, Российская империя — 9 февраля 1984, Москва, РСФСР, СССР) — советский политический, государственный и партийный деятель.",
       "imageInfo": {
         "date": "1982",
-        "about": "Изображение: Ю. В. Андропов",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Yuri_Andropov.jpg"
       },
@@ -3113,7 +3073,7 @@
       ],
       "image": "images/persons/p-sakharov.webp",
       "imageInfo": {
-        "date": "Снято: 1 марта 1989",
+        "date": "1989",
         "about": "«Академик Сахаров». Академик Андрей Сахаров дает интервью на конференции АН СССР. Россия, Москва",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:RIAN_archive_25981_Academician_Sakharov.jpg"
@@ -3145,7 +3105,6 @@
       "image": "images/persons/p-solzhenitsyn.webp",
       "imageInfo": {
         "date": "1974",
-        "about": "Изображение: А. И. Солженицын",
         "license": "CC0",
         "source": "https://commons.wikimedia.org/wiki/File:Aleksandr_Solzhenitsyn_1974.jpg"
       },
@@ -3176,8 +3135,7 @@
       ],
       "imageInfo": {
         "author": "Владимир Савостьянов / ТАСС",
-        "date": "1958-02",
-        "about": "Изображение: Б. Л. Пастернак",
+        "date": "1958",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Boris_Pasternak_1958_photo.jpg"
       },
@@ -3209,7 +3167,6 @@
         "Министр иностранных дел СССР в 1985–1990 годах, позднее — руководитель независимой Грузии."
       ],
       "imageInfo": {
-        "about": "Изображение: Э. А. Шеварднадзе",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Eduard_shevardnadze.jpg"
       },
@@ -3242,8 +3199,8 @@
       "imageInfo": {
         "title": "Геннадий Янаев на встрече с Александром Прохановым (1993)",
         "author": "Ю. Рыбчинский, В. Запорожченко",
-        "date": "1993-02",
-        "about": "Февраль 1993 года. Александр Проханов (стоит в центре) с освобожденными участниками ГКЧП. Слева направо (в первом ряду): О. Д. Бакланов, Г. И. Янаев, А. И. Лукьянов, Д. Т. Язов; (во втором ряду) В. В. Генералов, В. С. Павлов, В. И.…",
+        "date": "1993",
+        "about": "Февраль 1993 года. Александр Проханов (стоит в центре) с освобожденными участниками ГКЧП. Слева направо (в первом ряду): О. Д. Бакланов, Г. И. Янаев, А. И. Лукьянов, Д. Т. Язов; (во втором ряду) В. В. Генералов, В. С. Павлов, В. И.",
         "license": "CC BY 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%B5%D0%BD%D0%BD%D0%B0%D0%B4%D0%B8%D0%B9_%D0%AF%D0%BD%D0%B0%D0%B5%D0%B2_%D0%BD%D0%B0_%D0%B2%D1%81%D1%82%D1%80%D0%B5%D1%87%D0%B5_%D1%81_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D0%BE%D0%BC_%D0%9F%D1%80%D0%BE%D1%85%D0%B0%D0%BD%D0%BE%D0%B2%D1%8B%D0%BC_(1993).png"
       },
@@ -3307,7 +3264,6 @@
       "wiki": "Лысенко, Трофим Денисович",
       "image": "images/persons/p-lysenko.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1938",
         "about": "Трофим Денисович Лысенко",
         "license": "Общественное достояние",
@@ -3439,7 +3395,6 @@
       "wiki": "Высоцкий, Владимир Семёнович",
       "image": "images/persons/p-vysotskiy.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "Неизвестная дата",
         "about": "Поэт, актер театра и кино, прозаик, сценарист Владимир Высоцкий",
         "license": "CC BY 4.0",
@@ -3472,7 +3427,6 @@
       "image": "images/persons/p-mikoyan.webp",
       "imageInfo": {
         "date": "1950",
-        "about": "Изображение: Анастас Микоян",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:A.I._Mikoyan_TASS_Portrait_Trim_Edit.jpg"
       }
@@ -3503,8 +3457,6 @@
       "wiki": "Капица, Пётр Леонидович",
       "image": "images/persons/p-kapitsa.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "about": "Изображение: Пётр Капица",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Pyotr_Kapitsa_1930s.jpg"
       }
@@ -3599,8 +3551,7 @@
       "wiki": "Орлов, Юрий Фёдорович",
       "image": "images/persons/p-orlov.webp",
       "imageInfo": {
-        "date": "Снято: 24 ноября 1986",
-        "about": "Изображение: Юрий Орлов",
+        "date": "1986",
         "license": "CC BY-SA 3.0 nl",
         "source": "https://commons.wikimedia.org/wiki/File:Yuri_Orlov_(1986).jpg"
       }
@@ -3664,7 +3615,6 @@
       "image": "images/persons/p-ustinov.webp",
       "imageInfo": {
         "date": "1978",
-        "about": "Изображение: Дмитрий Устинов",
         "license": "CC BY 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Dmitry_Ustinov_(colorized,_full).jpg"
       }
@@ -3698,7 +3648,6 @@
       "wiki": "Алексий I (патриарх Московский)",
       "image": "images/persons/p-patriarkh-aleksiy-i.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1946",
         "about": "Патриарх Московский и всея Руси Алексий I в Болгарии",
         "license": "Общественное достояние",
@@ -3732,9 +3681,7 @@
       "wiki": "Тито, Иосип Броз",
       "image": "images/persons/p-tito.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1961",
-        "about": "Изображение: Тито",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Josip_Broz_Tito_uniform_portrait.jpg"
       }
@@ -3766,7 +3713,6 @@
       "image": "images/persons/p-mao-tszedun.webp",
       "imageInfo": {
         "date": "1950",
-        "about": "Изображение: Мао Цзэдун",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Mao_Tse_Tung.jpg"
       }
@@ -3796,7 +3742,6 @@
       "wiki": "Кеннеди, Джон Фицджеральд",
       "image": "images/persons/p-kennedi.webp",
       "imageInfo": {
-        "about": "Изображение: Джон Кеннеди",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Jfk2_(3x4).jpg"
       }
@@ -3924,7 +3869,6 @@
       "wiki": "Кравчук, Леонид Макарович",
       "image": "images/persons/p-kravchuk.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Бывший президент Украины Леонид Кравчук",
         "license": "CC BY 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B5%D0%BE%D0%BD%D0%B8%D0%B4_%D0%9A%D1%80%D0%B0%D0%B2%D1%87%D1%83%D0%BA_(cropped).jpg"
@@ -3958,7 +3902,6 @@
       "image": "images/persons/p-shushkevich.webp",
       "imageInfo": {
         "date": "2009",
-        "about": "Изображение: Станислав Шушкевич",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:%C5%A0u%C5%A1kievi%C4%8D_bchd.jpg"
       }
@@ -3989,7 +3932,6 @@
       "image": "images/persons/p-bonner.webp",
       "imageInfo": {
         "date": "1989",
-        "about": "Изображение: Елена Боннэр",
         "license": "CC0",
         "source": "https://commons.wikimedia.org/wiki/File:Jelena_Bonner_(1989).jpg"
       }
@@ -4021,7 +3963,6 @@
       "image": "images/persons/p-grigorenko.webp",
       "imageInfo": {
         "date": "2015",
-        "about": "Изображение: Пётр Григоренко",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Petro_Hryhorenko_(Ogr%C3%B3d_Sprawiedliwych_w_Warszawie).jpg"
       }
@@ -4053,7 +3994,6 @@
       "image": "images/persons/p-bukovskiy.webp",
       "imageInfo": {
         "date": "1987",
-        "about": "Изображение: Владимир Буковский",
         "license": "CC0",
         "source": "https://commons.wikimedia.org/wiki/File:Boekovski1987.jpg"
       }
@@ -4087,7 +4027,6 @@
       "image": "images/persons/p-sinyavskiy.webp",
       "imageInfo": {
         "date": "1975",
-        "about": "Изображение: Андрей Синявский",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Andrei_Sinyavsky_(1975).jpg"
       }
@@ -4118,7 +4057,6 @@
       "image": "images/persons/p-brodskiy.webp",
       "imageInfo": {
         "date": "1988",
-        "about": "Изображение: Иосиф Бродский",
         "license": "CC BY-SA 3.0 nl",
         "source": "https://commons.wikimedia.org/wiki/File:Joseph_Brodsky_1988.jpg"
       }
@@ -4181,7 +4119,7 @@
       "wiki": "Евтушенко, Евгений Александрович",
       "image": "images/persons/p-evtushenko.webp",
       "imageInfo": {
-        "date": "Снято: 21 января 2015",
+        "date": "2015",
         "about": "Встреча Сергея Собянина с известным писателем Евгением Евтушенко",
         "license": "CC BY 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Sobyanin_meeting_Evtushenko_05.jpg"
@@ -4276,7 +4214,6 @@
       "image": "images/persons/p-rozhdestvenskiy-robert.webp",
       "imageInfo": {
         "date": "1965",
-        "about": "Изображение: Роберт Рождественский",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Fortepan_137681_crop.jpg"
       }
@@ -4405,7 +4342,7 @@
       "image": "images/persons/p-gaydai.webp",
       "imageInfo": {
         "author": "Н. В. Гнисюк / Главархив Москвы",
-        "date": "1974-04",
+        "date": "1974",
         "about": "Участник VII Всесоюзного кинофестиваля, кинорежиссер, сценарист лауреат Государственной премии РСФСР, народный артист РСФСР Леонид Гайдай в зрительном зале Дворца имени В.И. Ленина. Фото Н. Гнисюка. Баку. Апрель 1974 года. Главархив Москвы",
         "license": "CC BY 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B5%D0%BE%D0%BD%D0%B8%D0%B4_%D0%93%D0%B0%D0%B9%D0%B4%D0%B0%D0%B9_(1974)_(cropped).jpg"
@@ -4467,8 +4404,6 @@
       "wiki": "Бондарчук, Сергей Фёдорович",
       "image": "images/persons/p-bondarchuk-sergey.webp",
       "imageInfo": {
-        "date": "1 января 2008 (в соответствии с…",
-        "about": "Изображение: Сергей Бондарчук",
         "license": "CC BY-SA 3.0 rs",
         "source": "https://commons.wikimedia.org/wiki/File:Sergei_Bondarchuk,_Sarajevo,_29._november_1969._Movie_premier_Battle_of_Neretva_by_Stevan_Kragujevic.JPG"
       }
@@ -4499,8 +4434,8 @@
       "wiki": "Ростропович, Мстислав Леопольдович",
       "image": "images/persons/p-rostropovich.webp",
       "imageInfo": {
-        "date": "Снято: 1 января 1991",
-        "about": "«Мстислав Леопольдович Ростропович». Мстислав Леопольдович Ростропович, выдающийся русский виолончелист, дирижёр, Народный артист СССР (1966), лауреат Сталинской (1951) и Ленинской (1964) премий СССР, Государственной премии РСФСР (1991).…",
+        "date": "1991",
+        "about": "«Мстислав Леопольдович Ростропович». Мстислав Леопольдович Ростропович, выдающийся русский виолончелист, дирижёр, Народный артист СССР (1966), лауреат Сталинской (1951) и Ленинской (1964) премий СССР, Государственной премии РСФСР (1991).",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:RIAN_archive_438589_Mstislav_Rostropovich.jpg"
       }
@@ -4530,7 +4465,6 @@
       "wiki": "Плисецкая, Майя Михайловна",
       "image": "images/persons/p-plisetskaya.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "2009",
         "about": "Майя Плисецкая на встрече с премьер-министром Республики Татарстан Рустамом Миннихановым",
         "license": "CC BY 4.0",
@@ -4564,7 +4498,6 @@
       "image": "images/persons/p-ulanova.webp",
       "imageInfo": {
         "date": "1968",
-        "about": "Изображение: Галина Уланова",
         "license": "CC BY-SA 3.0 nl",
         "source": "https://commons.wikimedia.org/wiki/File:Galina_Ulanova_1968.jpg"
       }
@@ -4684,9 +4617,7 @@
       "wiki": "Кастро, Фидель",
       "image": "images/persons/p-kastro.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1959",
-        "about": "Изображение: Фидель Кастро",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Fidel_Castro_1950s.jpg"
       }
@@ -4710,7 +4641,7 @@
       "importance": 2,
       "image": "images/culture/c-mgu-na-vorobyovyh-gorah.webp",
       "imageInfo": {
-        "date": "Снято: 21 сентября 2012",
+        "date": "2012",
         "about": "Московский государственный университет имени М. В. Ломоносова",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Moscow_State_University.jpg"
@@ -4734,7 +4665,6 @@
       "importance": 2,
       "image": "images/culture/c-obninskaya-aes.webp",
       "imageInfo": {
-        "date": "Снято: 3 июля 2009",
         "about": "«Обнинская АЭС - первая АЭС в мире». Здание, в котором расположен реактор Обнинской АЭС - первой в мире АЭС. В 2002 году АЭС выведена из строя, в настоящее время в ней расположен музей атомной энергетики. Россия , Калужская область",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:RIAN_archive_409173_World%27s_first_nuclear_power_plant_in_Obninsk.jpg"
@@ -4759,7 +4689,6 @@
       "image": "images/culture/c-atomnyy-ledokol-lenin.webp",
       "imageInfo": {
         "title": "Ледокол ЛЕНИН",
-        "date": "2015",
         "about": "Атомный ледокол «Ленин»: Портовый проезд, 25, пирс около морского вокзала, Мурманск, Мурманская область",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B5%D0%B4%D0%BE%D0%BA%D0%BE%D0%BB_%D0%9B%D0%95%D0%9D%D0%98%D0%9D.jpg"
@@ -4799,9 +4728,7 @@
       "importance": 2,
       "image": "images/culture/c-ottepel-povest.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1959",
-        "about": "Изображение: «Оттепель»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Ilya_Ehrenburg_(1959).jpg"
       },
@@ -4890,7 +4817,6 @@
       "importance": 1,
       "image": "images/culture/c-teatr-na-taganke.webp",
       "imageInfo": {
-        "date": "2011",
         "about": "Театр на Таганке в Москве. Художественный руководитель Юрий Любимов. Он работает с 1964 года. Старое здание, в котором функционировал кинотеатр ранее. Москва, Земляной вал, 76/21",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Taganka-Theatre_(Moscow).jpg"
@@ -4914,8 +4840,7 @@
       "importance": 2,
       "image": "images/culture/c-ostankinskaya-bashnya.webp",
       "imageInfo": {
-        "date": "Снято: 30 мая 2015",
-        "about": "Изображение: Останкинская телевизионная башня",
+        "date": "2015",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Ostankino_Tower,_2015.JPG"
       },
@@ -4955,8 +4880,7 @@
       "wiki": "Государственный Кремлёвский дворец",
       "image": "images/culture/c-dvorets-sezdov.webp",
       "imageInfo": {
-        "date": "Снято: 29 июля 2014",
-        "about": "Изображение: Кремлёвский дворец съездов",
+        "date": "2014",
         "license": "CC BY 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Tverskoy_District,_Moscow,_Russia_-_panoramio_(800).jpg"
       }
@@ -4997,7 +4921,6 @@
       "image": "images/culture/c-pokoritelyam-kosmosa.webp",
       "imageInfo": {
         "date": "2024",
-        "about": "Изображение: Монумент «Покорителям космоса»",
         "license": "CC0",
         "source": "https://commons.wikimedia.org/wiki/File:Monument_to_the_Conquerors_of_Space_20241022_104412_MP.jpg"
       }
@@ -5023,9 +4946,7 @@
       "wiki": "Симфония № 13 (Шостакович)",
       "image": "images/culture/c-simfoniya-13-babiy-yar.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1925",
-        "about": "Изображение: Тринадцатая симфония («Бабий Яр»)",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Dmitrij_Dmitrijevi%C4%8D_%C5%A0ostakovi%C4%8D_(%D0%94%D0%BC%D0%B8%CC%81%D1%82%D1%80%D0%B8%D0%B9_%D0%94%D0%BC%D0%B8%CC%81%D1%82%D1%80%D0%B8%D0%B5%D0%B2%D0%B8%D1%87_%D0%A8%D0%BE%D1%81%D1%82%D0%B0%D0%BA%D0%BE%CC%81%D0%B2%D0%B8%D1%87).jpg"
       }
@@ -5237,7 +5158,7 @@
       "image": "images/culture/c-karmen-syuita.webp",
       "imageInfo": {
         "author": "Главархив Москвы",
-        "date": "Снято: 20 апреля 1967",
+        "date": "1967",
         "about": "Майя Плисецкая в балете Родиона Щедрина \"Кармен-сюита\" в Большом театре",
         "license": "CC BY 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Maya_Plisetskaya_on_Carmen_Suite.jpg"
@@ -5274,8 +5195,6 @@
       "wiki": "Кубанские казаки",
       "image": "images/culture/c-kubanskie-kazaki.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "about": "Изображение: Фильм «Кубанские казаки»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Kubanskie_kazaki_2.jpg"
       }
@@ -5374,7 +5293,6 @@
       "imageInfo": {
         "author": "АнИгМа",
         "date": "2022",
-        "about": "Изображение: Могила Неизвестного Солдата",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Eternal_flame_at_the_Kremlin_wall_in_Moscow.jpg"
       }
@@ -5460,7 +5378,7 @@
       "imageInfo": {
         "author": "Академия Архитектуры СССР",
         "date": "1948",
-        "about": "План Москвы в соответствии с Генеральным планом реконструкции. Высотные здания Москвы: 1 — здание МГУ 2 — гостиница «Украина» 3 — жилое здание на Кудринской площади 4 — здание МИД СССР 5 — Дворец Советов (не построен) 6 — административное…",
+        "about": "План Москвы в соответствии с Генеральным планом реконструкции.",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:1930th-Moscow-Panoram.jpg"
       }
@@ -11145,133 +11063,132 @@
     },
     {
       "id": "l-late-ussr-khrushchev",
-      "title": "Хрущёв: внутренняя политика (1953–1964)",
+      "title": "Хрущёв (ч. 1): борьба за власть, XX съезд и десталинизация (1953–1957)",
       "period": "late-ussr",
+      "track": "core",
       "order": 3,
-      "minutes": 17,
+      "minutes": 21,
       "goals": [
-        "Рассказать, как Хрущёв победил в борьбе за власть после смерти Сталина",
-        "Объяснить значение и пределы доклада о культе личности на XX съезде",
-        "Оценить экономические реформы и социальную политику Хрущёва",
-        "Объяснить причины смещения Хрущёва и разные оценки его правления"
+        "Проследить этапы борьбы за власть после смерти И. В. Сталина (1953–1957): падение Л. П. Берии, отставку Г. М. Маленкова и разгром «антипартийной группы»",
+        "Сопоставить закрытый доклад Н. С. Хрущёва на XX съезде (25 февраля 1956) и публичное Постановление ЦК КПСС от 30 июня 1956 года",
+        "Оценить масштабы и границы десталинизации: реабилитацию, восстановление автономий 1957 года, Венгерский кризис 1956 года и «дело Пастернака»",
+        "Уметь аргументировать в олимпиадном эссе противоречивость хрущёвской десталинизации с опорой на позиции историков"
       ],
-      "question": "Как Хрущёв покончил с массовым террором и почему его реформы — от XX съезда до совнархозов и обещания коммунизма — оказались столь противоречивыми?",
+      "question": "Как Н. С. Хрущёв победил в борьбе за сталинское наследство и почему десталинизация навсегда прекратила массовый террор, но остановилась у границ партийной монополии?",
       "warmup": [
         {
           "type": "single",
-          "prompt": "Как вы думаете, что случилось с Молотовым, Маленковым и Кагановичем после того, как они проиграли Хрущёву борьбу за власть в 1957 году?",
-          "figure": "p-molotov",
+          "prompt": "Какую должность Н. С. Хрущёв получил на сентябрьском пленуме ЦК КПСС 1953 года, превратив её в главный рычаг борьбы за власть?",
           "options": [
-            "Их расстреляли по приговору суда",
-            "Их отправили в лагеря на 25 лет",
-            "Их понизили и отправили на мелкие посты",
-            "Их лишили гражданства и выслали"
+            "Первый секретарь ЦК КПСС",
+            "Председатель Совета министров СССР",
+            "Председатель Президиума Верховного Совета СССР",
+            "Министр внутренних дел СССР"
           ],
-          "answer": 2,
-          "explain": "Их сняли с высших постов: Молотова отправили послом в Монголию, Маленкова — директором электростанции в Казахстане. При Сталине проигравших в борьбе за власть уничтожали — теперь правила изменились."
+          "explain": "Пост Первого секретаря ЦК дал Хрущёву контроль над партийным аппаратом и назначением секретарей обкомов, что в итоге перевесило правительственный аппарат Маленкова.",
+          "answer": 0
         },
         {
           "type": "single",
-          "prompt": "Как вы думаете, к какому году третья Программа КПСС обещала создать материально-техническую базу коммунизма?",
+          "prompt": "В каком году и на каком съезде Н. С. Хрущёв выступил с закрытым докладом «О культе личности и его последствиях»?",
           "options": [
-            "К 1970 году",
-            "К 1980 году",
-            "К 2000 году",
-            "К 2017 году"
+            "В феврале 1956 года на XX съезде КПСС",
+            "В марте 1953 года на XIX съезде КПСС",
+            "В октябре 1961 года на XXII съезде КПСС",
+            "В июне 1957 года на XXI съезде КПСС"
           ],
-          "answer": 1,
-          "explain": "Программа, принятая XXII съездом в 1961 году, обещала за двадцать лет, к 1980 году, построить в основном коммунистическое общество."
+          "explain": "Закрытый доклад прозвучал 25 февраля 1956 года, в последний день XX съезда КПСС.",
+          "answer": 0
         }
       ],
       "sections": [
         {
-          "title": "Борьба за власть после Сталина",
-          "text": "После смерти [[p-stalin|Сталина]] страной формально правило «коллективное руководство», но за ним шла борьба наследников. Самым сильным казался [[p-beriya|Л. П. Берия]]: в его руках было объединённое МВД. Он выступил с неожиданными инициативами — амнистия, прекращение «дела врачей», выдвижение местных кадров в республиках, смягчение курса в ГДР. Соперники боялись, что Берия, опираясь на органы, устранит их.\n\n26 июня 1953 года на заседании Президиума ЦК [[p-khrushchev|Н. С. Хрущёв]] при поддержке [[p-malenkov|Г. М. Маленкова]] и других членов руководства добился ареста Берии; задержание провели военные, среди них маршал [[p-zhukov|Г. К. Жуков]]. [[e-arest-berii|Арест Берии]] (1953) завершился в декабре расстрелом по приговору суда, обвинившего его в измене и шпионаже. Методы были сталинскими, но итог важен: **органы госбезопасности поставили под контроль партийного руководства**; в 1954 году был создан КГБ.\n\nЗатем соперничали Маленков и Хрущёв. Глава правительства Маленков в августе 1953 года объявил курс на рост производства товаров народного потребления и снижение сельхозналога. Хрущёв опирался на партийный аппарат: [[e-sentyabrskiy-plenum-1953|сентябрьский пленум]] (1953) избрал его Первым секретарём ЦК и по его докладу повысил закупочные цены на продукцию колхозов, снизил налоги с приусадебных хозяйств. В начале 1955 года Маленкову пришлось уйти с поста главы правительства; его место занял [[p-bulganin|Н. А. Булганин]].",
+          "title": "После 5 марта 1953 года: «коллективное руководство» и падение Берии",
+          "text": "[[e-smert-stalina|Смерть И. В. Сталина]] 5 марта 1953 года оставила страну без официального преемника и с перегруженной системой репрессий и дефицита. Власть перешла к «коллективному руководству» в Президиуме ЦК, где изначально лидировали три фигуры: [[p-malenkov|Г. М. Маленков]] (Председатель Совета министров), [[p-beriya|Л. П. Берия]] (объединённое МВД и МГБ) и [[p-khrushchev|Н. С. Хрущёв]] (секретарь ЦК). Все трое понимали необходимость смягчения режима: уже в марте — апреле 1953 года были прекращены «дело врачей», «мингрельское дело», объявлена широкая амнистия (выпустившая свыше 1,2 млн человек, в основном уголовников и осуждённых за бытовые преступления).\n\nПервым жертвой борьбы стал Берия: его чрезмерная концентрация силовых полномочий и самостоятельные инициативы (от критики русификации в республиках до зондажа объединения Германии) напугали остальных членов Президиума. 26 июня 1953 года при поддержке военных во главе с маршалом [[p-zhukov|Г. К. Жуковым]] произошёл [[e-arest-berii|арест Берии]]; в декабре он был расстрелян по закрытому приговору. МВД было поставлено под жёсткий партийный контроль (в 1954 г. из него выделили КГБ).\n\nСледующий раунд развернулся между Маленковым и Хрущёвым. На сессии Верховного Совета в августе 1953 года Маленков выдвинул «новый курс»: снижение сельхозналога с крестьян и ускоренное развитие лёгкой и пищевой промышленности (группа «Б»). Но уже на [[e-sentyabrskiy-plenum-1953|сентябрьском пленуме 1953 года]] Хрущёв стал Первым секретарём ЦК КПСС. Опираясь на партийный аппарат и консерваторов ([[p-molotov|В. М. Молотов]], [[p-kaganovich|Л. М. Каганович]]), Хрущёв обвинил Маленкова в отступлении от приоритета тяжёлой индустрии (группа «А») и добился его смещения с поста главы правительства в феврале 1955 года (Совмин возглавил [[p-bulganin|Н. А. Булганин]]).",
           "blocks": [
             {
-              "type": "chain",
-              "title": "Борьба за власть после Сталина",
-              "steps": [
+              "type": "system",
+              "title": "Политический механизм СССР: поздний сталинизм → «коллективное руководство» (1953–1957)",
+              "stages": [
                 {
-                  "label": "5 марта 1953",
-                  "text": "смерть Сталина; «коллективное руководство»: Маленков — глава правительства, Берия — объединённое МВД"
+                  "label": "Позднесталинский режим",
+                  "period": "1945 — март 1953",
+                  "summary": "Единоличная диктатура с опорой на личный секретариат и органы госбезопасности поверх партийных институтов.",
+                  "nodes": [
+                    {
+                      "title": "Единоличная власть вождя",
+                      "role": "Пленумы ЦК и съезды созывались крайне редко; ключевые решения принимались в узком кругу («пятёрка»/«семёрка»).",
+                      "weak": "Полное отсутствие механизма преемственности и постоянная угроза репрессий для самой верхушки."
+                    },
+                    {
+                      "title": "Всесилие МГБ / МВД",
+                      "role": "Органы госбезопасности могли арестовывать партийных руководителей (Ленинградское дело) и контролировали систему ГУЛАГа."
+                    }
+                  ]
                 },
                 {
-                  "label": "26 июня 1953",
-                  "text": "арест Л. П. Берии на заседании Президиума ЦК"
-                },
-                {
-                  "label": "сентябрь 1953",
-                  "text": "Хрущёв избран Первым секретарём ЦК"
-                },
-                {
-                  "label": "февраль 1955",
-                  "text": "Маленков оставляет пост главы правительства, его место занимает Н. А. Булганин"
-                },
-                {
-                  "label": "февраль 1956",
-                  "text": "XX съезд; доклад «О культе личности и его последствиях»"
-                },
-                {
-                  "label": "июнь 1957",
-                  "text": "пленум ЦК поддерживает Хрущёва против «антипартийной группы»"
-                },
-                {
-                  "label": "октябрь 1957",
-                  "text": "отставка министра обороны Г. К. Жукова"
-                },
-                {
-                  "label": "март 1958",
-                  "text": "Хрущёв возглавляет и Совет министров"
+                  "label": "«Коллективное руководство» и реванш партаппарата",
+                  "period": "1953 — 1957",
+                  "summary": "Подчинение спецслужб партии и перенос центра власти из Совмина в аппарат ЦК КПСС.",
+                  "nodes": [
+                    {
+                      "title": "Президиум и Пленум ЦК КПСС",
+                      "role": "Возвращение регулярных пленумов и коллегиального принятия решений; опора на секретарей обкомов.",
+                      "weak": "Отсутствие правовых процедур смены власти сохраняло подковёрную борьбу фракций внутри Президиума."
+                    },
+                    {
+                      "title": "КГБ под партийным контролем",
+                      "role": "После ареста Берии (1953) спецслужбы потеряли право арестовывать номенклатуру без санкции ЦК; Особое совещание упразднено."
+                    },
+                    {
+                      "title": "Армия как политический арбитр",
+                      "role": "Поддержка Г. К. Жукова помогла Хрущёву сначала против Берии (1953), а затем против «антипартийной группы» (1957)."
+                    }
+                  ]
                 }
-              ]
+              ],
+              "note": "Главная структурная перемена 1953–1957 гг. — подчинение силовых органов партийной номенклатуре: террор против правящего слоя и массовые политические расстрелы больше не возобновлялись."
             }
           ],
           "check": [
             {
               "type": "single",
-              "prompt": "Почему соратники Сталина объединились против Берии?",
-              "figure": "p-stalin",
+              "prompt": "Какой главный политический итог имел арест Л. П. Берии в июне 1953 года?",
               "options": [
-                "Берия требовал продолжить массовые репрессии",
-                "Они боялись, что глава МВД устранит их",
-                "Берия публично осудил культ личности на съезде",
-                "Берия выступал против амнистии и освобождения врачей"
+                "Органы госбезопасности были поставлены под жёсткий контроль партийного руководства, а внесудебное Особое совещание ликвидировано",
+                "В СССР была введена многопартийная система и отменена цензура",
+                "Советский Союз вывел войска из Восточной Германии и распустил ОВД",
+                "Г. М. Маленков стал единоличным руководителем партии и государства"
               ],
-              "answer": 1,
-              "explain": "Берия сам предлагал смягчение режима, но в его руках были органы госбезопасности, и остальные наследники опасались за свою жизнь. Арест Берии поставил «органы» под контроль партийного руководства."
+              "explain": "После ликвидации Берии партийная верхушка гарантировала собственную безопасность, подчинив МВД и выделенный в 1954 г. КГБ аппарату ЦК.",
+              "answer": 0
             }
           ]
         },
         {
-          "title": "XX съезд и доклад о культе личности",
-          "text": "К 1956 году из лагерей уже возвращались первые реабилитированные, и стало ясно, что о репрессиях придётся сказать открыто. В феврале 1956 года собрался [[e-xx-sezd-kpss|XX съезд КПСС]] (1956). На открытых заседаниях говорили о мирном сосуществовании и разных путях к социализму, а 25 февраля, на закрытом заседании, Хрущёв прочитал доклад [[s-doklad-o-kulte-lichnosti-1956|«О культе личности и его последствиях»]].\n\nОпираясь на материалы комиссии П. Н. Поспелова и ленинское «Письмо к съезду», он рассказал о пытках и сфабрикованных делах: из 139 членов и кандидатов ЦК, избранных XVII съездом, 98 были арестованы и расстреляны. Говорил он и о просчётах Сталина в начале войны, о депортациях народов. Доклад не публиковали, но его зачитывали на партийных и комсомольских собраниях по всей стране; на Западе текст напечатали уже летом 1956 года.\n\nКритика имела границы. Хрущёв осуждал прежде всего репрессии против коммунистов после 1934 года, а коллективизацию, индустриализацию и однопартийную систему считал правильными. Вина возлагалась на Сталина и Берию, а не на систему; летом 1956 года постановление ЦК ещё больше смягчило оценки. Тем не менее **доклад начал [[t-destalinizatsiya|десталинизацию]]: массовый террор как метод управления был осуждён, и к нему больше не вернулись.** Почему Хрущёв решился на доклад, историки объясняют по-разному: желание восстановить справедливость, стремление не допустить повторения террора, расчёт ослабить соперников, причастных к репрессиям.",
+          "title": "XX съезд КПСС: закрытый доклад и границы официальной правды",
+          "text": "К началу 1956 года специальная комиссия ЦК во главе с П. Н. Поспеловым представила Президиуму шокирующие цифры о масштабах Большого террора 1937–1938 годов. Несмотря на сопротивление Молотова, Кагановича и Ворошилова, 25 февраля 1956 года, в последний день [[e-xx-sezd-kpss|XX съезда КПСС]], Хрущёв зачитал закрытый доклад «О культе личности и его последствиях».\n\nДоклад стал потрясением для страны и мирового коммунистического движения: впервые с высшей трибуны [[p-stalin|И. В. Сталин]] был прямо обвинён в нарушении законности, фабрикации дел, пытках, массовом уничтожении партийных и военных кадров, депортации народов и просчётах накануне 22 июня 1941 года. Хрущёв впервые обнародовал «Письмо к съезду» Ленина с критикой грубости Сталина. Вместе с тем критика имела жёсткие рамки: осуждались преимущественно репрессии против «честных коммунистов» после 1934 года; коллективизация, раскулачивание, борьба с оппозицией 1920-х и собственное участие Хрущёва в чистках обходились стороной. Вся ответственность сводилась к личным качествам Сталина и «злодеяниям Берии», но не к самой однопартийной системе.\n\nТекст доклада в СССР не публиковался до 1989 года (его читали на закрытых партийных и комсомольских собраниях, а на Западе он стал известен уже весной 1956 г.). Когда обсуждение в стране и соцлагере начало выходить из-под контроля, 30 июня 1956 года ЦК принял гораздо более осторожное публичное Постановление «О преодолении культа личности и его последствий», подчёркивавшее заслуги Сталина и незыблемость советского строя.",
           "blocks": [
             {
-              "type": "document",
-              "source": "s-doklad-o-kulte-lichnosti-1956",
-              "title": "Доклад Н. С. Хрущёва «О культе личности и его последствиях» (25 февраля 1956 года)",
-              "genre": "office",
-              "author": "Н. С. Хрущёв",
-              "date": "25 февраля 1956",
-              "excerpt": "Сталин ввёл понятие «враг народа». Этот термин сразу освобождал от необходимости всяких доказательств идейной неправоты человека или людей, с которыми ты ведёшь полемику: он давал возможность всякого, кто в чём-то не согласен со Сталиным, кто был только заподозрен во враждебных намерениях, всякого, кто был просто оклеветан, подвергнуть самым жестоким репрессиям, с нарушением всех норм революционной законности.",
-              "moment": "Прочитан на закрытом заседании XX съезда КПСС после окончания официальных заседаний; к этому времени из лагерей уже возвращались первые реабилитированные, а комиссия П. Н. Поспелова собрала материалы о репрессиях против партийных кадров.",
-              "about": "Внутрипартийный документ: делегатам текст не раздавали, его зачитывали на партийных и комсомольских собраниях, а полностью в СССР опубликовали лишь в 1989 году. Вину за репрессии доклад возлагает на Сталина лично, а не на систему, и говорит о нарушении «революционной законности».",
-              "clues": [
-                "Закрытое заседание съезда в феврале 1956 года",
-                "Опора на ленинское «Письмо к съезду»",
-                "Термин «враг народа» и «нормы революционной законности»"
-              ],
-              "questions": [
+              "type": "source-compare",
+              "title": "Два голоса XX съезда: закрытый доклад (февраль 1956) vs Постановление ЦК (июнь 1956)",
+              "question": "Как и почему изменилась официальная трактовка сталинского «культа личности» всего за четыре месяца после XX съезда?",
+              "sources": [
                 {
-                  "q": "Почему, по докладчику, понятие «враг народа» открывало путь к репрессиям?",
-                  "a": "Оно освобождало от необходимости доказывать вину: репрессиям можно было подвергнуть любого несогласного, заподозренного или оклеветанного."
+                  "label": "Н. С. Хрущёв, закрытый доклад «О культе личности и его последствиях» (25 февраля 1956)",
+                  "author": "Первый секретарь ЦК КПСС Н. С. Хрущёв",
+                  "date": "25 февраля 1956",
+                  "excerpt": "Сталин ввёл понятие «враг народа». Этот термин сразу освобождал от необходимости всяких доказательств идейной неправоты человека или людей, с которыми ты ведёшь полемику: он давал возможность всякого, кто в чём-то не согласен со Сталиным, кто был только заподозрен во враждебных намерениях, всякого, кто был просто оклеветан, подвергнуть самым жестоким репрессиям, с нарушением всех норм революционной законности."
                 },
                 {
-                  "q": "В чём ограниченность критики Сталина в докладе?",
-                  "a": "Репрессии осуждены как нарушение «революционной законности» лично Сталиным; коллективизация, индустриализация и однопартийная система под сомнение не ставятся."
+                  "label": "Постановление ЦК КПСС «О преодолении культа личности и его последствий» (30 июня 1956)",
+                  "author": "Центральный Комитет КПСС (опубликовано в «Правде» 2 июля 1956)",
+                  "date": "30 июня 1956",
+                  "excerpt": "Сталин наряду с другими руководителями партии вел упорную борьбу за претворение в жизнь ленинских завещаний… Возникновение культа личности Сталина нанесло немалый ущерб делу коммунистического строительства… Вместе с тем было бы глубоко ошибочным думать, что такие извращения меняли или могли изменить природу нашего советского общества, суть нашего социалистического строя."
                 }
-              ]
+              ],
+              "facts": "В закрытом февральском докладе Хрущёв резко разоблачал сам механизм произвола (ярлык «враг народа» без доказательств). В июньском постановлении, вышедшем в «Правде» для широкой аудитории, акцент сместился на «исторически грандиозные задачи», заслуги Сталина в борьбе с оппозицией и тезис о том, что «извращения» не затронули природы социализма.",
+              "bias": "Разрыв между закрытым докладом и публичным постановлением отражает страх руководства КПСС перед последствиями десталинизации: после бурных собраний внутри СССР и волнений в Польше и Венгрии (позднее — Тбилиси в марте 1956) ЦК поспешил «приглушить» критику и поставить идеологический барьер против сомнений в самой системе."
             },
             {
               "type": "debate",
@@ -11314,36 +11231,331 @@
           ],
           "check": [
             {
-              "type": "single",
-              "prompt": "Почему десталинизацию, начатую докладом Хрущёва, называют ограниченной?",
-              "figure": "p-khrushchev",
+              "type": "multiple",
+              "prompt": "Что оставалось за рамками критики в закрытом докладе Н. С. Хрущёва на XX съезде КПСС?",
               "options": [
-                "Осуждены репрессии против партийцев, но не коллективизация и система",
-                "Доклад напечатали во всех газетах, но запретили обсуждать",
-                "В докладе осуждали Ленина, но полностью оправдывали Сталина",
-                "Доклад требовал отказаться от власти КПСС и ввести многопартийность"
+                "Коллективизация, раскулачивание и голод 1932–1933 годов",
+                "Политические процессы против внутрипартийной оппозиции (троцкистов и бухаринцев) и основы однопартийной системы",
+                "Личная причастность Хрущёва и других членов Президиума к репрессиям 1930-х годов",
+                "Репрессии против делегатов XVII съезда ВКП(б) и командного состава Красной армии"
               ],
-              "answer": 0,
-              "explain": "Хрущёв возложил вину на личность Сталина и его окружение, но не ставил под сомнение колхозы, плановую экономику и монополию партии. Доклад не публиковали в СССР до 1989 года."
+              "explain": "О репрессиях против делегатов XVII съезда и военных Хрущёв в докладе говорил подробно, но полностью обошёл коллективизацию, раскулачивание, процессы 1930-х против оппозиции и собственную роль.",
+              "answers": [
+                0,
+                1,
+                2
+              ]
             }
           ]
         },
         {
-          "title": "Реабилитация и «антипартийная группа»",
-          "text": "После съезда освобождение ускорилось: в лагеря выезжали комиссии, из лагерей и спецпоселений выходили сотни тысяч людей. Шла [[t-reabilitatsiya|реабилитация]] — восстановление доброго имени осуждённых, нередко посмертно. В январе 1957 года [[e-vosstanovlenie-avtonomiy-1957|восстановили автономии]] (1957) чеченцев, ингушей, калмыков, карачаевцев и балкарцев, и они смогли вернуться на родину. Крымским татарам, поволжским немцам и туркам-месхетинцам возвращение не разрешили. Ещё в 1954 году Крымскую область [[e-peredacha-kryma-1954|передали из РСФСР в состав Украинской ССР]] (1954).\n\nДесталинизация и напористый стиль Хрущёва пугали старую гвардию. В июне 1957 года [[p-molotov|В. М. Молотов]], Маленков и [[p-kaganovich|Л. М. Каганович]], собрав большинство в Президиуме ЦК, решили сместить Первого секретаря. Хрущёв настоял на созыве пленума ЦК; членов ЦК срочно доставили в Москву, в том числе военными самолётами при содействии министра обороны Жукова. Пленум поддержал Хрущёва, а его противников объявили [[e-antipartiynaya-gruppa|«антипартийной группой»]] (1957).\n\n**Побеждённых не расстреляли — их сняли с постов и отправили на второстепенную работу.** Это был новый порядок политической борьбы. Но уже осенью 1957 года Хрущёв отправил в отставку и Жукова, опасаясь влияния армии, а в 1958 году сам возглавил правительство вместо Булганина, поддержавшего «группу». Высшие партийные и государственные посты сосредоточились в одних руках.",
+          "title": "Реабилитация, восстановление автономий и пределы «оттепели»",
+          "text": "Главным гуманитарным итогом [[t-destalinizatsiya|десталинизации]] стала массовая [[t-reabilitatsiya|реабилитация]] жертв репрессий и демонтаж ГУЛАГа (окончательно ликвидированного как главное управление в 1960 г.). В 1954–1961 годах из лагерей вернулись сотни тысяч политических заключённых, были посмертно реабилитированы репрессированные военачальники и партийные деятели. В январе — феврале 1957 года вышли указы о [[e-vosstanovlenie-avtonomiy-1957|восстановлении национальных автономий]] депортированных в войну народов — чеченцев, ингушей, калмыков, карачаевцев и балкарцев. Однако реабилитация оставалась избирательной: право на возвращение и автономию не получили крымские татары, немцы Поволжья и турки-месхетинцы. Ещё раньше, в феврале 1954 года, произошла [[e-peredacha-kryma-1954|передача Крымской области]] из состава РСФСР в состав УССР (официально — к 300-летию Переяславской рады и ввиду территориальной и хозяйственной общности).\n\nОсвобождение от страха породило культурную [[t-ottepel|«оттепель»]], [[e-festival-molodezhi-1957|Всемирный фестиваль молодёжи и студентов 1957 года]] в Москве и поколение [[t-shestidesyatniki|шестидесятников]]. Но власти жёстко чертили границы дозволенного. Как только критика сталинизма переросла в политический кризис в Восточной Европе — [[e-vengerskoe-vosstanie|Венгерское восстание]] в октябре — ноябре 1956 года, — советские войска подавили его силой. Внутри СССР за публикацию романа «Доктор Живаго» на Западе и Нобелевскую премию развернулась кампания травли против [[p-pasternak|Б. Л. Пастернака]] ([[e-delo-pasternaka-1958|«дело Пастернака»]], 1958), а в 1962–1963 годах Хрущёв устроил разнос художникам-авангардистам в Манеже. Десталинизация допускалась лишь сверху и в дозированных пределах.",
           "blocks": [
             {
-              "type": "pitfalls",
+              "type": "numbers",
+              "title": "Масштаб десталинизации в цифрах (1953–1961)",
               "items": [
                 {
-                  "a": "Амнистия 27 марта 1953 года",
-                  "b": "Реабилитация после XX съезда",
-                  "how": "Амнистия освободила около 1,2 млн заключённых, в основном осуждённых на небольшие сроки, но не снимала с них вины; реабилитация восстанавливала доброе имя невинно осуждённых, нередко посмертно."
+                  "value": "~1,2 млн",
+                  "label": "освобождены по амнистии весны 1953 года (преимущественно осуждённые на малые сроки по уголовным и хозяйственным статьям)"
                 },
                 {
-                  "a": "Народы, автономию которых восстановили в 1957 году",
-                  "b": "Народы, которым возвращение не разрешили",
-                  "how": "В 1957 году автономии вернули чеченцам, ингушам, калмыкам, карачаевцам и балкарцам, и они смогли вернуться на родину; крымским татарам, поволжским немцам и туркам-месхетинцам возвращение не разрешили."
+                  "value": ">700 тыс.",
+                  "label": "реабилитированы по политическим делам (1954–1961) (часть посмертно; численность политзаключённых в лагерях сократилась в десятки раз)"
+                },
+                {
+                  "value": "5 народов",
+                  "label": "получили обратно автономии в 1957 году (чеченцы, ингуши, калмыки, карачаевцы, балкарцы (без немцев Поволжья и крымских татар))"
+                }
+              ],
+              "conclusion": "Десталинизация освободила и реабилитировала сотни тысяч людей, но оставалась избирательной по отношению к отдельным депортированным народам.",
+              "ref": "Аксютин Ю. В. Хрущёвская «оттепель» и общественные настроения в СССР в 1953–1964 гг. (2004); ГАРФ / данные комиссии Яковлева"
+            }
+          ]
+        },
+        {
+          "title": "Июнь 1957 года: разгром «антипартийной группы» и отставка Жукова",
+          "text": "Десталинизация, события в Венгрии и резкая реформа управления промышленностью (совнархозы, май 1957) сплотили против Хрущёва старую сталинскую гвардию. В июне 1957 года на заседании Президиума ЦК большинство (7 против 4) — [[p-molotov|В. М. Молотов]], [[p-malenkov|Г. М. Маленков]], [[p-kaganovich|Л. М. Каганович]], [[p-bulganin|Н. А. Булганин]] и др. — проголосовало за снятие Хрущёва с поста Первого секретаря.\n\nОднако Хрущёв отказался подчиниться решению узкого Президиума и потребовал созыва полного Пленума ЦК, который его избирал. Решающую роль сыграла армия: министр обороны маршал [[p-zhukov|Г. К. Жуков]] военными самолётами срочно доставил в Москву членов ЦК — секретарей обкомов, обязанных карьерой Хрущёву. Пленум (22–29 июня 1957) осудил оппозицию как [[e-antipartiynaya-gruppa|«антипартийную группу Молотова, Маленкова, Кагановича и примкнувшего к ним Шепилова»]]. Впервые в советской истории побеждённых в борьбе за власть не расстреляли и не посадили, а отправили в почётную ссылку (Молотова — послом в Монголию, Маленкова — директором Усть-Каменогорской ГЭС, Кагановича — директором калийного комбината в Соликамске).\n\nОпасаясь возросшего влияния армии и личного авторитета Жукова («бонапартизма»), уже в октябре 1957 года, пока маршал находился в зарубежной поездке, Хрущёв добился его отставки с поста министра обороны. В марте 1958 года Хрущёв сменил Булганина и на посту Председателя Совета министров, сосредоточив в своих руках высшую партийную и государственную власть — но именно отсутствие сдержек в окружении сделало его дальнейшие экономические и аппаратные эксперименты неконтролируемыми.",
+          "blocks": [
+            {
+              "type": "essay-builder",
+              "task": "Оценить историческое значение и противоречивость политики десталинизации Н. С. Хрущёва в 1953–1958 гг.",
+              "thesis": "Десталинизация Н. С. Хрущёва имела переломное значение, навсегда прекратив массовый террор и изменив правила борьбы за власть, но оставалась непоследовательной и ограниченной рамками однопартийной системы.",
+              "steps": [
+                {
+                  "role": "fact",
+                  "text": "На XX съезде КПСС (25 февраля 1956) Хрущёв выступил с закрытым докладом «О культе личности и его последствиях», после чего были реабилитированы сотни тысяч политзаключённых и в 1957 г. восстановлены автономии пяти депортированных народов."
+                },
+                {
+                  "role": "analysis",
+                  "text": "Развенчание культа личности и подчинение КГБ партийному контролю сломали механизм массового террора; даже проигравшую в июне 1957 г. «антипартийную группу» не расстреляли, а отправили на хозяйственные и дипломатические посты."
+                },
+                {
+                  "role": "fact",
+                  "text": "В то же время текст доклада не публиковался до 1989 г., Постановление ЦК от 30 июня 1956 г. смягчило критику, вне реабилитации остались крымские татары и немцы Поволжья, а в 1956 г. было подавлено Венгерское восстание и в 1958 г. развёрнуто «дело Пастернака»."
+                },
+                {
+                  "role": "analysis",
+                  "text": "Сводя причины террора к личным чертам Сталина и Берии, Хрущёв оберегал монополию КПСС и собственное участие в чистках, поэтому любые попытки общества или союзников выйти за очерченные сверху рамки жёстко пресекались."
+                },
+                {
+                  "role": "view",
+                  "text": "В историографии оценки расходятся: Ю. Н. Жуков («Сталин: тайны власти») видит в докладе прежде всего ход во внутрипартийной борьбе, тогда как У. Таубман («Хрущёв: человек и эпоха») и Ю. В. Аксютин («Хрущёвская «оттепель»…») подчёркивают моральный прорыв и зарождение элементов гражданского общества."
+                }
+              ],
+              "traps": [
+                {
+                  "text": "Закрытый доклад Н. С. Хрущёва был напечатан в газете «Правда» 26 февраля 1956 года и полностью осудил коллективизацию и раскулачивание.",
+                  "why": "Двойная фактическая ошибка: доклад в СССР впервые полностью опубликовали лишь в 1989 г., а коллективизацию и раскулачивание Хрущёв в нём вообще не осуждал."
+                },
+                {
+                  "text": "В 1957 году Хрущёв восстановил автономии всех без исключения депортированных народов, включая крымских татар и немцев Поволжья.",
+                  "why": "Фактическая ошибка: автономии вернули чеченцам, ингушам, калмыкам, карачаевцам и балкарцам, но не крымским татарам, немцам Поволжья и туркам-месхетинцам."
+                },
+                {
+                  "text": "Членов «антипартийной группы» (Молотова, Маленкова, Кагановича) в 1957 году приговорили к расстрелу по обвинению в шпионаже.",
+                  "why": "Грубая ошибка: в отличие от сталинской эпохи, в 1957 г. политических противников не репрессировали — их сняли с постов и отправили в отдалённые назначения."
+                }
+              ],
+              "conclusion": "Десталинизация 1953–1958 гг. не демонтировала советский строй, но радикально изменила его характер, переведя страну от тотального террора к более мягкому авторитарному режиму с элементами общественной «оттепели»."
+            }
+          ]
+        }
+      ],
+      "literature": [
+        {
+          "who": "Ю. В. Аксютин",
+          "work": "Хрущёвская «оттепель» и общественные настроения в СССР в 1953–1964 гг.",
+          "year": 2004,
+          "note": "общество и власть после XX съезда"
+        },
+        {
+          "who": "У. Таубман",
+          "work": "Хрущёв: человек и эпоха",
+          "year": 2003,
+          "note": "биография, удостоенная Пулитцеровской премии"
+        },
+        {
+          "who": "Р. А. Медведев",
+          "work": "Н. С. Хрущёв: политическая биография",
+          "note": "политическая борьба 1953–1964 гг."
+        },
+        {
+          "who": "Ю. Н. Жуков",
+          "work": "Сталин: тайны власти",
+          "year": 2005,
+          "note": "версия внутрипартийной подоплёки XX съезда"
+        }
+      ],
+      "summary": [
+        "В борьбе за власть 1953–1957 гг. Хрущёв опирался на партийный аппарат (пост Первого секретаря ЦК с сентября 1953) и поддержку армии (Г. К. Жуков), последовательно устранив Л. П. Берию (1953), Г. М. Маленкова (1955) и «антипартийную группу» (июнь 1957).",
+        "Закрытый доклад на XX съезде КПСС (25 февраля 1956) разоблачил массовые репрессии против партийных кадров и «культ личности», но не касался коллективизации и основ однопартийной системы.",
+        "Публичное Постановление ЦК от 30 июня 1956 года заметно смягчило оценки, подчеркнув заслуги Сталина и незыблемость социализма.",
+        "Десталинизация принесла реабилитацию сотен тысяч людей и восстановление автономий пяти народов (1957), но имела чёткие границы (Венгрия 1956, «дело Пастернака» 1958, отказ в автономии крымским татарам и немцам Поволжья).",
+        "После разгрома «антипартийной группы» (1957) и отставки Г. К. Жукова Хрущёв в марте 1958 г. соединил посты главы партии и правительства; при этом политических противников впервые перестали расстреливать."
+      ],
+      "points": [
+        {
+          "text": "Этапы борьбы за власть: арест Берии (июнь 1953) → сентябрьский пленум 1953 → отставка Маленкова (февраль 1955) → «антипартийная группа» (июнь 1957) → отставка Жукова (октябрь 1957)",
+          "section": 1
+        },
+        {
+          "text": "XX съезд (25 февраля 1956): что сказал и о чём умолчал закрытый доклад; отличие Постановления ЦК от 30 июня 1956 года",
+          "section": 2
+        },
+        {
+          "text": "Споры историков о мотивах XX съезда (Р. А. Медведев, Ю. Н. Жуков, У. Таубман, Ю. В. Аксютин)",
+          "section": 2
+        },
+        {
+          "text": "Реабилитация, восстановление 5 автономий в 1957 г. (и кто остался вне его), передача Крыма (1954), границы «оттепели» (Венгрия 1956, Пастернак 1958)",
+          "section": 3
+        },
+        {
+          "text": "Новое правило политической борьбы 1957 года (без расстрелов) и концентрация двух высших постов в руках Хрущёва в марте 1958 года",
+          "section": 4
+        }
+      ],
+      "dates": [
+        "e-smert-stalina",
+        "e-arest-berii",
+        "e-sentyabrskiy-plenum-1953",
+        "e-peredacha-kryma-1954",
+        "e-xx-sezd-kpss",
+        "e-vengerskoe-vosstanie",
+        "e-vosstanovlenie-avtonomiy-1957",
+        "e-antipartiynaya-gruppa",
+        "e-delo-pasternaka-1958"
+      ],
+      "entities": [
+        "e-smert-stalina",
+        "e-arest-berii",
+        "e-sentyabrskiy-plenum-1953",
+        "e-peredacha-kryma-1954",
+        "e-xx-sezd-kpss",
+        "e-vengerskoe-vosstanie",
+        "e-vosstanovlenie-avtonomiy-1957",
+        "e-antipartiynaya-gruppa",
+        "e-festival-molodezhi-1957",
+        "e-delo-pasternaka-1958",
+        "p-khrushchev",
+        "p-stalin",
+        "p-beriya",
+        "p-malenkov",
+        "p-molotov",
+        "p-kaganovich",
+        "p-bulganin",
+        "p-zhukov",
+        "p-pasternak",
+        "t-destalinizatsiya",
+        "t-reabilitatsiya",
+        "t-ottepel",
+        "t-shestidesyatniki"
+      ],
+      "quiz": [
+        {
+          "type": "single",
+          "prompt": "Кто из советских руководителей в августе 1953 года выступил за ускоренное развитие лёгкой промышленности (группа «Б») и снижение сельхозналога, но в феврале 1955 года был смещён с поста главы правительства?",
+          "options": [
+            "Г. М. Маленков",
+            "В. М. Молотов",
+            "Н. А. Булганин",
+            "А. И. Микоян"
+          ],
+          "explain": "«Новый курс» Г. М. Маленкова Хрущёв подверг критике как отступление от приоритета тяжёлой промышленности (группа «А») и добился его отставки с поста Председателя Совмина в феврале 1955 г.",
+          "answer": 0
+        },
+        {
+          "type": "single",
+          "prompt": "Как Постановление ЦК КПСС от 30 июня 1956 года скорректировало впечатления от закрытого доклада на XX съезде?",
+          "options": [
+            "Подчеркнуло заслуги Сталина в борьбе с оппозицией и заявило, что «извращения» культа личности не изменили природу советского строя",
+            "Впервые полностью опубликовало закрытый доклад Хрущёва и осудило коллективизацию",
+            "Потребовало вынести тело Сталина из Мавзолея уже летом 1956 года",
+            "Реабилитировало всех лидеров оппозиции 1920-х годов (Троцкого, Зиновьева, Бухарина)"
+          ],
+          "explain": "Июньское постановление 1956 г. стало официальным «тормозом», призванным удержать десталинизацию в безопасных для партии рамках. (Вынос тела Сталина произошёл позже — на XXII съезде в 1961 г.)",
+          "answer": 0
+        },
+        {
+          "type": "single",
+          "prompt": "Какую роль сыграл маршал Г. К. Жуков в политическом кризисе июня 1957 года?",
+          "options": [
+            "Помог срочно доставить членов ЦК в Москву на Пленум и поддержал Хрущёва против «антипартийной группы», но сам был отправлен в отставку в октябре 1957 года",
+            "Возглавил «антипартийную группу» вместе с Молотовым и Кагановичем",
+            "Отказался вмешиваться и вышел в отставку ещё в 1953 году",
+            "Занял пост Председателя Совета министров СССР вместо Булганина"
+          ],
+          "explain": "Военная авиация перебросила сторонников Хрущёва на июньский Пленум ЦК, обеспечив ему победу, однако уже через четыре месяца Хрущёв убрал слишком влиятельного маршала.",
+          "answer": 0
+        },
+        {
+          "type": "multiple",
+          "prompt": "Какие депортированные народы получили восстановление своих национальных автономий по указам начала 1957 года?",
+          "options": [
+            "Чеченцы и ингуши",
+            "Калмыки",
+            "Карачаевцы и балкарцы",
+            "Крымские татары и немцы Поволжья"
+          ],
+          "explain": "В начале 1957 г. восстановили ЧИАССР, Калмыцкую, Карачаево-Черкесскую и Кабардино-Балкарскую автономии; крымские татары, немцы Поволжья и турки-месхетинцы права вернуться и вернуть автономию не получили.",
+          "answers": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "type": "single",
+          "prompt": "В чём историк Ю. Н. Жуков расходится с биографом У. Таубманом в оценке закрытого доклада Н. С. Хрущёва?",
+          "options": [
+            "Жуков видит в докладе прежде всего тактический ход во внутрипартийной борьбе, а Таубман — акт личного мужества, соединивший расчёт и искренний моральный порыв",
+            "Жуков считает, что доклад написал Г. М. Маленков, а Таубман приписывает его Молотовым",
+            "Оба историка отрицают, что доклад вообще произносился на XX съезде",
+            "Таубман считает, что доклад не оказал никакого влияния на советское общество"
+          ],
+          "explain": "В историографии XX съезда главная линия спора проходит между «прагматической» версией борьбы за власть (Ю. Н. Жуков) и оценкой нравственного/системного прорыва (У. Таубман, Ю. В. Аксютин).",
+          "answer": 0
+        },
+        {
+          "type": "single",
+          "prompt": "Какая новая политическая традиция закрепилась в СССР после разгрома «антипартийной группы» в июне 1957 года?",
+          "options": [
+            "Проигравших в борьбе за высшую власть перестали физически уничтожать, ограничиваясь снятием с постов и переводом на второстепенные должности",
+            "Главу государства стали избирать прямым всенародным голосованием",
+            "Пост Первого секретаря ЦК был упразднён",
+            "Бывшие члены Президиума ЦК автоматически сохраняли право вето в Верховном Совете"
+          ],
+          "explain": "Отправка Молотова, Маленкова и Кагановича на дипломатические и хозяйственные посты вместо расстрела обозначила окончательный уход сталинской практики физического уничтожения оппонентов в верхах.",
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "l-late-ussr-khrushchev-ekonomika",
+      "title": "Хрущёв (ч. 2): экономические эксперименты — совнархозы, целина, реформа МТС и кризис 1962–1964",
+      "period": "late-ussr",
+      "track": "core",
+      "order": 4,
+      "minutes": 22,
+      "goals": [
+        "Объяснить причины первоначального подъёма (1953–1958) и последующего кризиса (1961–1964) в аграрной политике Н. С. Хрущёва (целина, кукуруза, реорганизация МТС)",
+        "Разобрать суть и противоречия перехода от отраслевых министерств к территориальным совнархозам (1957) и позиции историков по этой реформе",
+        "Оценить социальные преобразования («хрущёвки», пенсии 1956 и 1964 гг., деноминация 1961 г.) и контраст между Программой КПСС 1961 года и Новочеркасском 1962 года",
+        "Понять, почему партийный аппарат сместил Н. С. Хрущёва на октябрьском пленуме 1964 года"
+      ],
+      "question": "Почему масштабные экономические и социальные реформы Н. С. Хрущёва, обеспечившие быстрый рост в 1953–1958 годах, к 1962–1964 годам обернулись продовольственным кризисом, Новочеркасском и смещением реформатора?",
+      "warmup": [
+        {
+          "type": "single",
+          "prompt": "Какую управленческую структуру создала промышленная реформа Н. С. Хрущёва в мае 1957 года взамен большинства отраслевых министерств?",
+          "options": [
+            "Территориальные советы народного хозяйства (совнархозы)",
+            "Частные акционерные тресты периода НЭПа",
+            "Государственные хозрасчётные корпорации",
+            "Земские экономические управы"
+          ],
+          "explain": "Закон от 10 мая 1957 года упразднил большинство союзных и союзно-республиканских министерств и передал предприятия 105 территориальным совнархозам.",
+          "answer": 0
+        },
+        {
+          "type": "single",
+          "prompt": "Какое событие произошло 2 июня 1962 года в ответ на одновременное повышение розничных цен на мясо и масло и снижение заводских расценок?",
+          "options": [
+            "Забастовка и расстрел демонстрации рабочих в Новочеркасске",
+            "Принятие третьей Программы КПСС на XXII съезде",
+            "Начало освоения целинных земель в Казахстане",
+            "Денежная реформа с обменом денег 10 к 1"
+          ],
+          "explain": "1 июня 1962 г. власти объявили о повышении розничных цен на мясо на 30% и масло на 25%; на Новочеркасском электровозостроительном заводе это совпало со снижением расценок и привело к трагедии 2 июня (26 погибших).",
+          "answer": 0
+        }
+      ],
+      "sections": [
+        {
+          "title": "Сельское хозяйство: от рывка 1953–1958 годов к целине, кукурузе и реформе МТС",
+          "text": "К 1953 году советская деревня находилась в тяжелейшем кризисе: колхозники работали за почти бесплатные трудодни, а закупочные цены не покрывали себестоимости. Начатая с [[e-sentyabrskiy-plenum-1953|сентябрьского пленума 1953 года]] политика впервые повернулась лицом к деревне: были многократно повышены закупочные цены, списаны старые недоимки, снижены налоги с личных подсобных хозяйств (ЛПХ), а колхозникам стали выдавать денежные авансы.\n\nЧтобы быстро решить зерновую проблему, в феврале 1954 года развернулось [[e-osvoenie-tseliny|освоение целинных и залежных земель]] в Северном Казахстане, Западной Сибири, Поволжье и на Алтае. За несколько лет распахали около 42 млн гектаров; в 1956–1958 годах страна собрала рекордные урожаи, а объём сельхозпроизводства вырос примерно на треть. Однако метод оказался экстенсивным: огромные средства и кадры отвлекались от традиционных районов Нечерноземья, а распашка степей без севооборотов и лесополос привела к пыльным бурям и эрозии почв — урожайность на целине в начале 1960-х резко упала.\n\nВ 1958–1961 годах положение усугубили три административные кампании. Во-первых, [[e-reforma-mts-1958|реорганизация МТС]] (1958): машинно-тракторные станции ликвидировали, но колхозы обязали выкупить у государства изношенную технику за один год (вместо планировавшихся нескольких лет), что вымыло их оборотные средства. Во-вторых, [[t-kukuruznaya-kampaniya|кукурузная кампания]]: посевы кукурузы директивно навязывали вплоть до северных областей, где она не вызревала. В-третьих, с 1958–1959 годов началось наступление на личные подсобные хозяйства (запрет держать скот в городах, ограничение размеров приусадебных участков и вынужденная сдача коров), дававшие значительную долю мяса и молока. На всё это наложились «рязанская афера» (приписки ради перевыполнения плана по мясу) и засуха 1963 года — СССР впервые после войны был вынужден начать массовые закупки зерна за границей за золото.",
+          "blocks": [
+            {
+              "type": "chain",
+              "title": "От аграрного подъёма к продовольственному кризису 1962–1963 годов",
+              "steps": [
+                {
+                  "label": "Стимулы 1953 года и первый рывок целины",
+                  "text": "Рост закупочных цен, снижение налогов с ЛПХ и распашка 42 млн га целины обеспечили рекордные урожаи 1956–1958 гг."
+                },
+                {
+                  "label": "Экстенсивный тупик и кампанейщина (1958–1961)",
+                  "text": "Эрозия целинных почв, принудительный быстрый выкуп техники МТС, директивная кукурузная кампания и урезание приусадебных хозяйств подорвали финансовую базу колхозов и производство мяса."
+                },
+                {
+                  "label": "Дефицит и рост цен (1 июня 1962)",
+                  "text": "Нехватка продовольствия в городах вынудила власти повысить розничные цены на мясо (на 30%) и масло (на 25%), спровоцировав Новочеркасск."
+                },
+                {
+                  "label": "Неурожай 1963 года и импорт зерна",
+                  "text": "Засуха и истощение целины привели к закупке свыше 12 млн тонн зерна на Западе (в Канаде и США) за золотой запас."
                 }
               ]
             }
@@ -11351,22 +11563,66 @@
           "check": [
             {
               "type": "single",
-              "prompt": "Почему разгром «антипартийной группы» называют новым порядком политической борьбы?",
+              "prompt": "Почему реорганизация МТС в 1958 году, задуманная для укрепления колхозов, на практике подорвала их финансы?",
               "options": [
-                "Спор решили всенародным голосованием на референдуме",
-                "Проигравшим разрешили создать свою легальную партию",
-                "Проигравших не расстреляли, а понизили в должности",
-                "Хрущёв ушёл в отставку, не дожидаясь решения пленума"
+                "Колхозы обязали выкупить у государства изношенную технику в сжатые сроки (за один год), лишив их оборотных средств и ремонтной базы",
+                "Всю технику МТС безвозмездно передали в частные руки городских рабочих",
+                "Колхозам запретили использовать тракторы и комбайны на целинных землях",
+                "Реформа МТС сопровождалась отменой всех закупочных цен на зерно"
               ],
-              "answer": 2,
-              "explain": "При Сталине поражение в борьбе за власть означало смерть. В 1957 году спор решил пленум ЦК, а проигравшие лишились постов, но не жизни и свободы."
+              "explain": "Первоначально выкуп планировали растянуть на 3–5 лет, но сроки сжали до одного года; к тому же квалифицированные механизаторы часто уходили из деревни, а ремонтную базу колхозы не получили.",
+              "answer": 0
             }
           ]
         },
         {
-          "title": "Целина, кукуруза и совнархозы",
-          "text": "Главной бедой страны оставалась деревня, и Хрущёв искал быстрых решений. С 1954 года началось [[e-osvoenie-tseliny|освоение целины]] (1954–1960) — распашка степей Казахстана, Сибири, Урала и Поволжья. Туда по комсомольским путёвкам поехали сотни тысяч добровольцев, к 1960 году распахали более 40 млн гектаров. Сбор зерна резко вырос, особенно в 1956 году. Но урожаи на целине были неустойчивыми, зерно гибло без хранилищ, а в начале 1960-х годов пыльные бури и эрозия погубили часть посевов. Средства на целину отвлекались от старых районов, прежде всего Нечерноземья.\n\nПохожая судьба постигла другие кампании. [[t-kukuruznaya-kampaniya|Кукурузная кампания]] насаждала кукурузу даже там, где она не вызревала. Лозунг 1957 года «догнать и перегнать Америку» по производству мяса, масла и молока обернулся приписками. [[e-reforma-mts-1958|Реорганизация МТС]] (1958) передала технику колхозам, но выкупать её пришлось быстро и дорого.\n\nВ промышленности Хрущёв решил бороться с бюрократией министерств: [[e-sozdanie-sovnarkhozov-1957|реформа 1957 года]] (1957) передала управление предприятиями территориальным [[t-sovnarkhozy|совнархозам]]. Но связи между отраслями нарушились, а руководители ставили интересы своего района выше общих — это назвали местничеством. **Хрущёвские кампании давали быстрый эффект, но из-за спешки и расчёта на один рывок оборачивались долгими проблемами.**",
+          "title": "От министерств к совнархозам (1957): попытка сломать ведомственность",
+          "text": "В промышленности главной проблемой сталинской модели была жёсткая отраслевая ведомственность: московские министерства управляли заводами по всей стране, не считаясь с местной логистикой и допуская встречные перевозки. В мае 1957 года по инициативе Хрущёва был принят закон о [[e-sozdanie-sovnarkhozov-1957|переходе к совнархозам]]: большинство общесоюзных и союзно-республиканских министерств упразднялись, а предприятия передавались 105 территориальным [[t-sovnarkhozy|советам народного хозяйства]].\n\nРеформа имела и очевидный политический расчёт: она разрушала ведомственную опору соперников Хрущёва в Совмине (Маленкова, Молотова, Кагановича) и резко усиливала региональных секретарей обкомов. На первых порах совнархозы действительно улучшили кооперацию внутри областей и ускорили промышленный рост (в 1950-е гг. экономика росла высокими темпами, были запущены [[e-zapusk-pervogo-sputnika|первый спутник]] и [[e-polet-gagarina|полёт Гагарина]]).\n\nНо вскоре отраслевую ведомственность сменило «местничество»: каждый совнархоз стремился в первую очередь снабжать «свои» предприятия и срывал поставки в другие регионы; размылась единая научно-техническая политика в отраслях. Пытаясь исправить ситуацию, Хрущёв начал обратную централизацию — в 1962–1963 годах совнархозы укрупнили, создали Высший совет народного хозяйства (ВСНХ СССР) и разделили обкомы партии на промышленные и сельские. Управление превратилось в хаос непрерывных перестроек, а сразу после отставки Хрущёва, в 1965 году, [[e-kosyginskaya-reforma|косыгинская реформа]] упразднила совнархозы и вернула министерства.",
           "blocks": [
+            {
+              "type": "system",
+              "title": "Управление промышленностью СССР: отраслевая система → совнархозы (1957–1965)",
+              "stages": [
+                {
+                  "label": "Отраслевые министерства",
+                  "period": "до мая 1957",
+                  "summary": "Вертикальное управление из Москвы по отраслям (чёрная металлургия, станкостроение и т. д.).",
+                  "nodes": [
+                    {
+                      "title": "Союзные министерства в Москве",
+                      "role": "Обеспечивали единую техническую политику и сквозное планирование отрасли по всей стране.",
+                      "weak": "Порождали ведомственные барьеры: соседние заводы разных министерств не кооперировались, шли дорогостоящие встречные перевозки."
+                    },
+                    {
+                      "title": "Госплан СССР",
+                      "role": "Сводил отраслевые планы в единый пятилетний план."
+                    }
+                  ]
+                },
+                {
+                  "label": "Территориальные совнархозы",
+                  "period": "май 1957 — сентябрь 1965",
+                  "summary": "Децентрализация управления по экономическим административным районам (сначала 105, затем укрупнённые).",
+                  "nodes": [
+                    {
+                      "title": "Территориальные совнархозы",
+                      "role": "Руководили всеми основными заводами и стройками внутри своего экономического района, упростив местную кооперацию.",
+                      "weak": "Вызвали «местничество» (приоритет своему региону в ущерб союзным поставкам) и разрушили единую техническую политику в отраслях."
+                    },
+                    {
+                      "title": "Региональные обкомы КПСС",
+                      "role": "Получили прямое влияние на промышленность региона, став политической опорой Хрущёва.",
+                      "weak": "Разделение обкомов на промышленные и сельские в 1962 г. запутало подчинение и восстановило партийную элиту против Хрущёва."
+                    },
+                    {
+                      "title": "Надстройка ВСНХ и госкомитетов (1962–1963)",
+                      "role": "Попытка вернуть координацию сверху без восстановления министерств создала многоступенчатую бюрократию."
+                    }
+                  ]
+                }
+              ],
+              "note": "Совнархозы не меняли самой командно-директивной природы плановой экономики: вместо отраслевой бюрократии возникла территориальная, воспроизводившая те же дефициты и перекосы на уровне регионов."
+            },
             {
               "type": "debate",
               "question": "Совнархозы 1957 года: экономическая реформа или ход в борьбе за власть?",
@@ -11397,432 +11653,314 @@
                 }
               ],
               "note": "Историки согласны, что реформу провели поспешно: закон приняли 10 мая 1957 года, а положение о совнархозе утвердили лишь 26 сентября, когда совнархозы уже работали. Многие повторяют оценку О. В. Лациса: «созданием совнархозов была проведена реформа, очень поверхностная в экономическом смысле, но сверхрадикальная — в политическом»."
-            },
+            }
+          ],
+          "check": [
+            {
+              "type": "single",
+              "prompt": "Какую главную экономическую проблему породила замена отраслевых министерств территориальными совнархозами в 1957 году?",
+              "options": [
+                "«Местничество» — стремление регионов обеспечивать прежде всего собственные нужды в ущерб межрегиональным поставкам и единой технической политике",
+                "Массовую приватизацию заводов иностранными компаниями",
+                "Полный отказ от государственного планирования и введение свободных рыночных цен",
+                "Запрет на строительство жилья и объектов энергетики в союзных республиках"
+              ],
+              "explain": "Ликвидировав ведомственные барьеры министерств, совнархозы создали территориальные барьеры («местничество») и осложнили внедрение единых отраслевых стандартов.",
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "title": "Социальный поворот: «хрущёвки», пенсии и деноминация 1961 года",
+          "text": "Несмотря на перекосы в управлении, именно при Хрущёве повышение повседневного уровня жизни впервые стало самостоятельной задачей советской политики. В 1956 году был принят Закон о государственных пенсиях, вдвое увеличивший пенсии рабочим и служащим (колхозники получили государственные пенсии лишь по закону от июля 1964 года — и в гораздо меньшем размере). Была отменена введённая в 1940 году плата за обучение в старших классах и вузах, отменено уголовное наказание за самовольный уход с работы и опоздания (1956), сокращена рабочая неделя с 48 до 41 часа (1960), увеличены отпуска по беременности и родам.\n\nСамым осязаемым достижением стала массовая жилищная программа (с постановления 1957 года): типовые пятиэтажные панельные и блочные дома — [[t-hrushchevki|«хрущёвки»]] — позволили за 1956–1964 годы переселить из коммуналок, бараков и подвалов в отдельные квартиры более 50 миллионов человек (четверть населения страны).\n\nМенее популярной оказалась [[e-denezhnaya-reforma-1961|денежная реформа 1961 года]] — деноминация в соотношении 10:1 (за десять старых рублей давали один новый, соответственно в 10 раз пересчитали цены и зарплаты). Формально неконфискационная, реформа сопровождалась скрытой девальвацией рубля по золотому содержанию (курс доллара установили в 90 копеек вместо 40) и ростом цен на колхозных рынках, где мелкие товары нередко округлялись вверх.",
+          "blocks": [
+            {
+              "type": "table",
+              "title": "Обещания и реальность хрущёвского десятилетия",
+              "head": [
+                "Социальные достижения и обещания",
+                "Противоречия и реальность начала 1960-х"
+              ],
+              "rows": [
+                [
+                  "Закон о государственных пенсиях рабочим и служащим (1956)",
+                  "Колхозники получили государственные пенсии только в 1964 г., а паспортов по-прежнему не имели"
+                ],
+                [
+                  "Массовое жилищное строительство: >50 млн чел. в отдельных квартирах («хрущёвки»)",
+                  "Повышение розничных цен на мясо (+30%) и масло (+25%) 1 июня 1962 года"
+                ],
+                [
+                  "Отмена платы за обучение и указа 1940 г. о прикреплении к предприятиям (1956)",
+                  "Забастовка и расстрел демонстрации рабочих в Новочеркасске (2 июня 1962, 26 погибших)"
+                ],
+                [
+                  "Третья Программа КПСС (1961): построить основы коммунизма к 1980 году",
+                  "Неурожай 1963 года, дефицит хлеба и мяса, начало массовых закупок зерна за границей"
+                ]
+              ],
+              "note": "Именно резкий разрыв между реальными социальными надеждами конца 1950-х и продовольственными трудностями 1962–1963 гг. сильнее всего ударил по авторитету Хрущёва."
+            }
+          ]
+        },
+        {
+          "title": "XXII съезд, обещание коммунизма и Новочеркасск (1961–1962)",
+          "text": "В октябре 1961 года состоялся [[e-xxii-sezd-kpss|XXII съезд КПСС]], ставший одновременно пиком десталинизации и пиком утопических обещаний. По решению съезда тело Сталина вынесли из Мавзолея, а Сталинград переименовали в Волгоград. Одновременно съезд принял третью Программу КПСС (взамен программы 1919 года), торжественно пообещав к 1970 году «догнать и перегнать» США по производству на душу населения, а к 1980 году в основном построить коммунизм — с бесплатным жильём, транспортом и обедами.\n\nВсего через семь месяцев экономическая реальность жёстко опровергла эти расчёты. 1 июня 1962 года в «Правде» было опубликовано Обращение ЦК КПСС и Совета министров о «временном» повышении розничных цен на мясо и мясные продукты в среднем на 30%, а на сливочное масло — на 25%, объяснённое как «трудности нашего бурного роста». На Новочеркасском электровозостроительном заводе (НЭВЗ) это объявление совпало с проведённым накануне снижением расценок оплаты труда почти на треть. Вспыхнула стихийная забастовка, переросшая 2 июня 1962 года в мирное шествие к зданию горкома партии. Произошли [[e-novocherkasskie-sobytiya|Новочеркасские события]]: по демонстрантам открыли огонь, погибли 26 человек (часть расстреляли по последующему приговору суда), более ста были осуждены, а сам факт трагедии засекретили на четверть века. Символический кредит доверия к хрущёвскому курсу оказался исчерпан.",
+          "blocks": [
+            {
+              "type": "source-compare",
+              "title": "Семь месяцев между утопией и кризисом: Программа КПСС (октябрь 1961) vs Обращение ЦК (1 июня 1962)",
+              "question": "Какое противоречие советской экономики начала 1960-х годов раскрывает сопоставление этих двух официальных документов?",
+              "sources": [
+                {
+                  "label": "Третья Программа КПСС (принята XXII съездом, октябрь 1961)",
+                  "author": "XXII съезд КПСС",
+                  "date": "октябрь 1961",
+                  "excerpt": "Партия торжественно провозглашает: нынешнее поколение советских людей будет жить при коммунизме! … В течение первого десятилетия (1961–1970) Советский Союз, создавая материально-техническую базу коммунизма, превзойдёт по производству на душу населения сильнейшую и богатейшую страну капитализма — США …"
+                },
+                {
+                  "label": "Обращение ЦК КПСС и Совета Министров СССР (опубликовано в «Правде», 1 июня 1962)",
+                  "author": "ЦК КПСС и Совет Министров СССР",
+                  "date": "1 июня 1962",
+                  "excerpt": "Партия и правительство считают необходимым откровенно сказать о тех трудностях, которые возникают в обеспечении населения городов мясными продуктами… В чем же дело? Всякому непредубежденному человеку легко понять, что трудности, о которых идет речь, представляют собой трудности нашего бурного роста."
+                }
+              ],
+              "facts": "Осенью 1961 года официальная Программа обещала за десятилетие обогнать США и за двадцать лет построить коммунизм. Уже 1 июня 1962 года те же высшие органы признали острые перебои со снабжением городов мясом и подняли розничные цены на мясо на 30% и масло на 25%.",
+              "bias": "Оба текста написаны языком официальной пропаганды: в 1961 г. временные успехи 1950-х (космос, целина) экстраполировались на 20 лет вперёд, а в 1962 г. провал аграрных кампаний маскировался формулой «трудности нашего бурного роста». Столкновение этих двух текстов в жизни и вызвало острый кризис доверия."
+            }
+          ]
+        },
+        {
+          "title": "Октябрьский пленум 1964 года: почему аппарат сместил Хрущёва",
+          "text": "К осени 1964 года Хрущёв потерял опору практически во всех слоях общества и — что было решающим в советской системе — в самой партийной [[t-nomenklatura|номенклатуре]]. Общество устало от дефицита, очередей за хлебом и невыполненных обещаний; военные — от резких сокращений армии (1960); интеллигенция — от грубых идеологических разносов.\n\nНо главный удар нанёс партийный аппарат, приведший Хрущёва к власти в 1957 году. Принятый на XXII съезде новый Устав КПСС вводил обязательную регулярную ротацию кадров (обновление состава партийных органов на каждых выборах), лишая номенклатуру пожизненной стабильности. Разделение обкомов на промышленные и сельские (ноябрь 1962) вдвое урезало власть первых секретарей на местах, а непредсказуемые реорганизации и грубый стиль руководства держали верхушку в постоянном напряжении.\n\nЗаговор созрел внутри ближайшего окружения Хрущёва ([[p-brezhnev|Л. И. Брежнев]], [[p-podgornyy|Н. В. Подгорный]], [[p-suslov|М. А. Суслов]], [[p-kosygin|А. Н. Косыгин]], председатель КГБ В. Е. Семичастный). 14 октября 1964 года на пленуме ЦК КПСС произошла [[e-otstavka-khrushcheva|отставка Хрущёва]]: его обвинили в «волюнтаризме и субъективизме», освободили от обоих постов «по состоянию здоровья» и отправили на пенсию. Первым секретарём ЦК стал Брежнев, Председателем Совета министров — Косыгин. Примечательно, что Хрущёв не оказал сопротивления и сам впоследствии признавал главным своим достижением то, что его смогли снять простым голосованием — без ареста и расстрела.",
+          "blocks": [
             {
               "type": "pitfalls",
               "items": [
                 {
-                  "a": "Совнархозы 1917–1932 годов",
-                  "b": "Совнархозы 1957–1965 годов",
-                  "how": "Первые — местные органы ВСНХ, управлявшие промышленностью в годы революции и нэпа; вторые — территориальные советы народного хозяйства, которые по реформе Хрущёва заменили отраслевые министерства и были упразднены в 1965 году."
+                  "a": "XX съезд КПСС (февраль 1956)",
+                  "b": "XXII съезд КПСС (октябрь 1961)",
+                  "how": "Закрытый доклад о культе личности прозвучал на XX съезде (1956); вынос тела Сталина из Мавзолея, третья Программа КПСС («коммунизм к 1980») и Устав с ротацией кадров — решения XXII съезда (1961)."
+                },
+                {
+                  "a": "Закон о государственных пенсиях 1956 года",
+                  "b": "Пенсии и паспорта для колхозников",
+                  "how": "В 1956 г. государственные пенсии получили рабочие и служащие; колхозникам пенсии ввели лишь законом от июля 1964 г., а паспорта выдавали только в 1974–1981 гг., при Брежневе."
+                },
+                {
+                  "a": "Реформа совнархозов Хрущёва (1957)",
+                  "b": "Косыгинская реформа (1965)",
+                  "how": "Хрущёв в 1957 г. упразднил большинство министерств и ввёл территориальные совнархозы; Косыгин в 1965 г. наоборот упразднил совнархозы, вернул отраслевые министерства и добавил элементы хозрасчёта."
                 }
               ]
-            }
-          ],
-          "check": [
+            },
             {
-              "type": "single",
-              "prompt": "Что объединяло освоение целины, кукурузную кампанию и совнархозы?",
-              "options": [
-                "Все они были отменены сразу после XX съезда",
-                "Все они проводились по требованию западных кредиторов",
-                "Все они вели к роспуску колхозов и частной земле",
-                "Быстрый результат сменялся проблемами из-за спешки"
-              ],
-              "answer": 3,
-              "explain": "Хрущёв верил, что одна смелая мера решит застарелую проблему. Целина дала зерно, совнархозы ослабили министерства, но без продуманной подготовки каждая кампания порождала новые трудности."
-            }
-          ]
-        },
-        {
-          "title": "Обещания коммунизма и Новочеркасск",
-          "text": "Хрущёв впервые сделал уровень жизни задачей политики. Закон о государственных пенсиях 1956 года упорядочил и заметно повысил пенсии рабочим и служащим, сократился рабочий день, отменили плату за обучение и закон 1940 года, прикреплявший рабочих к предприятиям. С 1957 года развернулось массовое жилищное строительство: в типовые пятиэтажки — [[t-hrushchevki|«хрущёвки»]] — из бараков и коммуналок переехали десятки миллионов людей.\n\nНа волне успехов, особенно в космосе, Хрущёв дал обещание, которое потом вспоминали с иронией. [[e-xxii-sezd-kpss|XXII съезд КПСС]] (1961) принял третью Программу партии: [[s-programma-kpss-1961|«нынешнее поколение советских людей будет жить при коммунизме!»]] Материально-техническую базу коммунизма обещали создать к 1980 году. Съезд снова осудил Сталина, и его тело вынесли из Мавзолея.\n\nРеальность расходилась с обещаниями: не хватало мяса и молока, а держать низкие цены государство больше не могло. С 1 июня 1962 года цены на мясо и масло подняли на 25–30 процентов, а на Новочеркасском электровозостроительном заводе незадолго до этого снизили расценки. Рабочие забастовали и пошли к горкому партии; 2 июня войска открыли огонь. В [[e-novocherkasskie-sobytiya|Новочеркасских событиях]] (1962) погибли 26 человек, семерых участников позже расстреляли по приговору суда, а о трагедии молчали до конца 1980-х годов. В 1963 году после неурожая СССР начал крупные закупки зерна за границей. **Обещания коммунизма через двадцать лет столкнулись с ростом цен и дефицитом, и авторитет Хрущёва падал.**",
-          "blocks": [
-            {
-              "type": "table",
-              "title": "Обещания и реальность",
-              "head": [
-                "Обещания и достижения",
-                "Реальность начала 1960-х"
-              ],
-              "rows": [
-                [
-                  "закон о государственных пенсиях рабочим и служащим (1956)",
-                  "цены на мясо и масло подняты на 25–30 процентов (1 июня 1962)"
-                ],
-                [
-                  "отмена платы за обучение и закона 1940 года о прикреплении к предприятиям",
-                  "забастовку в Новочеркасске подавили войсками: 26 погибших (2 июня 1962)"
-                ],
-                [
-                  "десятки миллионов людей переехали в «хрущёвки»",
-                  "после неурожая 1963 года — крупные закупки зерна за границей"
-                ],
-                [
-                  "Программа КПСС (1961): материально-техническая база коммунизма к 1980 году",
-                  "нехватка мяса и молока"
-                ]
-              ],
-              "note": "Хрущёв впервые сделал уровень жизни задачей политики, но обещания, данные на волне успехов, столкнулись с дефицитом и ростом цен."
-            }
-          ],
-          "check": [
-            {
-              "type": "single",
-              "prompt": "Почему Новочеркасские события стали символом кризиса хрущёвской политики?",
-              "figure": "e-novocherkasskie-sobytiya",
-              "options": [
-                "Это был первый мирный митинг, разрешённый властями",
-                "Рабочие протестовали против роста цен, а власть стреляла",
-                "Протест возглавили члены «антипартийной группы»",
-                "Восстание подняли народы, вернувшиеся из депортации"
-              ],
-              "answer": 1,
-              "explain": "Рабочий протест в «государстве рабочих» был подавлен оружием через год после обещания построить коммунизм. Власть скрыла трагедию, а сама проблема — нехватка продовольствия — осталась."
-            }
-          ]
-        },
-        {
-          "title": "Смещение Хрущёва и оценки",
-          "text": "К 1964 году недовольство Хрущёвым охватило почти все слои. Партийный аппарат раздражали бесконечные реорганизации — в 1962 году обкомы даже разделили на промышленные и сельские — и правило о регулярном обновлении руководящих органов, принятое на XXII съезде. Военных задевало сокращение армии, интеллигенцию — грубые окрики, крестьян — ограничение приусадебных хозяйств, горожан — рост цен. Ставили ему в вину и рискованные внешнеполитические шаги вроде Карибского кризиса.\n\nЗаговор готовили люди, выдвинутые самим Хрущёвым, — [[p-brezhnev|Л. И. Брежнев]], [[p-podgornyy|Н. В. Подгорный]], А. Н. Шелепин, председатель КГБ В. Е. Семичастный. В октябре 1964 года Хрущёва, отдыхавшего в Пицунде, вызвали в Москву. Пленум ЦК 14 октября освободил его от обязанностей Первого секретаря, а на следующий день он лишился и поста главы правительства — официально по собственной просьбе, в связи с возрастом и состоянием здоровья. Вскоре его курс стали осуждать как «волюнтаризм» и «субъективизм». Так произошло [[e-otstavka-khrushcheva|смещение Хрущёва]] (1964). Первым секретарём стал Брежнев, главой правительства — [[p-kosygin|А. Н. Косыгин]].\n\nХрущёв стал персональным пенсионером, надиктовал воспоминания и умер в 1971 году. По воспоминаниям сына, Хрущёв считал своей заслугой то, что его смогли снять простым голосованием: при Сталине такое было немыслимо. **Это был первый в советской истории мирный уход лидера — сам по себе итог десталинизации.** Оценки его правления противоречивы: конец массового террора, реабилитация, жильё и пенсии — и непродуманные кампании, Новочеркасск, сохранение основ системы.",
-          "blocks": [
-            {
-              "type": "argument",
-              "task": "Объяснить, почему реформы Н. С. Хрущёва оказались противоречивыми",
-              "thesis": "Хрущёв стремился покончить со сталинским террором и улучшить жизнь людей, но действовал методами выросшего в сталинской системе руководителя — кампаниями и реорганизациями сверху, не затрагивая основ системы.",
-              "args": [
+              "type": "essay-builder",
+              "task": "Объяснить, почему социально-экономические реформы Н. С. Хрущёва оказались противоречивыми и привели к кризису начала 1960-х годов",
+              "thesis": "Хрущёв впервые сделал повышение уровня жизни задачей советской политики и добился рывка в 1953–1958 гг., но действовал административно-кампанейскими методами, не затрагивая основ командной экономики, что породило управленческий хаос и продовольственный кризис 1962–1963 гг.",
+              "steps": [
                 {
-                  "fact": "XX съезд (1956), реабилитация и восстановление автономий; но осуждались прежде всего репрессии против коммунистов после 1934 года, а вина возлагалась на Сталина и Берию.",
-                  "analysis": "Десталинизация прекратила массовый террор, но не затронула однопартийную систему и колхозы.",
-                  "view": "У. Таубман («Хрущёв: человек и эпоха») видит в докладе акт личного мужества, обусловленный сочетанием политических расчётов и искреннего морального порыва.",
-                  "conclusion": "Десталинизация была смелой, но ограниченной."
+                  "role": "fact",
+                  "text": "Сентябрьский пленум 1953 г. повысил закупочные цены и снизил налоги с ЛПХ, а освоение 42 млн га целины (с 1954 г.) обеспечило рекордные урожаи 1956–1958 гг.; одновременно развернулись пенсионная реформа 1956 г. и программа «хрущёвок» (>50 млн новосёлов)."
                 },
                 {
-                  "fact": "Совнархозы (1957), разделение обкомов (1962), целина и кукурузная кампания.",
-                  "analysis": "Реорганизации сверху давали быстрый эффект, но расшатывали управление и вызывали местничество.",
-                  "view": "Е. В. Демичев («Реформа управления промышленностью и строительством 1957–1965 гг.…») пишет, что «переход к совнархозам лишь воспроизводил этот механизм на более низком уровне».",
-                  "conclusion": "Реорганизации не меняли сути системы."
+                  "role": "analysis",
+                  "text": "Отказ от сталинского выжимания деревни и переориентация части ресурсов на жильё и пенсии дали быстрый экономический и социальный эффект во второй половине 1950-х."
                 },
                 {
-                  "fact": "Пенсии, жильё и Программа 1961 года с обещанием коммунизма — и повышение цен, расстрел в Новочеркасске (1962), закупки зерна (1963).",
-                  "analysis": "Обещания на волне успехов не подкреплялись возможностями экономики.",
-                  "conclusion": "Невыполнимые обещания подорвали доверие."
+                  "role": "fact",
+                  "text": "Однако с 1957–1958 гг. начались непродуманные административные кампании: переход к совнархозам (1957), принудительный выкуп техники МТС за один год (1958), директивная кукурузная кампания и ограничение ЛПХ."
+                },
+                {
+                  "role": "analysis",
+                  "text": "Экстенсивная распашка целины без севооборотов вызвала эрозию почв, совнархозы породили местничество, а давление на колхозы и ЛПХ привело к росту цен на мясо и масло (1 июня 1962), Новочеркасской трагедии и закупкам зерна за границей (1963)."
+                },
+                {
+                  "role": "view",
+                  "text": "Историк Е. В. Демичев («Реформа управления промышленностью и строительством 1957–1965 гг.…») подчёркивает, что «переход к совнархозам лишь воспроизводил этот механизм на более низком уровне», не меняя командных принципов экономики."
                 }
               ],
-              "conclusion": "Противоречивость реформ Хрущёва объясняется тем, что он пытался изменить систему, оставаясь внутри неё: массовый террор ушёл навсегда, но кампании, реорганизации и невыполнимые обещания привели к его смещению в 1964 году."
-            }
-          ],
-          "check": [
-            {
-              "type": "single",
-              "prompt": "Почему смещение Хрущёва называют итогом десталинизации?",
-              "options": [
-                "Хрущёва сняли по итогам всенародных выборов",
-                "Хрущёва осудили и расстреляли, как раньше Берию",
-                "Лидера сняли голосованием пленума, без ареста",
-                "Хрущёв передал власть преемнику по завещанию"
+              "traps": [
+                {
+                  "text": "Причиной кризиса начала 1960-х стало введение Хрущёвым частной собственности на землю и роспуск колхозов.",
+                  "why": "Грубая фактическая ошибка: Хрущёв сохранял колхозно-совхозную систему и, наоборот, в 1958–1961 гг. укрупнял колхозы и ограничивал личные подсобные хозяйства."
+                },
+                {
+                  "text": "В 1962 году рабочие Новочеркасска вышли на демонстрацию против отмены совнархозов и возвращения министерств.",
+                  "why": "Фактическая ошибка: причиной выступления 1–2 июня 1962 г. стало повышение розничных цен на мясо (+30%) и масло (+25%) при одновременном снижении расценок на НЭВЗ (совнархозы отменили только в 1965 г.)."
+                },
+                {
+                  "text": "Октябрьский пленум 1964 года сместил Хрущёва из-за поражения СССР в Карибском кризисе и немедленно расстрелял его.",
+                  "why": "Обе части неверны: главной причиной смещения стало недовольство номенклатуры ротацией кадров, разделением обкомов и провалами в экономике, а Хрущёва отправили на пенсию без репрессий."
+                }
               ],
-              "answer": 2,
-              "explain": "Руководство сменило лидера по правилам партии и оставило его на свободе. При Сталине такой исход был невозможен: проигравших в борьбе за власть уничтожали."
+              "conclusion": "Таким образом, противоречивость реформ Хрущёва вытекала из попытки оживить командную систему с помощью волевых кампаний сверху: реальные социальные прорывы («хрущёвки», пенсии) оказались подорваны кризисом деревни, местничеством и бунтом номенклатуры в 1964 году."
             }
           ]
         }
       ],
       "literature": [
         {
-          "who": "Ю. В. Аксютин",
-          "work": "Хрущёвская «оттепель» и общественные настроения в СССР в 1953–1964 гг.",
-          "year": 2004,
-          "note": "общество и власть в годы оттепели"
-        },
-        {
-          "who": "У. Таубман",
-          "work": "Хрущёв: человек и эпоха",
-          "year": 2003,
-          "note": "биография, удостоенная Пулитцеровской премии"
-        },
-        {
-          "who": "Р. А. Медведев",
-          "work": "Н. С. Хрущёв: политическая биография",
-          "note": "одна из первых критических биографий"
-        },
-        {
           "who": "Е. В. Демичев",
           "work": "Реформа управления промышленностью и строительством 1957–1965 гг. в контексте специфики отечественной истории",
           "year": 2011,
-          "note": "совнархозовская реформа"
+          "note": "экономический анализ совнархозов"
+        },
+        {
+          "who": "В. Н. Горлов",
+          "work": "Московские городской и областной совнархозы (1957–1965 гг.): противоречия становления и развития",
+          "year": 2014,
+          "note": "совнархозы на региональном уровне"
         },
         {
           "who": "В. А. Козлов",
           "work": "Массовые беспорядки в СССР при Хрущёве и Брежневе",
           "year": 1999,
-          "note": "Новочеркасск и другие выступления"
+          "note": "Новочеркасск 1962 года и социальные протесты"
+        },
+        {
+          "who": "Ю. В. Аксютин",
+          "work": "Хрущёвская «оттепель» и общественные настроения в СССР в 1953–1964 гг.",
+          "year": 2004,
+          "note": "восприятие реформ и смещения Хрущёва обществом"
         }
       ],
       "summary": [
-        "После смерти Сталина Хрущёв, опираясь на партийный аппарат, устранил Берию (1953), оттеснил Маленкова и разгромил «антипартийную группу» (1957).",
-        "Доклад на XX съезде (1956) осудил культ личности и репрессии, начал реабилитацию и десталинизацию, но не затронул основ системы.",
-        "Целина, кукурузная кампания, совнархозы и реорганизация МТС давали быстрый эффект и порождали долгие проблемы.",
-        "Пенсии, жилищное строительство и сокращение рабочего дня улучшили жизнь, но обещание коммунизма к 1980 году столкнулось с дефицитом и ростом цен (Новочеркасск, 1962).",
-        "В октябре 1964 года пленум ЦК мирно сместил Хрущёва; его правление оценивают противоречиво."
+        "Сентябрьский пленум 1953 г. и освоение целины (1954) обеспечили аграрный подъём 1956–1958 гг., но эрозия целины, сжатый выкуп техники МТС (1958), кукурузная кампания и ограничение ЛПХ обернулись кризисом и импортом зерна в 1963 г.",
+        "Переход от министерств к 105 территориальным совнархозам (май 1957) ослабил ведомственность, но породил местничество, нарушил единую техническую политику и был отменён в 1965 г.",
+        "Хрущёв провёл масштабные социальные реформы: пенсии рабочим и служащим (1956; колхозникам — в 1964), отмена платы за обучение, переселение >50 млн человек в «хрущёвки».",
+        "Контраст между третьей Программой КПСС (октябрь 1961, «коммунизм к 1980») и повышением цен на мясо и масло (1 июня 1962) привёл к Новочеркасской трагедии (2 июня 1962, 26 погибших).",
+        "Ротация кадров по Уставу XXII съезда, разделение обкомов (1962) и экономический кризис восстановили номенклатуру против Хрущёва — 14 октября 1964 г. его отправили на пенсию."
       ],
       "points": [
         {
-          "text": "Арест Берии (июнь 1953): госбезопасность поставлена под контроль партии",
+          "text": "Аграрная политика: сентябрьский пленум 1953 и целина (1954) vs реорганизация МТС (1958), кукуруза, урезание ЛПХ и закупки зерна (1963)",
           "section": 1
         },
         {
-          "text": "Сентябрьский пленум 1953 года: Хрущёв — Первый секретарь, закупочные цены повышены",
-          "section": 1
-        },
-        {
-          "text": "Маленков: курс на товары народного потребления; отставка с поста главы правительства (1955)",
-          "section": 1
-        },
-        {
-          "text": "XX съезд, 25 февраля 1956: закрытый доклад «О культе личности и его последствиях»",
+          "text": "Совнархозы (май 1957): переход от отраслевого к территориальному управлению, местничество и спор историков (Щербакова, Горлов, Демичев)",
           "section": 2
         },
         {
-          "text": "Пределы доклада: осуждены репрессии против партийцев, но не коллективизация и система",
-          "section": 2
-        },
-        {
-          "text": "Реабилитация; автономии депортированных народов восстановлены в 1957 году",
+          "text": "Социальный поворот: пенсии 1956 (и 1964 колхозникам), отмена платы за обучение, «хрущёвки», денежная реформа 1961 (10:1)",
           "section": 3
         },
         {
-          "text": "«Антипартийная группа» (июнь 1957): Молотов, Маленков, Каганович сняты без арестов",
-          "section": 3
-        },
-        {
-          "text": "Освоение целины с 1954 года: рост сбора зерна, затем эрозия почв",
+          "text": "XXII съезд (1961, третья Программа КПСС) vs повышение цен 1 июня 1962 года и расстрел в Новочеркасске (2 июня 1962)",
           "section": 4
         },
         {
-          "text": "Совнархозы (1957) вместо министерств — местничество; техника МТС продана колхозам (1958)",
-          "section": 4
-        },
-        {
-          "text": "Пенсии (1956), массовое жилищное строительство — «хрущёвки»",
+          "text": "Причины смещения Хрущёва на октябрьском пленуме 1964 г. (ротация кадров, разделение обкомов, недовольство номенклатуры)",
           "section": 5
-        },
-        {
-          "text": "XXII съезд (1961): Программа — коммунизм к 1980 году; тело Сталина вынесли из Мавзолея",
-          "section": 5
-        },
-        {
-          "text": "Новочеркасск (июнь 1962): расстрел рабочих, протестовавших против роста цен",
-          "section": 5
-        },
-        {
-          "text": "Октябрь 1964: пленум ЦК снял Хрущёва, его курс осудили как «волюнтаризм»; Первый секретарь — Брежнев",
-          "section": 6
         }
       ],
       "dates": [
-        "e-xx-sezd-kpss",
-        "e-otstavka-khrushcheva",
-        "e-arest-berii",
-        "e-antipartiynaya-gruppa",
         "e-osvoenie-tseliny",
+        "e-sozdanie-sovnarkhozov-1957",
+        "e-reforma-mts-1958",
+        "e-denezhnaya-reforma-1961",
         "e-xxii-sezd-kpss",
         "e-novocherkasskie-sobytiya",
-        "e-sozdanie-sovnarkhozov-1957",
-        "e-sentyabrskiy-plenum-1953"
+        "e-otstavka-khrushcheva"
       ],
       "entities": [
-        "e-arest-berii",
         "e-sentyabrskiy-plenum-1953",
-        "e-xx-sezd-kpss",
-        "e-vosstanovlenie-avtonomiy-1957",
-        "e-peredacha-kryma-1954",
-        "e-antipartiynaya-gruppa",
         "e-osvoenie-tseliny",
-        "e-reforma-mts-1958",
         "e-sozdanie-sovnarkhozov-1957",
+        "e-reforma-mts-1958",
+        "e-denezhnaya-reforma-1961",
         "e-xxii-sezd-kpss",
         "e-novocherkasskie-sobytiya",
         "e-otstavka-khrushcheva",
+        "e-zapusk-pervogo-sputnika",
+        "e-polet-gagarina",
+        "e-kosyginskaya-reforma",
         "p-khrushchev",
-        "p-beriya",
-        "p-malenkov",
-        "p-molotov",
-        "p-kaganovich",
-        "p-zhukov",
-        "p-bulganin",
         "p-brezhnev",
-        "t-destalinizatsiya",
-        "t-reabilitatsiya",
+        "p-kosygin",
+        "p-podgornyy",
+        "p-suslov",
         "t-sovnarkhozy",
         "t-kukuruznaya-kampaniya",
         "t-hrushchevki",
-        "s-doklad-o-kulte-lichnosti-1956",
-        "s-programma-kpss-1961"
+        "t-nomenklatura"
       ],
       "quiz": [
         {
-          "type": "order",
-          "prompt": "Расположите события в хронологическом порядке",
-          "items": [
-            "Арест Л. П. Берии",
-            "Начало освоения целины",
-            "Доклад «О культе личности и его последствиях»",
-            "Разгром «антипартийной группы»",
-            "Принятие третьей Программы партии",
-            "Новочеркасские события",
-            "Смещение Н. С. Хрущёва"
+          "type": "single",
+          "prompt": "Какая мера в 1958–1961 годах сильнее всего ударила по производству мяса и молока, обеспечивавшему значительную часть рациона страны?",
+          "options": [
+            "Ограничение личных подсобных хозяйств (ЛПХ) и вынужденная сдача личного скота в колхозы",
+            "Отмена государственной монополии внешней торговли",
+            "Передача всех совхозов в долгосрочную аренду иностранным фермерам",
+            "Полный запрет на выплату денежных авансов колхозникам"
           ],
-          "explain": "Июнь 1953 → 1954 → февраль 1956 → июнь 1957 → октябрь 1961 → июнь 1962 → октябрь 1964."
-        },
-        {
-          "type": "year",
-          "prompt": "В каком году Хрущёв выступил на XX съезде с докладом о культе личности?",
-          "figure": "p-khrushchev",
-          "answer": 1956,
-          "explain": "Доклад прозвучал 25 февраля 1956 года на закрытом заседании XX съезда КПСС, уже после окончания официальной программы."
+          "explain": "Личные приусадебные хозяйства давали огромную долю животноводческой продукции; кампания по их урезанию и запрет держать скот в городах резко обострили дефицит мяса и молока.",
+          "answer": 0
         },
         {
           "type": "single",
-          "prompt": "Из какого выступления этот отрывок?",
-          "excerpt": "Сталин ввёл понятие «враг народа». Этот термин сразу освобождал от необходимости всяких доказательств идейной неправоты человека или людей, с которыми ты ведёшь полемику…",
+          "prompt": "В чём историк Т. И. Щербакова видит главную предпосылку реформы совнархозов 1957 года (в отличие от В. Н. Горлова)?",
           "options": [
-            "Доклад Н. С. Хрущёва на XX съезде КПСС",
-            "Доклад о третьей Программе партии на XXII съезде",
-            "Речь Г. М. Маленкова на сессии Верховного Совета в 1953 году",
-            "Выступление М. А. Суслова на пленуме ЦК в октябре 1964 года"
+            "В политической борьбе за власть против ведомственной опоры соперников Хрущёва (тогда как Горлов считает первичной экономическую целесообразность)",
+            "В требовании США по итогам переговоров о разоружении",
+            "В желании Хрущёва восстановить отраслевые министерства сталинского образца",
+            "В стремлении передать предприятия в частную собственность директоров"
           ],
-          "answer": 0,
-          "explain": "Это закрытый доклад «О культе личности и его последствиях» 25 февраля 1956 года. Хрущёв показал, как обвинение во «вражеской» деятельности позволяло уничтожать людей без всяких доказательств."
+          "explain": "Щербакова указывает, что после разгрома «антипартийной группы» права совнархозов начали сворачивать; Горлов же полагает, что экономические мотивы были первичны, а политика определила спешку и границы районов.",
+          "answer": 0
         },
         {
-          "type": "match",
-          "prompt": "Соотнесите деятеля и его судьбу в 1953–1964 годах",
-          "pairs": [
-            [
-              "Л. П. Берия",
-              "Арестован в июне 1953 года и расстрелян"
-            ],
-            [
-              "Г. М. Маленков",
-              "Глава правительства в 1953–1955 годах"
-            ],
-            [
-              "Г. К. Жуков",
-              "Поддержал Хрущёва в 1957 году, но вскоре снят"
-            ],
-            [
-              "В. М. Молотов",
-              "Участник «антипартийной группы», посол в Монголии"
-            ],
-            [
-              "Л. И. Брежнев",
-              "Первый секретарь ЦК с октября 1964 года"
-            ]
+          "type": "single",
+          "prompt": "Какой год и какую задачу провозгласила третья Программа КПСС, принятая на XXII съезде в октябре 1961 года?",
+          "options": [
+            "Построить материально-техническую базу коммунизма в основном к 1980 году",
+            "Перейти к многопартийной парламентской республике к 1970 году",
+            "Завершить первую пятилетку в четыре года к 1965 году",
+            "Ликвидировать колхозы и вернуться к НЭПу к 1975 году"
           ],
-          "explain": "Хрущёв последовательно устранил соперников — Берию, Маленкова, «антипартийную группу», а затем и Жукова. Но в 1964 году его самого сместили выдвиженцы во главе с Брежневым."
+          "explain": "Третья Программа КПСС торжественно обещала обогнать США за 10 лет (к 1970 г.) и построить основы коммунизма за 20 лет (к 1980 г.).",
+          "answer": 0
         },
         {
           "type": "multiple",
-          "prompt": "Какие меры относятся ко времени Хрущёва?",
+          "prompt": "Какие шаги Н. С. Хрущёва вызвали наибольшее недовольство партийной номенклатуры и ускорили его смещение в октябре 1964 года?",
           "options": [
-            "Создание совнархозов",
-            "Продажа техники МТС колхозам",
-            "Косыгинская реформа с хозрасчётом",
-            "Закон о государственных пенсиях",
-            "Конституция «развитого социализма»",
-            "Денежная реформа с отменой карточек"
+            "Введение обязательной регулярной ротации партийных кадров по новому Уставу КПСС (1961)",
+            "Разделение областных комитетов партии на промышленные и сельские (1962)",
+            "Непрерывные аппаратные реорганизации и резкий, волюнтаристский стиль руководства",
+            "Отказ от программы жилищного строительства и снос «хрущёвок»"
           ],
+          "explain": "Ротация кадров и разделение обкомов лишали региональных секретарей стабильности и привычного объёма власти, сплотив аппарат вокруг заговора октября 1964 г.",
           "answers": [
             0,
             1,
-            3
-          ],
-          "explain": "Совнархозы (1957), реорганизация МТС (1958) и закон о пенсиях (1956) — хрущёвские меры. Косыгинская реформа (1965) и Конституция 1977 года — брежневское время, отмена карточек — 1947 год."
+            2
+          ]
         },
         {
           "type": "single",
-          "prompt": "Что было слабым местом освоения целины?",
+          "prompt": "Что произошло с денежной системой СССР в ходе реформы 1961 года?",
           "options": [
-            "Целинные земли отдали частным фермерам",
-            "Распашку запретили после первого неурожая",
-            "Урожаи были неустойчивы, почвы разрушала эрозия",
-            "На целине выращивали только хлопок и рис"
+            "Деноминация 10:1 при скрытой девальвации золотого содержания рубля и постепенном росте цен на колхозных рынках",
+            "Конфискационный обмен вкладов с потерей 90% сбережений, как в 1947 году",
+            "Введение золотого червонца и свободной конвертации рубля на мировых биржах",
+            "Полная отмена наличных денег в рамках перехода к коммунизму"
           ],
-          "answer": 2,
-          "explain": "Целина дала стране много зерна, особенно в 1956 году, но засушливые степи давали неустойчивые урожаи, не хватало хранилищ и дорог, а в начале 1960-х годов пыльные бури погубили часть посевов."
-        },
-        {
-          "type": "errors",
-          "prompt": "Найдите и исправьте ошибки в тексте",
-          "segments": [
-            {
-              "text": "Доклад о культе личности Хрущёв прочитал "
-            },
-            {
-              "text": "на открытом заседании XX съезда",
-              "wrong": true,
-              "fix": "на закрытом заседании XX съезда"
-            },
-            {
-              "text": ". Текст "
-            },
-            {
-              "text": "сразу опубликовали в «Правде»",
-              "wrong": true,
-              "fix": "в СССР не публиковали до 1989 года, его зачитывали на собраниях"
-            },
-            {
-              "text": ". Хрущёв осудил "
-            },
-            {
-              "text": "коллективизацию и однопартийную систему",
-              "wrong": true,
-              "fix": "репрессии против партийцев и культ личности Сталина"
-            },
-            {
-              "text": "."
-            }
-          ],
-          "explain": "Доклад прозвучал на закрытом заседании и был секретным, хотя его знали миллионы. Основы системы — колхозы и власть партии — Хрущёв считал правильными."
-        },
-        {
-          "type": "text",
-          "prompt": "Как назывались территориальные органы управления промышленностью, созданные в 1957 году вместо отраслевых министерств?",
-          "answers": [
-            "совнархозы",
-            "Совнархозы",
-            "советы народного хозяйства",
-            "Советы народного хозяйства"
-          ],
-          "explain": "Советы народного хозяйства должны были приблизить управление к предприятиям, но породили местничество. В 1965 году вернулись к министерствам."
+          "explain": "В отличие от конфискационной реформы 1947 г., в 1961 г. пересчитали в 10 раз и деньги, и цены, и зарплаты, но официальный курс рубля к доллару был занижен, а рыночные цены округлялись вверх.",
+          "answer": 0
         },
         {
           "type": "single",
-          "prompt": "Кто из историков считал, что решающую роль в реформе 1957 года сыграли не экономические, а политические предпосылки и борьба за власть?",
+          "prompt": "Как официальное Обращение ЦК КПСС и Совмина от 1 июня 1962 года объясняло повышение цен на мясо и масло?",
           "options": [
-            "Т. И. Щербакова",
-            "В. Н. Горлов",
-            "Е. В. Демичев",
-            "В. И. Мерцалов"
+            "Как временные «трудности нашего бурного роста» и необходимость стимулировать закупочные цены в сельском хозяйстве",
+            "Как прямое следствие провала кукурузной кампании и реформы МТС",
+            "Как плату за восстановление городов после Второй мировой войны",
+            "Как условие закупки зерна в Канаде и США"
           ],
-          "answer": 0,
-          "explain": "Т. И. Щербакова. В. Н. Горлов, напротив, считал главными экономические мотивы, а Е. В. Демичев — что реформа лишь воспроизвела прежний механизм на более низком уровне."
-        },
-        {
-          "type": "single",
-          "prompt": "Чем амнистия 27 марта 1953 года отличалась от реабилитации?",
-          "options": [
-            "Амнистия освобождала, но не снимала вины; реабилитация восстанавливала доброе имя",
-            "Амнистия касалась только политических заключённых",
-            "Реабилитация проводилась только при жизни осуждённого",
-            "Ничем: это одно и то же"
-          ],
-          "answer": 0,
-          "explain": "Амнистия 1953 года освободила около 1,2 млн человек, в основном осуждённых на небольшие сроки; реабилитация признавала невиновность, нередко посмертно."
-        },
-        {
-          "type": "open",
-          "prompt": "Раскройте задачу эссе «Объяснить, почему реформы Н. С. Хрущёва оказались противоречивыми» по схеме «тезис — три аргумента (факт, анализ, вывод) — микровывод». Используйте позиции двух историков с названиями их работ.",
-          "answer": "Тезис: Хрущёв стремился покончить с террором и улучшить жизнь, но действовал кампаниями сверху, не затрагивая основ системы. Во-первых, XX съезд и реабилитация прекратили массовый террор, но вина возлагалась на Сталина, а не на систему; У. Таубман («Хрущёв: человек и эпоха») видит в докладе сочетание расчёта и морального порыва. Во-вторых, совнархозы, разделение обкомов, кукурузная кампания расшатывали управление; Е. В. Демичев пишет, что совнархозы лишь воспроизвели прежний механизм на более низком уровне. В-третьих, обещание коммунизма к 1980 году столкнулось с ростом цен и Новочеркасском. Микровывод: Хрущёв менял систему, оставаясь внутри неё, и это привело к его смещению.",
-          "criteria": [
-            "Оценочный тезис по задаче",
-            "Три аргумента: десталинизация, реорганизации, обещания и реальность",
-            "Две позиции историков с названиями работ внутри аргументов",
-            "Микровывод без новых фактов"
-          ],
-          "points": 4,
-          "explain": "Не путайте амнистию 1953 года (освобождение без снятия вины) и реабилитацию (восстановление доброго имени)."
+          "explain": "В тексте Обращения говорилось о «трудностях нашего бурного роста», что резко контрастировало с обещаниями XXII съезда и вызвало возмущение рабочих.",
+          "answer": 0
         }
       ]
     },
@@ -11830,7 +11968,7 @@
       "id": "l-late-ussr-ottepel",
       "title": "«Оттепель»: общество, культура, наука и космос",
       "period": "late-ussr",
-      "order": 4,
+      "order": 5,
       "minutes": 16,
       "goals": [
         "Объяснить, что изменилось в обществе и культуре в годы «оттепели»",
@@ -12474,7 +12612,7 @@
       "id": "l-late-ussr-vneshnyaya-1953-1964",
       "title": "Внешняя политика 1953–1964 годов: от мирного сосуществования к Карибскому кризису",
       "period": "late-ussr",
-      "order": 5,
+      "order": 6,
       "minutes": 17,
       "goals": [
         "Объяснить, что означал принцип мирного сосуществования и как он проявлялся",
@@ -13102,7 +13240,7 @@
       "id": "l-late-ussr-brezhnev",
       "title": "Брежнев: внутренняя политика и споры о «застое»",
       "period": "late-ussr",
-      "order": 6,
+      "order": 7,
       "minutes": 18,
       "question": "Брежневская эпоха (1964–1982) — это время «застоя» и упущенных реформ или самый стабильный и благополучный период советской истории?",
       "goals": [
@@ -13694,7 +13832,7 @@
       "id": "l-late-ussr-inakomyslie",
       "title": "Общество и инакомыслие (1965–1985)",
       "period": "late-ussr",
-      "order": 7,
+      "order": 8,
       "minutes": 18,
       "question": "Было ли советское инакомыслие 1965–1985 годов узким кружком столичной интеллигенции или нравственной силой, подготовившей перемены перестройки?",
       "goals": [
@@ -14244,7 +14382,7 @@
       "id": "l-late-ussr-shestidesyatniki",
       "title": "Шестидесятники и правозащитники: голоса поколения",
       "period": "late-ussr",
-      "order": 8,
+      "order": 9,
       "minutes": 20,
       "goals": [
         "Объяснять эволюцию оттепельной интеллигенции от веры в «социализм с человеческим лицом» к правозащитному движению",
@@ -14701,7 +14839,7 @@
       "id": "l-late-ussr-razryadka",
       "title": "Внешняя политика 1964–1985: от Праги до Афганистана",
       "period": "late-ussr",
-      "order": 9,
+      "order": 10,
       "minutes": 19,
       "question": "Почему разрядка 1970-х годов, принесшая исторические договоры между СССР и Западом, оказалась недолгой и сменилась новым пиком холодной войны?",
       "goals": [
@@ -15276,7 +15414,7 @@
       "id": "l-late-ussr-tretiy-mir",
       "title": "СССР и «третий мир»: от Суэца до Огадена",
       "period": "late-ussr",
-      "order": 10,
+      "order": 11,
       "minutes": 20,
       "goals": [
         "Объяснять, почему после деколонизации Азия, Африка и Латинская Америка стали главной ареной соперничества сверхдержав",
@@ -15834,7 +15972,7 @@
       "id": "l-late-ussr-perestroyka",
       "title": "Перестройка: от ускорения к концу монополии КПСС",
       "period": "late-ussr",
-      "order": 11,
+      "order": 12,
       "minutes": 20,
       "question": "Перестройка — попытка спасти социализм или цепочка половинчатых реформ, разрушившая управляемость СССР?",
       "goals": [
@@ -16488,7 +16626,7 @@
       "id": "l-late-ussr-novoe-myshlenie",
       "title": "«Новое мышление» и конец холодной войны",
       "period": "late-ussr",
-      "order": 12,
+      "order": 13,
       "minutes": 20,
       "question": "«Новое политическое мышление» — спасение мира от ядерной угрозы или односторонняя геополитическая капитуляция СССР?",
       "goals": [
@@ -17124,7 +17262,7 @@
       "id": "l-late-ussr-krizis-soyuza",
       "title": "Как распадался Союз: от Карабаха до Беловежской пущи (1988–1991)",
       "period": "late-ussr",
-      "order": 13,
+      "order": 14,
       "minutes": 20,
       "goals": [
         "Прослеживать хронологическую цепочку дезинтеграции СССР от межнациональных конфликтов 1988 года до декабря 1991 года",
@@ -17624,7 +17762,7 @@
       "id": "l-late-ussr-raspad",
       "title": "Распад СССР",
       "period": "late-ussr",
-      "order": 14,
+      "order": 15,
       "minutes": 22,
       "question": "Распад СССР в декабре 1991 года — неизбежный крах исчерпавшей себя системы или исход политической борьбы союзного и республиканских центров?",
       "goals": [
@@ -18259,7 +18397,7 @@
       "id": "l-late-ussr-ekonomika-nauka",
       "title": "Экономика и наука позднего СССР: от водородной бомбы до БАМа и дефицита",
       "period": "late-ussr",
-      "order": 15,
+      "order": 16,
       "minutes": 20,
       "goals": [
         "Объяснять парадокс позднесоветской экономики: выдающиеся прорывы в науке и ВПК при хроническом дефиците в потребительском секторе",
@@ -18731,7 +18869,7 @@
       "id": "l-late-ussr-kultura-1965-1991",
       "title": "Культура и наука СССР в 1965–1991 годах: от «застоя» до гласности",
       "period": "late-ussr",
-      "order": 16,
+      "order": 17,
       "minutes": 20,
       "goals": [
         "Объяснять, как сосуществовали цензура, официальное искусство и неофициальная культура в 1965–1985 годах",
@@ -19278,7 +19416,7 @@
       "id": "l-late-ussr-sovetskiy-stil",
       "title": "Советский стиль: высотки, Останкино, кино и балет (1946–1980-е)",
       "period": "late-ussr",
-      "order": 17,
+      "order": 18,
       "minutes": 20,
       "goals": [
         "Прослеживать смену художественного языка от послевоенного сталинского ампира к советскому модернизму 1960–1970-х годов",
@@ -19761,7 +19899,7 @@
       "id": "l-late-ussr-pamyat-o-voyne",
       "title": "Память о войне: книги, фильмы, мемориалы",
       "period": "late-ussr",
-      "order": 18,
+      "order": 19,
       "minutes": 20,
       "goals": [
         "Прослеживать, как менялся образ Великой Отечественной войны от 1941–1945 годов к «оттепели» и брежневскому времени",
@@ -20316,7 +20454,7 @@
       "id": "l-late-ussr-memuary",
       "title": "Мемуары XX века: кто, когда и зачем вспоминал",
       "period": "late-ussr",
-      "order": 19,
+      "order": 20,
       "minutes": 20,
       "goals": [
         "Отличать мемуары как источник личного происхождения от публицистики и историографии",
@@ -20798,7 +20936,7 @@
       "id": "l-late-ussr-istoriki-xx-veka",
       "title": "Историки XX века спорят: опричнина, Орда, «особый путь» России и 1917 год",
       "period": "late-ussr",
-      "order": 20,
+      "order": 21,
       "minutes": 20,
       "goals": [
         "Систематизировать четыре крупнейших историографических спора XX века, регулярно встречающихся в олимпиадных эссе",
@@ -21312,7 +21450,7 @@
       "id": "l-late-ussr-denezhnye-reformy",
       "title": "Деньги СССР и России: от червонца до деноминации 1998 года",
       "period": "late-ussr",
-      "order": 21,
+      "order": 22,
       "minutes": 18,
       "goals": [
         "Различать типы денежных реформ XX века: стабилизационные, конфискационные и технические деноминации",
@@ -21740,7 +21878,7 @@
       "id": "l-late-ussr-pochetnye-zvaniya-gorodov",
       "title": "Города-герои, города воинской славы и «Золотое кольцо»",
       "period": "late-ussr",
-      "order": 22,
+      "order": 23,
       "minutes": 18,
       "goals": [
         "Точно различать три государственных почётных звания городов (1965, 2006, 2020) по критериям, документам и памятным знакам",

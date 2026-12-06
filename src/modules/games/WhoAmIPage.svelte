@@ -17,6 +17,7 @@
   import { normalize } from '$lib/core/utils/text';
   import { pluralN, WORDS } from '$lib/core/utils/format';
   import { burst } from '$lib/design/confetti';
+  import { buildLessonGamePools, GAME_MIN } from '$lib/modules/course/lesson-links';
 
   const ROUNDS = 10;
   let phase = $state<'setup' | 'play' | 'over'>('setup');
@@ -29,8 +30,19 @@
   let result = $state<null | { ok: boolean; points: number }>(null);
   let total = $state(0);
   let wrongName = $state<string | null>(null);
+  let lessonFilterCleared = $state(false);
+  const lessonParam = $derived(router.query.get('lesson') || null);
+  const activeLesson = $derived(
+    lessonParam && !lessonFilterCleared ? kb.lessons.find((l) => l.id === lessonParam) : undefined,
+  );
 
-  onMount(async () => (best = await bestResult('whoami')));
+  onMount(async () => {
+    best = await bestResult('whoami');
+    if (activeLesson) {
+      const pool = buildLessonGamePools(activeLesson, kb).whoamiPersons;
+      if (pool.length >= GAME_MIN.whoami) start();
+    }
+  });
   const current = $derived(rounds[i]);
   const suggestions = $derived.by(() => {
     const q = normalize(query);
@@ -39,8 +51,10 @@
   });
 
   function start() {
-    const pool = kb.persons.filter((p) => (p.hints?.length ?? 0) >= 3 && (!periods.length || p.periods.some((x) => periods.includes(x))));
-    if (pool.length < 3) return;
+    const pool = activeLesson
+      ? buildLessonGamePools(activeLesson, kb).whoamiPersons
+      : kb.persons.filter((p) => (p.hints?.length ?? 0) >= 3 && (!periods.length || p.periods.some((x) => periods.includes(x))));
+    if (pool.length < GAME_MIN.whoami) return;
     rounds = sample(pool, Math.min(ROUNDS, pool.length));
     i = 0;
     total = 0;
@@ -92,6 +106,8 @@
 {#if phase === 'setup'}
   <div class="page immersive">
     <GameSetup title="Кто я?" icon={UserSearch} tint="#1d6b57" {best} bind:periods onstart={start}
+      lessonTitle={activeLesson?.title}
+      onClearLesson={() => (lessonFilterCleared = true)}
       rules="Подсказки открываются по одной — от самой трудной к самой лёгкой. Угадали с первой — 40 очков, с последней — 10." />
   </div>
 {:else}
@@ -109,12 +125,16 @@
         <Ornament />
         <p class="secondary">Рекорд: {best}</p>
         <Button full onclick={start}>Ещё раз</Button>
-        <Button full variant="secondary" onclick={() => (phase = 'setup')}>Настройки</Button>
+        {#if activeLesson}
+          <Button full variant="secondary" onclick={() => router.back(`/lesson/${activeLesson.id}`)}>← Вернуться к уроку</Button>
+        {:else}
+          <Button full variant="secondary" onclick={() => (phase = 'setup')}>Настройки</Button>
+        {/if}
       </div>
     {:else if current}
       <ol class="hints">
         {#each current.hints!.slice(0, result ? current.hints!.length : shown) as h, k (i + '-' + k)}
-          <li in:fly={{ y: 14, duration: 300 }} class:dim={!!result && k >= shown}><span class="n">{k + 1}</span><span>{h}</span></li>
+          <li in:fly={{ y: 14, duration: 300 }} class:dim={!!result && k >= shown}><span class="n"><span class="cn-t">{k + 1}</span></span><span>{h}</span></li>
         {/each}
       </ol>
 
@@ -162,7 +182,7 @@
   .hints { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
   .hints li { display: flex; gap: var(--sp-3); padding: 14px 16px; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-1); font-family: var(--font-read); font-size: var(--text-md); line-height: 1.5; }
   .hints li.dim { opacity: 0.6; }
-  .n { width: 26px; height: 26px; flex: 0 0 auto; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: #fff; font-family: var(--font-ui); font-size: var(--text-xs); font-weight: 700; }
+  .n { width: 26px; height: 26px; flex: 0 0 auto; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; padding: 0; line-height: 1; letter-spacing: 0; text-indent: 0; text-align: center; background: var(--gold); color: #fff; font-family: var(--font-ui); font-size: 12px; font-weight: 700; font-variant-numeric: lining-nums proportional-nums; font-feature-settings: normal; contain: layout paint; }
   .wrong { color: var(--danger); font-weight: 600; font-size: var(--text-sm); }
   .pts { font-size: var(--text-sm); }
   .sugg { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); overflow: hidden; box-shadow: var(--shadow-2); }

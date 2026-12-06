@@ -107,6 +107,8 @@ test('isDeepLesson and lessonBlockSummary inspect structured lesson blocks', () 
     debates: 1,
     essays: 0,
     arguments: 0,
+    maps: 0,
+    decisions: 0,
     total: 2,
   });
 });

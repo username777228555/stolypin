@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Settings, Package, Info, Flame, Zap, Layers, Sparkles, BookOpen, ChevronRight, Pencil, Trophy, CalendarDays, LayoutGrid, Send } from '@lucide/svelte';
+  import { Settings, Package, Info, Flame, Zap, Layers, Sparkles, BookOpen, ChevronRight, Pencil, Trophy, CalendarDays, LayoutGrid, Send, Flag } from '@lucide/svelte';
   import PageHeader from '$lib/design/components/PageHeader.svelte';
   import IconButton from '$lib/design/components/IconButton.svelte';
   import Card from '$lib/design/components/Card.svelte';
@@ -8,6 +8,8 @@
   import OrderBadge from '$lib/design/components/OrderBadge.svelte';
   import Ornament from '$lib/design/components/Ornament.svelte';
   import OrderSheet from './OrderSheet.svelte';
+  import OlympiadGoalSheet from '$lib/modules/course/OlympiadGoalSheet.svelte';
+  import { OLYMPIAD_TRACK_BY_ID, formatGoalDate } from '$lib/modules/course/olymp-plan';
   import { progress, currentRank, nextRank, rankIndex } from '$lib/core/progress.svelte';
   import { ORDERS, RANKS } from '$lib/core/achievements';
   import { settings } from '$lib/core/settings.svelte';
@@ -39,6 +41,12 @@
   });
   const level = (xp: number) => (xp <= 0 ? 0 : xp < settings.dailyGoal / 2 ? 1 : xp < settings.dailyGoal ? 2 : xp < settings.dailyGoal * 2 ? 3 : 4);
   const unlockedCount = $derived(ORDERS.filter((o) => progress.unlocked[o.id]).length);
+  const olympSummary = $derived.by(() => {
+    const g = settings.olympiad;
+    if (!g) return 'Не выбран';
+    const short = OLYMPIAD_TRACK_BY_ID[g.kind].short;
+    return g.date ? `${short} · ${formatGoalDate(g.date)}` : short;
+  });
 </script>
 
 <div class="page">
@@ -104,6 +112,7 @@
 
   <section class="section links">
     <Card padding="sm">
+      <button class="link" onclick={() => openSheet({ component: OlympiadGoalSheet, title: 'Маршрут до олимпиады' })}><Flag size={20} /><span class="grow">Маршрут до олимпиады<small>Цель, дата тура и недельный ритм</small></span><span class="muted olymp-val">{olympSummary}</span><ChevronRight size={18} /></button>
       <button class="link" onclick={() => navigate('/ranks')}><Trophy size={20} /><span class="grow">Табель о рангах</span><span class="muted">{rankIndex() + 1}/{RANKS.length}</span><ChevronRight size={18} /></button>
       <button class="link" onclick={() => navigate('/widgets')}><LayoutGrid size={20} /><span class="grow">Виджеты Василия</span><span class="muted">13 стилей</span><ChevronRight size={18} /></button>
       <button class="link" onclick={() => navigate('/packs')}><Package size={20} /><span class="grow">Пакеты материалов</span><ChevronRight size={18} /></button>
@@ -118,9 +127,9 @@
 <style>
   :global(.rank-card) { background: linear-gradient(160deg, var(--surface), var(--gold-soft)) !important; }
   .rank-row { display: flex; gap: var(--sp-4); align-items: center; margin-bottom: var(--sp-4); }
-  .seal { width: 84px; height: 84px; flex: 0 0 auto; border-radius: 50%; display: grid; place-content: center; background: radial-gradient(circle at 35% 30%, #f6dc98, #b0822f 70%); border: 3px double #7a561a; color: #3d2a08; box-shadow: 0 6px 18px rgba(120, 80, 20, 0.35); cursor: pointer; }
-  .seal .cls { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 1; }
-  .seal .eyebrow { color: #5a3f0d; font-size: 9px; }
+  .seal { width: 84px; height: 84px; flex: 0 0 auto; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3px 0 0; background: radial-gradient(circle at 35% 30%, #f6dc98, #b0822f 70%); border: 3px double #7a561a; color: #3d2a08; box-shadow: 0 6px 18px rgba(120, 80, 20, 0.35); cursor: pointer; text-align: center; }
+  .seal .cls { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 1; letter-spacing: 0; }
+  .seal .eyebrow { color: #5a3f0d; font-size: 9px; padding-left: 0.14em; }
   .who { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .name { border: 0; background: none; padding: 0; text-align: left; font-size: var(--text-sm); color: var(--ink-3); display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
   .name-input { border: 1px solid var(--line-strong); border-radius: var(--r-sm); padding: 4px 8px; background: var(--surface); font-size: var(--text-sm); }
@@ -144,4 +153,5 @@
   .link small { display: block; color: var(--ink-3); font-size: var(--text-xs); }
   .link:hover { background: var(--surface-2); }
   .link :global(svg:first-child) { color: var(--accent); }
+  .olymp-val { font-size: var(--text-xs); text-align: right; white-space: nowrap; flex: none; }
 </style>

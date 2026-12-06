@@ -46,7 +46,7 @@
     if (gap === undefined) {
       if (winter !== 'off') {
         if (toNy === 0) return { mood: 'happy', say: 'С Новым годом! Начнём год с первого урока? Я буду рядом.' };
-        if (toNy !== null) return { mood: 'smile', say: `До Нового года ${pluralN(toNy, WORDS.day)}! Согреемся историей — начнём с первого урока?` };
+        if (toNy !== null) return { mood: 'smile', say: 'В предновогодней суете хорошо согреться историей — начнём с первого урока?' };
         return { mood: 'smile', say: 'За окном зима, а у нас уютно — начнём с первого урока? Я буду рядом.' };
       }
       return { mood: 'smile', say: 'Начнём с первого урока? Я буду рядом.' };
@@ -115,6 +115,10 @@
   .fed { display: flex; align-items: center; gap: 6px; padding: 0 var(--sp-2); color: var(--gold); }
   .bar { flex: 1; height: 6px; border-radius: var(--r-full); background: var(--surface-3); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
   .bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--gold), #f0cf82); transition: width var(--dur-4) var(--ease-out); }
+  :global([data-winter='gzhel']) .bar i { background: linear-gradient(90deg, var(--accent), #6ca7f5); }
+  :global([data-winter='khokhloma']) .bar i { background: linear-gradient(90deg, var(--accent), #f0c248); }
+  :global([data-winter]) .bubble { border-color: color-mix(in srgb, var(--winter-orn-1) 28%, var(--line)); }
+  :global([data-winter]) .bubble::before { border-left-color: color-mix(in srgb, var(--winter-orn-1) 28%, var(--line)); border-bottom-color: color-mix(in srgb, var(--winter-orn-1) 28%, var(--line)); }
   .fed small { min-width: 30px; text-align: right; font-size: var(--text-2xs); color: var(--ink-3); }
   :global([data-theme='dark'][data-winter='khokhloma']) .fed small {
     color: var(--ink-2);

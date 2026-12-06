@@ -15,7 +15,9 @@
   import { record, saveResult, bestResult } from '$lib/core/progress.svelte';
   import { haptic } from '$lib/core/platform';
   import { shuffle } from '$lib/core/utils/random';
+  import { pluralN, WORDS } from '$lib/core/utils/format';
   import { burst } from '$lib/design/confetti';
+  import { buildLessonGamePools, GAME_MIN } from '$lib/modules/course/lesson-links';
 
   interface GCard {
     id: string;
@@ -35,10 +37,33 @@
   let lives = $state(3);
   let score = $state(0);
   let flash = $state<{ id: string; ok: boolean } | null>(null);
+  let lessonFilterCleared = $state(false);
+  const lessonParam = $derived(router.query.get('lesson') || null);
+  const activeLesson = $derived(
+    lessonParam && !lessonFilterCleared ? kb.lessons.find((l) => l.id === lessonParam) : undefined,
+  );
 
-  onMount(async () => (best = await bestResult('chronology')));
+  onMount(async () => {
+    best = await bestResult('chronology');
+    if (activeLesson) {
+      const pools = buildLessonGamePools(activeLesson, kb);
+      if (pools.chronologyEvents.length < GAME_MIN.chronology && pools.chronologyCulture.length >= GAME_MIN.chronology) {
+        mode = 'culture';
+      }
+      if (source().length >= GAME_MIN.chronology) start();
+    }
+  });
 
   function source(): GCard[] {
+    if (activeLesson) {
+      const pools = buildLessonGamePools(activeLesson, kb);
+      if (mode === 'culture') {
+        return pools.chronologyCulture.map((c) => ({ id: c.id, title: c.title, year: c.year, period: c.period }));
+      }
+      if (mode === 'events') {
+        return pools.chronologyEvents.map((e) => ({ id: e.id, title: quizTitle(e), year: e.year, period: e.period }));
+      }
+    }
     const inP = (p?: string) => !periods.length || (p && periods.includes(p));
     if (mode === 'rulers') {
       return kb.rulers().filter((r) => inP(r.person.periods[0])).map((r) => ({ id: `${r.person.id}-${r.from}`, title: r.person.short ?? r.person.name, year: r.from, period: r.person.periods[0], sub: r.title }));
@@ -95,9 +120,13 @@
 {#if phase === 'setup'}
   <div class="page immersive">
     <GameSetup title="Хронология" icon={Swords} tint="#2b4f8c" {best} bind:periods onstart={start}
+      lessonTitle={activeLesson?.title}
+      onClearLesson={() => (lessonFilterCleared = true)}
       rules="Каждый ход — новая карточка без даты. Вставьте её на ленту между уже выложенными. Три ошибки — и игра окончена.">
       {#snippet extra()}
-        <Segmented bind:value={mode} options={[{ value: 'events', label: 'События' }, { value: 'rulers', label: 'Правители' }, { value: 'culture', label: 'Культура' }]} />
+        {#if !activeLesson}
+          <Segmented bind:value={mode} options={[{ value: 'events', label: 'События' }, { value: 'rulers', label: 'Правители' }, { value: 'culture', label: 'Культура' }]} />
+        {/if}
       {/snippet}
     </GameSetup>
   </div>
@@ -114,11 +143,15 @@
     {#if phase === 'over'}
       <div class="over" in:scale={{ start: 0.9 }}>
         <Trophy size={44} class="gold" />
-        <h1>{score} {score === 1 ? 'карточка' : 'карточек'} подряд</h1>
+        <h1>{pluralN(score, WORDS.card)} подряд</h1>
         <Ornament />
         <p class="secondary">Рекорд: {best}</p>
         <Button full onclick={start}>Ещё раз</Button>
-        <Button full variant="secondary" onclick={() => (phase = 'setup')}>Настройки</Button>
+        {#if activeLesson}
+          <Button full variant="secondary" onclick={() => router.back(`/lesson/${activeLesson.id}`)}>← Вернуться к уроку</Button>
+        {:else}
+          <Button full variant="secondary" onclick={() => (phase = 'setup')}>Настройки</Button>
+        {/if}
       </div>
     {/if}
 

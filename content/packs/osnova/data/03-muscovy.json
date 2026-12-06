@@ -23,7 +23,6 @@
       ],
       "image": "images/events/e-brak-s-sofey-paleolog.webp",
       "imageInfo": {
-        "date": "2016",
         "about": "Великая княгиня московская Софья Палеолог (ок. 1455—7 апреля 1503). Пластическая реконструкция С. А. Никитина, 1994. С.А. Никитина, 1994",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Sophia_Palaiologina_reconstruction02.JPG"
@@ -50,7 +49,6 @@
         "p-ivan-iii"
       ],
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Бежали они долго, уже и кони их утомились, и стали бросаться с коней своих в воду, в болота, и в леса",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Facial_Chronicle_-_b.15,_p._243.gif"
@@ -77,7 +75,6 @@
       ],
       "image": "images/events/e-prisoedinenie-novgoroda-1478.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1623",
         "about": "Иллюстрация к событию «Присоединение Новгорода»",
         "license": "CC BY-SA 4.0",
@@ -110,7 +107,6 @@
         "Учебник Орлова, гл. 5"
       ],
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Стояние на Угре. 1480 г. Миниатюра из Лицевого летописного свода. XVI век. «А наши стрелами и пищалми многих побиша, а их стрелы межы наших падаху, и никогож уязвляху и отбиша их от берегу»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Facial_Chronicle_-_b.16,_p._462_-_Great_standing_on_the_Ugra.jpg"
@@ -135,8 +131,7 @@
       ],
       "image": "images/events/e-prisoedinenie-tveri.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "about": "но потом, в старо- сти, обнищал, и род их оскудел. Расска- жу и о том, почему обнищал: из-за частых хождений с князем в Орду, из-за частых набегов татарских, которые испытывала Русь, из-за частых приходов татарских послов, из-за частых…",
+        "about": "но потом, в старо- сти, обнищал, и род их оскудел.",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Facial_Chronicle_-_b.11,_p.007_-_Sergius_of_Radonezh.gif"
       },
@@ -160,7 +155,6 @@
       ],
       "image": "images/events/e-sudebnik-1497.webp",
       "imageInfo": {
-        "date": "2013",
         "about": "Выставка \"Великий князь и государь всея Руси Иван III\"",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Sudebnik_(early_16th_c.,_RGADA)_by_shakko.jpg"
@@ -216,7 +210,6 @@
       "image": "images/events/e-perestroyka-moskovskogo-kremlya.webp",
       "imageInfo": {
         "author": "Эта фотография сделана Зеленовым Антоном. Пожалуйста, поместите эту надпись в…",
-        "date": "2013",
         "about": "Вид на Московский Кремль с Большого Москворецкого Моста",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Moscow_Kremlin_from_Bolshoy_Moskvoretsky_Bridge.jpg"
@@ -292,7 +285,6 @@
       ],
       "image": "images/events/e-vzyatie-smolenska-1514.webp",
       "imageInfo": {
-        "date": "2007",
         "about": "Новодевичий монастырь в Москве",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Russie_-_Moscou_-_Novodevichy_4.jpg"
@@ -344,7 +336,6 @@
       "image": "images/events/e-denezhnaya-reforma-1535.webp",
       "imageInfo": {
         "author": "Петров Эдуард",
-        "date": "2021",
         "about": "Две копейки и две деньги Ивана Грозного, Россия. Серебро. Вес: 0.62, 0.66, 0.32 и 0.31 г. Размеры: 10.6х13.7, 11.7х14.2, 9.0х10.9 и 9.2х11.2 мм. Время чеканки 1535-1584 гг",
         "license": "CC0",
         "source": "https://commons.wikimedia.org/wiki/File:Copecks_and_dengas_of_Ivan_the_Terrible_(Russia).jpg"
@@ -372,7 +363,6 @@
       ],
       "image": "images/events/e-venchanie-na-tsarstvo-1547.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Иллюстрация к событию «Венчание Ивана IV на царство»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Redgates.jpg"
@@ -399,7 +389,6 @@
         "p-ivan-iv"
       ],
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "«Восстание в Москве в 1547 году. Миниатюра из Лицевого летописного свода. 16 век",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Facial_Chronicle_-_b.20,_p._317_-_Murder_of_Yuri_Glinsky.jpg"
@@ -498,7 +487,6 @@
         "p-silvestr"
       ],
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Лицевой летописный свод",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Facial_Chronicle_-_b.22,_p._144.gif"
@@ -525,7 +513,6 @@
         "p-ivan-iv"
       ],
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Взятие Казани",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Kazan_storm_chronicle.GIF"
@@ -551,7 +538,6 @@
       ],
       "image": "images/events/e-prisoedinenie-astrahani-1556.webp",
       "imageInfo": {
-        "date": "2007-05",
         "about": "Карта Астраханского ханства (ошибка художника ! - Маджар вместо Кумы помещён на Тереке). Завоевание Астраханского ханства и присоединение к Московскому царству (нач. XVI в.)",
         "license": "CC BY 2.5",
         "source": "https://commons.wikimedia.org/wiki/File:Astrakhan_Khanate-ru.png"
@@ -623,7 +609,6 @@
       ],
       "image": "images/events/e-perehod-kurbskogo-1564.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "О взятии Новгородка. Месяца июля в 6 день прислали к царю и великому князю бояре и воеводы князь Петр Иванович Шуйский и князь Андрей Михайлович Курбский, и все воеводы князя Богдана Ромодановского и Елизара Ржевского и Федора Солов-[цова]",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Facial_Chronicle_-_b.23,_p._006.jpg"
@@ -720,7 +705,6 @@
       ],
       "image": "images/events/e-bitva-pri-molodyah-1572.webp",
       "imageInfo": {
-        "date": "2009",
         "about": "Село Молоди. Закладной камень в память победы в Битве при Молодях в 1572 году",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Molodi_-_v_pam%27at%27_pobedy_1572_goda_-_07.jpg"
@@ -767,8 +751,7 @@
       "confidence": "medium",
       "image": "images/events/e-pohod-ermaka.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "about": "Старинная парсуна Ермака, положившего начала присоединению Сибири к России. Парсуна была стилем, характерным для того времени, переходным между абстрактной иконописью, не пытавшейся изобразить реальные черты лица, и портретной живописью.…",
+        "about": "Старинная парсуна Ермака, положившего начала присоединению Сибири к России. Парсуна была стилем, характерным для того времени, переходным между абстрактной иконописью, не пытавшейся изобразить реальные черты лица, и портретной живописью.",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Yermak_Timofeyevich.jpg"
       },
@@ -795,7 +778,6 @@
       ],
       "image": "images/events/e-yam-zapolskiy-mir-1582.webp",
       "imageInfo": {
-        "date": "2011",
         "about": "Иллюстрация к событию «Ям-Запольский мир»",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Truce_of_Jam_Zapolski_1582.PNG"
@@ -902,7 +884,6 @@
       ],
       "image": "images/events/e-uchrezhdenie-patriarshestva-1589.webp",
       "imageInfo": {
-        "date": "2015",
         "about": "Монограмма Патриарха Московского и всея Руси Кирилла",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Monogram_Patriarchy_Moskiewskiego_i_ca%C5%82ej_Rusi,_Cyryla..svg"
@@ -930,7 +911,6 @@
       ],
       "image": "images/events/e-uglichskoe-delo-1591.webp",
       "imageInfo": {
-        "date": "2015",
         "about": "Следственное дело об убийстве царевича Димитрия. 1591 год, переплет не позднее 1798. РГАДА",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Uglichskoe_delo_(RGADA)_by_shakko_01.jpg"
@@ -976,7 +956,6 @@
       "wiki": "Ивангородская крепость",
       "image": "images/events/e-osnovanie-ivangoroda-1492.webp",
       "imageInfo": {
-        "date": "2025",
         "about": "Иллюстрация к событию «Основание Ивангорода»",
         "license": "CC BY 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Ivangorod_Fortress,_Russia_2025.jpg"
@@ -1021,7 +1000,6 @@
       "wiki": "Русско-литовская война (1512—1522)",
       "image": "images/events/e-voyna-s-vkl-1512-1522.webp",
       "imageInfo": {
-        "date": "2014",
         "about": "Иллюстрация к событию «Русско-литовская война (1512–1522)»",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D0%BF%D0%B0,_%D0%9B%D1%96%D1%82%D0%BE%D1%9E%D1%81%D0%BA%D0%B0-%D0%BC%D0%B0%D1%81%D0%BA%D0%BE%D1%9E%D1%81%D0%BA%D0%B0%D1%8F_%D0%B2%D0%B0%D0%B9%D0%BD%D0%B0_1512%E2%80%941522_%D0%B3%D0%B0%D0%B4%D0%BE%D1%9E_(created_by_Mr._Spock).jpg"
@@ -1115,7 +1093,6 @@
       "wiki": "Стрельцы",
       "image": "images/events/e-streletskoe-voysko-1550.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Стрельцы Московских Стрелецких полков Лутохина и Ивана Полтева: в 1674 году",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:01_108_Book_illustrations_of_Historical_description_of_the_clothes_and_weapons_of_Russian_troops.jpg"
@@ -1205,9 +1182,8 @@
       "wiki": "Симеон Бекбулатович",
       "image": "images/events/e-knyazhenie-simeona-bekbulatovicha.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1584-1585",
-        "about": "Отпись во взятых, по наказу Великого князя Симеона Бекбулатовича Тверского, данных с вотчины Кутаза Титова. Период создания:1584-1585 гг. Материал, техника:бумага, чернила, скоропись Размер:10x15 см Филиал Государственного бюджетного…",
+        "about": "Отпись во взятых, по наказу Великого князя Симеона Бекбулатовича Тверского, данных с вотчины Кутаза Титова. Период создания:1584-1585 гг.",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Simeon_Bekbulatovich%27s_note_(1584-5,_Tver_museum).jpg"
       },
@@ -1257,7 +1233,7 @@
       "wiki": "Тявзинский мир",
       "image": "images/events/e-tyavzinskiy-mir-1595.webp",
       "imageInfo": {
-        "author": "Замысловский, Егор Егорович (1841-1896)",
+        "author": "Замысловский, Егор Егорович",
         "date": "1887",
         "about": "Иллюстрация к событию «Тявзинский мир со Швецией»",
         "license": "Общественное достояние",
@@ -1305,7 +1281,6 @@
       "wiki": "Немецкий двор (Новгород)",
       "image": "images/events/e-zakrytie-nemetskogo-dvora-1494.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Иллюстрация к событию «Закрытие Немецкого двора в Новгороде»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Peterhof_(Novgorod).jpg"
@@ -1381,7 +1356,6 @@
       "image": "images/events/e-osuzhdenie-maksima-greka-1525.webp",
       "imageInfo": {
         "title": "Максим Грек",
-        "author": "Неизвестный автор",
         "about": "Иллюстрация к событию «Осуждение Максима Грека»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC_%D0%93%D1%80%D0%B5%D0%BA.jpg"
@@ -1427,7 +1401,6 @@
       "wiki": "Иван IV Грозный",
       "image": "images/events/e-bolezn-ivana-iv-1553.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Иллюстрация к событию «Болезнь Ивана IV и спор о присяге младенцу Дмитрию»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Ivan_grozny_frame.jpg"
@@ -1492,7 +1465,6 @@
       "wiki": "Осада Полоцка (1579)",
       "image": "images/events/e-vzyatie-polotska-batoriem-1579.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1579",
         "about": "Иллюстрация к событию «Взятие Полоцка Стефаном Баторием»",
         "license": "Общественное достояние",
@@ -1522,7 +1494,6 @@
       "wiki": "Смерть Ивана Грозного",
       "image": "images/events/e-smert-ivana-iv-1584.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Иллюстрация к событию «Смерть Ивана Грозного и воцарение Фёдора Ивановича»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Ivan_grozny_frame.jpg"
@@ -1549,7 +1520,6 @@
       "imageInfo": {
         "title": "Чумбаровка 30 Екатерина Листова",
         "author": "Екатерина Листова",
-        "date": "2017",
         "about": "Дом А.С. Чудинова: пр. Чумбарова-Лучинского, 30 (ранее 54), Архангельск, Архангельская область",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%A7%D1%83%D0%BC%D0%B1%D0%B0%D1%80%D0%BE%D0%B2%D0%BA%D0%B0_30_%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B0_%D0%9B%D0%B8%D1%81%D1%82%D0%BE%D0%B2%D0%B0.jpg"
@@ -1571,7 +1541,6 @@
       "wiki": "Тобольск",
       "image": "images/events/e-osnovanie-tobolska-1587.webp",
       "imageInfo": {
-        "date": "2023",
         "about": "Вид с высоты на Тобольский кремль",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Tobolsk_Kremlin_(February_2023)_-_2.jpg"
@@ -1617,7 +1586,6 @@
       "wiki": "Фёдор I Иоаннович",
       "image": "images/events/e-presechenie-ryurikovichey-1598.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1630",
         "about": "Царь Фёдор Иванович. Парсуна. Неизвестный художник. Россия. 1630-е г. ГИМ. Дерево, левкас, бархат, темпера. Образ входил в группу парсун, которые располгаались у гробниц в Архангельском соборе",
         "license": "Общественное достояние",
@@ -1644,7 +1612,6 @@
       "details": "Война началась после перехода на московскую службу князей Северской земли. На Ведроше русские применили засадный полк, ударивший во фланг литовцам. По перемирию 1503 года к России отошла около трети территории Великого княжества Литовского — Чернигов, Брянск, Новгород-Северский, Гомель и другие города.",
       "image": "images/events/e-bitva-na-vedroshe-1500.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Иллюстрация к событию «Битва на Ведроше»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Facial_Chronicle_-_b.17,_p._442_-_The_battle_of_Vedrosh.png"
@@ -1786,7 +1753,6 @@
       "image": "images/events/e-stroitelstvo-smolenskoy-kreposti-1595.webp",
       "imageInfo": {
         "title": "Крепостная стена 1596-1602г.г. смоленского кремля",
-        "date": "2008",
         "about": "Крепостные стены и башни (Крепость Смоленская) (Смоленская область, Смоленск, сквер Памяти героев, Маршала Жукова улица, Октябрьской Революции улица, Соболева улица, Студенческая улица, Тимирязева улица, центральный парк культуры и отдыха)",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D1%80%D0%B5%D0%BF%D0%BE%D1%81%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D0%B5%D0%BD%D0%B0_1596-1602%D0%B3.%D0%B3._%D1%81%D0%BC%D0%BE%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%BA%D1%80%D0%B5%D0%BC%D0%BB%D1%8F.jpg"
@@ -1811,7 +1777,6 @@
       "details": "Приказ вёл переговоры с иностранными послами, хранил договоры и переписку, готовил переводчиков. Его руководители — дьяки, а позднее бояре — входили в число самых влиятельных людей. В XVII веке Посольский приказ возглавляли А. Л. Ордин-Нащокин, А. С. Матвеев и В. В. Голицын; в 1720 году его сменила Коллегия иностранных дел.",
       "image": "images/events/e-uchrezhdenie-posolskogo-prikaza-1549.webp",
       "imageInfo": {
-        "date": "2008",
         "about": "Герб Царства Русского",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Herb_Moskovia-1_(Alex_K).svg"
@@ -1875,8 +1840,6 @@
       "image": "images/events/e-osnovanie-ufy-1574.webp",
       "imageInfo": {
         "title": "Дом жилой Нагарева, Уфа",
-        "author": "Неизвестный автор",
-        "date": "2018",
         "about": "Дом жилой Нагарева, Уфа",
         "license": "CC BY 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%BE%D0%BC_%D0%B6%D0%B8%D0%BB%D0%BE%D0%B9_%D0%9D%D0%B0%D0%B3%D0%B0%D1%80%D0%B5%D0%B2%D0%B0,_%D0%A3%D1%84%D0%B0.jpg"
@@ -1901,7 +1864,6 @@
       "image": "images/events/e-osnovanie-samary-1586.webp",
       "imageInfo": {
         "title": "Монумент Славы Самара",
-        "date": "2025",
         "about": "Самара: современный вид города",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%BE%D0%BD%D1%83%D0%BC%D0%B5%D0%BD%D1%82_%D0%A1%D0%BB%D0%B0%D0%B2%D1%8B_%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%B0.jpg"
@@ -1927,7 +1889,6 @@
       "imageInfo": {
         "title": "Петровский сквер-2",
         "author": "Надежда Алистратова",
-        "date": "Снято: 18 октября 2014",
         "about": "Петровский сквер, Воронеж",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B5%D1%82%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BA%D0%B2%D0%B5%D1%80-2.JPG"
@@ -1952,7 +1913,6 @@
       "image": "images/events/e-osnovanie-saratova-1590.webp",
       "imageInfo": {
         "title": "Консерватория 2022",
-        "date": "2022",
         "about": "Здание консерватории (Императорская Алексеевская консерватория): проспект Кирова, 1-3 / улица Радищева, 29-31, Саратов, Саратовская область",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BD%D1%81%D0%B5%D1%80%D0%B2%D0%B0%D1%82%D0%BE%D1%80%D0%B8%D1%8F_2022.jpg"
@@ -1999,8 +1959,6 @@
         "При нём появился единый Судебник и кирпичный Кремль, а государство стали называть Российским."
       ],
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "about": "Изображение: Иван III",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Ivan_III_of_Russia_3.jpg"
       },
@@ -2074,9 +2032,7 @@
       "image": "images/persons/p-akhmat.webp",
       "imageInfo": {
         "title": "Царь Ахмат идёт на Русь",
-        "author": "Неизвестный автор",
         "date": "1568",
-        "about": "Изображение: хан Ахмат",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%A6%D0%B0%D1%80%D1%8C_%D0%90%D1%85%D0%BC%D0%B0%D1%82_%D0%B8%D0%B4%D1%91%D1%82_%D0%BD%D0%B0_%D0%A0%D1%83%D1%81%D1%8C.png"
       },
@@ -2134,8 +2090,6 @@
       ],
       "image": "images/persons/p-iosif-volotskiy.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "about": "Изображение: Иосиф Волоцкий",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Joseph_Volotsky.jpg"
       },
@@ -2166,7 +2120,6 @@
         "Спорил на соборе 1503 года о монастырских землях с иосифлянами."
       ],
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Нил Сорский",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Nilsora.jpg"
@@ -2225,7 +2178,6 @@
       "imageInfo": {
         "author": "И. Панов",
         "date": "1873",
-        "about": "Изображение: Аристотель Фиораванти",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%98%D0%B2%D0%B0%D0%BD_III_%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9_%D0%B8_%D0%90%D1%80%D0%B8%D1%81%D1%82%D0%BE%D1%82%D0%B5%D0%BB%D1%8C_%D0%A4%D0%B8%D0%BE%D1%80%D0%B0%D0%B2%D0%B0%D0%BD%D1%82%D0%B8.png"
       },
@@ -2308,7 +2260,6 @@
       "image": "images/persons/p-elena-glinskaya.webp",
       "imageInfo": {
         "date": "1999",
-        "about": "Изображение: Елена Глинская",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Glinskaya_reconstruction_02.JPG"
       },
@@ -2358,7 +2309,6 @@
         "Первый официально венчанный царь всея Руси."
       ],
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Портрет Ивана IV Грозного из собрания Государственного Исторического музея",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Ivan_IV_by_anonim_(18th_c.,_GIM)_2.jpg"
@@ -2456,8 +2406,7 @@
       ],
       "image": "images/persons/p-mitropolit-makariy.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "about": "Название музея Государственный музей истории религии Идентификационный номер КП-30141 Материал Дерево, темпера Место создания Россия Размер 45 х 34 см Атрибуция иконы носит вероятностный характер, название ее не сохранилось. Близка по…",
+        "about": "Название музея Государственный музей истории религии Идентификационный номер КП-30141 Материал Дерево, темпера Место создания Россия Размер 45 х 34 см Атрибуция иконы носит вероятностный характер, название ее не сохранилось.",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Macarius_of_Moscow_(19-20th_c.,_Atheism_museum).jpg"
       },
@@ -2488,7 +2437,6 @@
         "Обменялся знаменитыми посланиями с царём и написал «Историю о великом князе Московском»."
       ],
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "О взятии Новгородка. Месяца июля в 6 день прислали к царю и великому князю бояре и воеводы князь Петр Иванович Шуйский и князь Андрей Михайлович Курбский, и все воеводы князя Богдана Ромодановского и Елизара Ржевского и Федора Солов-[цова]",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Facial_Chronicle_-_b.23,_p._006.jpg"
@@ -2583,8 +2531,7 @@
         "Погиб в 1585 году в ночном бою на Иртыше; с его похода началось присоединение Сибири."
       ],
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "about": "Старинная парсуна Ермака, положившего начала присоединению Сибири к России. Парсуна была стилем, характерным для того времени, переходным между абстрактной иконописью, не пытавшейся изобразить реальные черты лица, и портретной живописью.…",
+        "about": "Старинная парсуна Ермака, положившего начала присоединению Сибири к России. Парсуна была стилем, характерным для того времени, переходным между абстрактной иконописью, не пытавшейся изобразить реальные черты лица, и портретной живописью.",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Yermak_Timofeyevich.jpg"
       },
@@ -2614,7 +2561,6 @@
         "В 1564 году выпустил первую точно датированную печатную книгу страны, а позже трудился в Заблудове и Львове."
       ],
       "imageInfo": {
-        "about": "Изображение: Иван Фёдоров",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Ivan_Fedorov_by_I._Tomaszewicz.jpg"
       },
@@ -2654,7 +2600,6 @@
       ],
       "imageInfo": {
         "author": "Солнцев, Фёдор Григорьевич",
-        "about": "Изображение: Фёдор Иоаннович",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Drevnosti_RG_v4_ill004.jpg"
       },
@@ -2809,7 +2754,6 @@
       ],
       "imageInfo": {
         "author": "Автор оригинала — Мартин Кобер",
-        "about": "Изображение: Стефан Баторий",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Anonymous_Stephen_B%C3%A1thory_(detail)_01.jpg"
       },
@@ -2842,7 +2786,6 @@
       "imageInfo": {
         "author": "Михаил Микешин, Иван Шредер, архитектор Виктор Гартман",
         "date": "1862",
-        "about": "Изображение: Михаил Воротынский",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Monument_to_the_Millennium_of_Russia_-_Mikhail_Ivanovich_Vorotynsky.jpg"
       },
@@ -2880,7 +2823,6 @@
       ],
       "image": "images/persons/p-mengli-girey.webp",
       "imageInfo": {
-        "about": "Изображение: хан Менгли-Гирей",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Mengli_bayezid.jpg"
       },
@@ -2917,7 +2859,6 @@
         "title": "Патриарх Иов",
         "author": "Царский титулярник",
         "date": "1673",
-        "about": "Изображение: Патриарх Иов",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D1%82%D1%80%D0%B8%D0%B0%D1%80%D1%85_%D0%98%D0%BE%D0%B2.png"
       }
@@ -2953,8 +2894,6 @@
       "image": "images/persons/p-maksim-grek.webp",
       "imageInfo": {
         "title": "Максим Грек",
-        "author": "Неизвестный автор",
-        "about": "Изображение: Максим Грек",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC_%D0%93%D1%80%D0%B5%D0%BA.jpg"
       }
@@ -3007,9 +2946,7 @@
       "wiki": "Висковатый, Иван Михайлович",
       "image": "images/persons/p-viskovatyy.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1568",
-        "about": "Изображение: Иван Висковатый",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Ivan_Viskovatov_reminds_Ivan_IV_about_spiritual_literacy.png"
       }
@@ -3077,7 +3014,6 @@
       "imageInfo": {
         "author": "Сигизмунд фон Герберштейн",
         "date": "1517",
-        "about": "Изображение: Сигизмунд Герберштейн",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Sigismund_von_Herberstein_in_russian_dress1.jpg"
       },
@@ -3133,9 +3069,7 @@
       "wiki": "Владимир Андреевич Старицкий",
       "image": "images/persons/p-vladimir-staritskiy.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1568",
-        "about": "Изображение: Владимир Старицкий",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BE%D0%B2%D0%B5%D1%82_%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D0%B0_%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B5%D0%B2%D0%B8%D1%87%D0%B0_%D0%A1%D1%82%D0%B0%D1%80%D0%B8%D1%86%D0%BA%D0%BE%D0%B3%D0%BE_%D0%B8_%D0%98%D0%B2%D0%B0%D0%BD%D0%B0_IV.png"
       }
@@ -3166,7 +3100,6 @@
       "image": "images/persons/p-tsarevich-ivan-ivanovich.webp",
       "imageInfo": {
         "author": "Сказание о Казанской иконе Пресвятой Богородицы (лицевое) со Службой и Житие святителей…",
-        "about": "Изображение: царевич Иван Иванович",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%98%D0%B2%D0%B0%D0%BD_IV,_%D1%86%D0%B0%D1%80%D0%B5%D0%B2%D0%B8%D1%87%D0%B8_%D0%98%D0%B2%D0%B0%D0%BD_%D0%B8_%D0%A4%D1%91%D0%B4%D0%BE%D1%80.png"
       }
@@ -3196,8 +3129,7 @@
       "wiki": "Дмитрий Иванович (царевич)",
       "image": "images/persons/p-tsarevich-dmitriy-uglichskiy.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "about": "и положили в новой церкви святого архан- гела Михаила, кото- рую заложил его отец великий князь Иван Васильевич всея Руси. Возле южной стены, от святого Симеона, был положен [великий князь Василий Васильевич Темный; а возле него — его сын…",
+        "about": "и положили в новой церкви святого архан- гела Михаила, кото- рую заложил его отец великий князь Иван Васильевич всея Руси.",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Facial_Chronicle_-_b.18,_p._118.jpg"
       }
@@ -3228,7 +3160,6 @@
       "wiki": "Ченслер, Ричард",
       "image": "images/persons/p-richard-chensler.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Фрагмент старинной гравюры. Ричард Ченслор на приёме у Ивана Грозного",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Richard_Chancellor_(%D0%A0%D0%B8%D1%87%D0%B0%D1%80%D0%B4_%D0%A7%D0%B5%D0%BD%D1%81%D0%BB%D0%B5%D1%80_%D0%BD%D0%B0_%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B5_%D1%83_%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D1%86%D0%B0%D1%80%D1%8F)._%D0%A4%D1%80%D0%B0%D0%B3%D0%BC%D0%B5%D0%BD%D1%82_%D1%81%D0%BE_%D1%81%D1%82%D0%B0%D1%80%D0%B8%D0%BD%D0%BD%D0%BE%D0%B9_%D1%84%D1%80%D0%B0%D0%BD%D1%86%D1%83%D0%B7%D1%81%D0%BA%D0%BE%D0%B9_%D0%B3%D1%80%D0%B0%D0%B2%D1%8E%D1%80%D1%8B..JPG"
@@ -3262,7 +3193,6 @@
       "imageInfo": {
         "author": "Карл Шредер",
         "date": "1842",
-        "about": "Изображение: Андрей Щелкалов",
         "license": "CC0",
         "source": "https://commons.wikimedia.org/wiki/File:Clerk_Andrei_Shchelkalov_before_the_people.jpg"
       }
@@ -3327,7 +3257,6 @@
       "imageInfo": {
         "title": "Марфа Борецкая и Зосима Соловецкий",
         "author": "Митрополит Спиридон Сава",
-        "about": "Изображение: Марфа Борецкая",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%80%D1%84%D0%B0_%D0%91%D0%BE%D1%80%D0%B5%D1%86%D0%BA%D0%B0%D1%8F_%D0%B8_%D0%97%D0%BE%D1%81%D0%B8%D0%BC%D0%B0_%D0%A1%D0%BE%D0%BB%D0%BE%D0%B2%D0%B5%D1%86%D0%BA%D0%B8%D0%B9.png"
       }
@@ -3357,8 +3286,6 @@
       "wiki": "Иван Иванович Молодой",
       "image": "images/persons/p-ivan-molodoy.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "about": "Изображение: Иван Молодой",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Ivan_Ivanovich_Young,_son_of_Ivan_III.png"
       }
@@ -3413,9 +3340,7 @@
       "image": "images/persons/p-gennadiy-novgorodskiy.webp",
       "imageInfo": {
         "title": "Посвящение Геннадия в епископы новгородские",
-        "author": "Неизвестный автор",
         "date": "1568",
-        "about": "Изображение: Геннадий Новгородский",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BE%D1%81%D0%B2%D1%8F%D1%89%D0%B5%D0%BD%D0%B8%D0%B5_%D0%93%D0%B5%D0%BD%D0%BD%D0%B0%D0%B4%D0%B8%D1%8F_%D0%B2_%D0%B5%D0%BF%D0%B8%D1%81%D0%BA%D0%BE%D0%BF%D1%8B_%D0%BD%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B8%D0%B5.png"
       }
@@ -3478,9 +3403,7 @@
       "image": "images/persons/p-vassian-rylo.webp",
       "imageInfo": {
         "title": "Вассиан Рыло",
-        "author": "Неизвестный автор",
         "date": "1568",
-        "about": "Изображение: Вассиан Рыло",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B0%D1%81%D1%81%D0%B8%D0%B0%D0%BD_%D0%A0%D1%8B%D0%BB%D0%BE.png"
       }
@@ -3511,8 +3434,6 @@
       "wiki": "Глинский, Михаил Львович",
       "image": "images/persons/p-mikhail-glinskiy.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "about": "Изображение: Михаил Глинский",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:A_drawing_supposedly_depicting_Mikhail_Lvovich_Glinsky.png"
       }
@@ -3538,7 +3459,6 @@
       "wiki": "Анастасия Романовна",
       "image": "images/persons/p-anastasiya-romanovna.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Миниатюра Лицевого летописного свода XVI в",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Facial_Chronicle_-_b.22,_p._43_-_Birth_of_Ivan_Ivanovich.gif"
@@ -3618,7 +3538,6 @@
       "wiki": "Строганов, Аника Фёдорович",
       "image": "images/persons/p-anika-stroganov.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1780",
         "about": "Портрет Аники Строганова. Неизвестный гравер. Перегравировка гравюры А. Цукки. 1780-е гг. Бумага, резец. СПГИХМЗ",
         "license": "Общественное достояние",
@@ -3677,7 +3596,7 @@
       "image": "images/persons/p-postnik-yakovlev.webp",
       "imageInfo": {
         "date": "2013",
-        "about": "ru:Спасская башня (фестиваль)",
+        "about": "Спасская башня (фестиваль)",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Spasskaya_Bashnya_(festival)_2013_by_shakko_23.JPG"
       }
@@ -3741,7 +3660,6 @@
       "imageInfo": {
         "author": "коллектив авторов",
         "date": "1568—1576 гг",
-        "about": "Изображение: Пьетро Антонио Солари",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Pietro_Antonio_Solari_and_Marco_Ruffo.jpg"
       }
@@ -3771,7 +3689,7 @@
       "wiki": "Засекин, Григорий Осипович",
       "image": "images/persons/p-zasekin.webp",
       "imageInfo": {
-        "date": "Снято: 13 сентября 2010",
+        "date": "2010",
         "about": "Засекин Григорий Осипович — первый воевода Царицына. Открытие 4 ноября 2009г. Скульпторы: В.А. Серяков, С.А. Щербаков. Фото Виктора Белоусова",
         "license": "CC BY 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D0%B5%D0%B2%D0%BE%D0%B4%D0%B0_%D0%97%D0%B0%D1%81%D0%B5%D0%BA%D0%B8%D0%BD_%D0%93%D1%80%D0%B8%D0%B3%D0%BE%D1%80%D0%B8%D0%B9_%D0%9E%D1%81%D0%B8%D0%BF%D0%BE%D0%B2%D0%B8%D1%87._%D0%A4%D0%BE%D1%82%D0%BE_%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B0_%D0%91%D0%B5%D0%BB%D0%BE%D1%83%D1%81%D0%BE%D0%B2%D0%B0._-_panoramio.jpg"
@@ -3800,7 +3718,6 @@
       "image": "images/culture/c-uspenskiy-sobor.webp",
       "imageInfo": {
         "date": "2009",
-        "about": "Изображение: Успенский собор Московского Кремля",
         "license": "CC BY-SA 2.0",
         "source": "https://commons.wikimedia.org/wiki/File:Dormition_Cathedral,_Moscow.jpg"
       },
@@ -3874,7 +3791,6 @@
       "image": "images/culture/c-blagoveshchenskiy-sobor.webp",
       "imageInfo": {
         "date": "2006",
-        "about": "Изображение: Благовещенский собор Московского Кремля",
         "license": "CC BY 2.0",
         "source": "https://commons.wikimedia.org/wiki/File:The_Cathedral_of_the_Annunciation.jpg"
       },
@@ -3978,7 +3894,6 @@
       "importance": 2,
       "image": "images/culture/c-hozhenie-za-tri-morya.webp",
       "imageInfo": {
-        "date": "2012",
         "about": "Факсимиле первой страницы рукописи по Троицкой Летописи. Взято из книги Путешествие Афанасия Никитина, 1988",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Af_nik_za_3_mor_fax.JPG"
@@ -4005,8 +3920,6 @@
       "confidence": "medium",
       "image": "images/culture/c-domostroy.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "about": "Изображение: «Домострой»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Ryabushkin_merchant_17.JPG"
       },
@@ -4034,8 +3947,7 @@
       "image": "images/culture/c-velikie-cheti-minei.webp",
       "imageInfo": {
         "author": "Лапоть",
-        "date": "2011",
-        "about": "Великие Минеи Четьи. 1540-е г. Бумага, чернила, киноварь. Переплёт - доски, кожа. Двенадцатитомный посмесячный свод древнерусских и переводных памятников житийной и церковно-учительной литературы. Создан по инициативе митрополита…",
+        "about": "Великие Минеи Четьи. 1540-е г. Бумага, чернила, киноварь. Переплёт - доски, кожа. Двенадцатитомный посмесячный свод древнерусских и переводных памятников житийной и церковно-учительной литературы.",
         "license": "CC0",
         "source": "https://commons.wikimedia.org/wiki/File:Menaion_1540s_GIM.jpg"
       },
@@ -4058,8 +3970,6 @@
       "importance": 2,
       "image": "images/culture/c-licevoy-letopisnyy-svod.webp",
       "imageInfo": {
-        "date": "2011",
-        "about": "ЛИЦЕВОЙ ЛЕТОПИСНЫЙ СВОД. ХРОНОГРАФ Вторая половина XVI века Москва Бумага; чернила, киноварь, темпера; переплет – кожа 44,2 х 31,5 Поступил в 1827 году Рукопись является частью Лицевого летописного свода, созданного по заказу царя Ивана…",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Facial_Chronicle_book_01_by_shakko.JPG"
       },
@@ -4086,8 +3996,6 @@
       "wiki": "Царь-пушка",
       "image": "images/culture/c-tsar-pushka.webp",
       "imageInfo": {
-        "date": "2011",
-        "about": "Изображение: «Царь-пушка»",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Moscow_July_2011-10a.jpg"
       }
@@ -4111,8 +4019,7 @@
       "wiki": "Колокольня Ивана Великого",
       "image": "images/culture/c-kolokolnya-ivana-velikogo.webp",
       "imageInfo": {
-        "date": "2004-08",
-        "about": "Изображение: Колокольня Ивана Великого",
+        "date": "2004",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Clocher_d%27Ivan_le_Grand.jpg"
       }
@@ -4136,8 +4043,7 @@
       "wiki": "Степенная книга",
       "image": "images/culture/c-stepennaya-kniga.webp",
       "imageInfo": {
-        "date": "2012",
-        "about": "Житие княгини Ольги (в Степенной книге Пространной редакции, с дополнениями). Москва (?), сер. 17 века. Рукопись: бумага, чернила, киноварь, книжная скоропись, заставки старопечатного стиля, инициалы, вязл. Переплет третьей четверти 18…",
+        "about": "Житие княгини Ольги (в Степенной книге Пространной редакции, с дополнениями). Москва (?), сер. 17 века. Рукопись: бумага, чернила, киноварь, книжная скоропись, заставки старопечатного стиля, инициалы, вязл.",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Olga_of_Kiev%27s_vita_(Stepennaya_kniga,_17_c.,_GIM)_by_shakko.jpg"
       }
@@ -4229,7 +4135,6 @@
       "wiki": "Повесть о Петре и Февронии Муромских",
       "image": "images/culture/c-povest-o-petre-i-fevronii.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Повесть жития святых новоявленных чюдотворец муромских благовернаго Петра нареченнаго во иноцех Давида, и супруги его княгини Февронии, во иноцех Ефросинии (старообрядческая рукопись, 1850-е гг.; собрание В. В. Смирнова)",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:The_Tale_of_Peter_and_Fevronia.jpg"
@@ -4253,8 +4158,7 @@
       "image": "images/culture/c-skazanie-o-knyazyakh-vladimirskikh.webp",
       "imageInfo": {
         "title": "Епископ Неофит венчает князя Владимира Всеволодича шапкой Мономаха",
-        "author": "Неизвестный автор",
-        "about": "Епископ Неофит венчает князя Владимира Всеволодича шапкой Мономаха. Автор: Неизвестен. Техника: Миниатюра. Время создания: 2-ая половина XVI в. Источник: Лицевой летописный свод Ивана Грозного. Троя. (1568—1576). [Факсимильное издание] —…",
+        "about": "Епископ Неофит венчает князя Владимира Всеволодича шапкой Мономаха. Автор: Неизвестен. Техника: Миниатюра. Время создания: 2-ая половина XVI в. Источник: Лицевой летописный свод Ивана Грозного. Троя. (1568—1576).",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%95%D0%BF%D0%B8%D1%81%D0%BA%D0%BE%D0%BF_%D0%9D%D0%B5%D0%BE%D1%84%D0%B8%D1%82_%D0%B2%D0%B5%D0%BD%D1%87%D0%B0%D0%B5%D1%82_%D0%BA%D0%BD%D1%8F%D0%B7%D1%8F_%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D0%B0_%D0%92%D1%81%D0%B5%D0%B2%D0%BE%D0%BB%D0%BE%D0%B4%D0%B8%D1%87%D0%B0_%D1%88%D0%B0%D0%BF%D0%BA%D0%BE%D0%B9_%D0%9C%D0%BE%D0%BD%D0%BE%D0%BC%D0%B0%D1%85%D0%B0.jpg"
       }
@@ -4277,7 +4181,6 @@
       "image": "images/culture/c-ostrozhskaya-bibliya.webp",
       "imageInfo": {
         "date": "1581",
-        "about": "Изображение: Острожская Библия",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Ostrog_Bible,_title_page,_1581.jpg"
       }
@@ -4338,7 +4241,6 @@
       "wiki": "Спасская башня",
       "image": "images/culture/c-spasskaya-bashnya.webp",
       "imageInfo": {
-        "about": "Изображение: Спасская башня Московского Кремля",
         "license": "CC BY 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Moscow_Kremlin_map_-_Spasskaya_Tower.png"
       }
@@ -9875,6 +9777,28 @@
           "text": "Стремление Москвы к прямым торговым и дипломатическим связям с Европой проявилось ещё при Иване III — с [[e-osnovanie-ivangoroda-1492|основания Ивангорода]] (1492) и [[e-zakrytie-nemetskogo-dvora-1494|закрытия Ганзейского двора в Новгороде]] (1494). К середине XVI века Ливонская конфедерация, державшая в руках главные балтийские порты (Ревель, Ригу, Нарву), переживала глубокий упадок и при этом чинила препятствия русской торговле и проезду западных мастеров (дело Ганса Шлитте). Поводом к [[e-livonskaya-voyna|Ливонской войне]] (1558) стала неуплата орденом «Юрьевской дани» за Дерпт (Юрьев), обещанной по договору 1554 года.\n\nВопреки советам [[p-adashev|Алексея Адашева]], считавшего приоритетом крымское направление, [[p-ivan-iv|Иван IV]] в январе 1558 г. ввёл войска в Ливонию. Первый этап (1558–1561) стал триумфом: русская армия взяла Нарву (1558), Дерпт (1558), разгромила рыцарей при Эрмесе (1560) и заняла Феллин, пленив магистра Фюрстенберга. Ливонский орден перестал существовать. Однако именно его крах породил главную проблему: вместо одного слабого соседа Россия столкнулась с разделом Ливонии между сильными державами — Польшей с Литвой, Швецией (занявшей Ревель) и Данией (остров Эзель).",
           "blocks": [
             {
+              "type": "decision",
+              "title": "После взятия Нарвы и Дерпта: пауза или война за всю Ливонию?",
+              "role": "Царь Иван IV и Избранная рада · 1559 год",
+              "setup": "В 1558 году русские войска стремительно взяли Нарву и Дерпт (Юрьев) — «Нарвское плавание» уже открыло прямой морской торг с Европой. Но Ливонский орден ищет покровительства Литвы, Польши, Швеции и Дании. А. Ф. Адашев советует закрепить успех и повернуться против Крымского ханства.",
+              "options": [
+                {
+                  "label": "Заключить временное перемирие, чтобы перевести дух и сдержать Крым",
+                  "consequence": "Перемирие (март — ноябрь 1559 г.) действительно заключили по инициативе Адашева, но именно за эти полгода Ливонский орден перешёл под протекторат Сигизмунда II Августа — и Москва получила войну уже не с дряхлым орденом, а с коалицией держав."
+                },
+                {
+                  "label": "Добиться закрепления Нарвы и Дерпта дипломатически, не претендуя на Ригу и Ревель",
+                  "consequence": "Ограниченный мир мог сохранить «Нарвское плавание» без 25-летнего истощения страны, но требовал отказа от претензий на всю Ливонию — на что ни Иван IV, ни Сигизмунд II в итоге не пошли."
+                },
+                {
+                  "label": "Вести войну до полного подчинения всей Ливонии",
+                  "consequence": "После разрыва с Избранной радой Иван IV сделал ставку на полную победу. Распад ордена (1561) и Люблинская уния (1569) превратили локальную войну в затяжную борьбу против Речи Посполитой и Швеции, завершившуюся тяжёлыми мирами 1582–1583 гг.",
+                  "historical": true
+                }
+              ],
+              "truth": "Спор вокруг перемирия 1559 г. стал точкой раскола между Иваном IV и Избранной радой (Адашевым и Сильвестром). Историки (А. А. Зимин, Б. Н. Флоря, А. И. Филюшкин) до сих пор спорят, было ли перемирие дипломатической ошибкой или же коалиция против усиления Москвы на Балтике сложилась бы в любом случае."
+            },
+            {
               "type": "chain",
               "title": "Как локальный конфликт превратился в общебалтийскую войну",
               "steps": [
@@ -9995,6 +9919,12 @@
                   "ref": "Филюшкин А. И. Ливонская война опаснейшего государя царя Иоанна Васильевича Грозного. СПб., 2015."
                 }
               ]
+            },
+            {
+              "type": "map",
+              "mapId": "map-livonian",
+              "title": "Театр Ливонской войны (1558–1583)",
+              "task": "Соотнесите ранние успехи России (Дерпт, Полоцк 1563 г.) и решающую оборону Пскова (1581–1582) от войск Стефана Батория."
             }
           ]
         }

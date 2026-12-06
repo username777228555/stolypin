@@ -12,6 +12,7 @@ export default defineModule({
     { path: '/project', tab: 'practice', component: () => import('./ProjectsPage.svelte') },
     { path: '/course/themes', tab: 'explore', component: () => import('./ThemesPage.svelte') },
     { path: '/course/themes/:id', tab: 'explore', component: () => import('./ThemeDetailPage.svelte') },
+    { path: '/course/exam/:period', tab: 'explore', immersive: true, component: () => import('./EpochExamPage.svelte') },
     { path: '/lesson/:id', tab: 'explore', component: () => import('./LessonPage.svelte') },
     { path: '/lesson/:id/dates', tab: 'explore', component: () => import('./DatesPage.svelte') },
   ],

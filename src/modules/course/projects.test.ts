@@ -53,6 +53,8 @@ describe('Historical Project (WSOSh 50-point methodology)', () => {
   it('parses single years and ranges cleanly', () => {
     assert.equal(parseDocumentYear('19 февраля 1861 года'), 1861);
     assert.deepEqual(extractYearSpan('1861–1864 гг.'), { primary: 1861, min: 1861, max: 1864 });
+    assert.deepEqual(extractYearSpan('Середина VI века («Война с готами», кн. III / VII)'), { primary: 550, min: 530, max: 570 });
+    assert.deepEqual(extractYearSpan('Конец XI — начало XII века'), { primary: 1103, min: 1075, max: 1130 });
     assert.equal(extractYearSpan('без даты'), undefined);
   });
 

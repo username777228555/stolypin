@@ -63,10 +63,15 @@
     box-shadow: var(--shadow-3);
   }
   :global([data-winter='gzhel']) .inner {
-    border-color: color-mix(in srgb, var(--winter-orn-1) 32%, var(--line));
+    border-color: color-mix(in srgb, var(--winter-orn-1) 36%, var(--line));
+    box-shadow: var(--shadow-3), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+  :global([data-theme='dark'][data-winter='gzhel']) .inner {
+    box-shadow: var(--shadow-3), inset 0 1px 0 rgba(164, 206, 255, 0.16);
   }
   :global([data-winter='khokhloma']) .inner {
-    border-color: color-mix(in srgb, var(--winter-orn-1) 42%, var(--line));
+    border-color: color-mix(in srgb, var(--winter-orn-1) 48%, var(--line));
+    box-shadow: var(--shadow-3), inset 0 1px 0 rgba(250, 224, 148, 0.24);
   }
   .pill {
     position: absolute;
@@ -78,6 +83,9 @@
     border-radius: 18px;
     background: var(--accent-soft);
     transition: transform 460ms var(--ease-spring);
+  }
+  :global([data-winter]) .pill {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent);
   }
   button {
     position: relative;

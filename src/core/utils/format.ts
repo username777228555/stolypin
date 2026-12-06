@@ -109,6 +109,9 @@ export const WORDS = {
   milestone: ['веха', 'вехи', 'вех'],
   task: ['задача', 'задачи', 'задач'],
   pitfall: ['ловушка', 'ловушки', 'ловушек'],
+  week: ['неделя', 'недели', 'недель'],
+  exam: ['зачёт', 'зачёта', 'зачётов'],
+  decision: ['развилка', 'развилки', 'развилок'],
 } satisfies Record<string, [string, string, string]>;
 
 /** Interval in days → short human label ("10 мин", "3 дн", "2 мес"). */

@@ -407,8 +407,69 @@ export const LessonBlockSchema = z.discriminatedUnion('type', [
     parts: z.array(z.strictObject({ part: Text, idea: Text, task: Text })).min(3).max(5),
     problem: Text,
   }),
+  /** Interactive institutional scheme «Было → Стало»: stages of a reform or state system with clickable nodes. */
+  z.strictObject({
+    type: z.literal('system'), at,
+    title: Text,
+    stages: z.array(z.strictObject({
+      label: Text,
+      period: OptText,
+      summary: Text,
+      nodes: z.array(z.strictObject({ title: Text, role: Text, weak: OptText })).min(2).max(6),
+    })).min(2).max(4),
+    note: OptText,
+  }),
+  /** «Два свидетеля»: two contrasting primary-source excerpts on the same event to train source criticism. */
+  z.strictObject({
+    type: z.literal('source-compare'), at,
+    title: Text,
+    question: Text,
+    sources: z.array(z.strictObject({
+      label: Text,
+      author: OptText,
+      date: OptText,
+      excerpt: Text,
+    })).length(2),
+    facts: Text,
+    bias: Text,
+  }),
+  /** Explicit interactive essay-argument constructor with olympiad trap distractors. */
+  z.strictObject({
+    type: z.literal('essay-builder'), at,
+    task: Text,
+    thesis: Text,
+    steps: z.array(z.strictObject({
+      role: z.enum(['fact', 'analysis', 'view', 'conclusion']),
+      text: Text,
+    })).min(3).max(5),
+    traps: z.array(z.strictObject({ text: Text, why: Text })).min(1).max(3),
+    conclusion: Text,
+  }),
+  /** Embedded interactive historical map (`MapCanvas`) with click-to-inspect pins and a quick inline locate drill. */
+  z.strictObject({
+    type: z.literal('map'), at,
+    mapId: Id,
+    title: OptText,
+    task: OptText,
+  }),
+  /** Offline historical dilemma («Развилка до спойлера»): student picks a course of action before seeing how it unfolded. */
+  z.strictObject({
+    type: z.literal('decision'), at,
+    title: OptText,
+    role: OptText,
+    setup: Text,
+    options: z.array(z.strictObject({
+      label: Text,
+      consequence: Text,
+      historical: z.boolean().optional(),
+    })).min(2).max(4),
+    truth: Text,
+  }),
 ]);
 export type LessonBlock = z.infer<typeof LessonBlockSchema>;
+
+export const COURSE_TRACKS = ['core', 'culture', 'special'] as const;
+export type CourseTrack = (typeof COURSE_TRACKS)[number];
 
 /**
  * A lesson of the «Курс»: one topic told as a coherent text, with retrieval checks between its parts
@@ -419,6 +480,8 @@ export const LessonSchema = z.strictObject({
   id: prefixed('lesson'),
   title: Text,
   period: Id,
+  /** Course branch: core (main political/institutional/economic/military history), culture (art/music/literature/science), special (auxiliary disciplines, awards, cities, dates). */
+  track: z.enum(COURSE_TRACKS).optional(),
   /** Position in the period's course, from 1. */
   order: z.number().int().min(1),
   minutes: z.number().int().min(1).max(40).optional(),
@@ -444,6 +507,10 @@ export const LessonSchema = z.strictObject({
   views: z.array(z.strictObject({ who: Text, person: Id.optional(), view: Text })).max(5).optional(),
   /** Works to name in an essay on the topic: author, title, year, what it gives. */
   literature: z.array(z.strictObject({ who: Text, work: Text, year: z.number().int().optional(), note: OptText })).max(10).optional(),
+  /** Specific monograph chapters recommended for deeper reading (linked to Library). */
+  reading: z.array(z.strictObject({ who: Text, work: Text, chapters: OptText, why: Text })).max(6).optional(),
+  /** Historical map IDs from `modules/maps/atlas` directly attached to this lesson. */
+  maps: z.array(Id).max(6).optional(),
   summary: z.array(Text).min(3).max(8),
   /**
    * What a good recall of the lesson contains — the checklist after the student writes the lesson down from memory.

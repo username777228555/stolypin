@@ -47,7 +47,6 @@
       ],
       "image": "images/events/e-golod-1601-1603.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1682",
         "about": "Иллюстрация к событию «Голод 1601–1603 годов»",
         "license": "CC0",
@@ -116,7 +115,6 @@
       ],
       "image": "images/events/e-votsarenie-vasiliya-shuyskogo.webp",
       "imageInfo": {
-        "date": "27 октября 2005 (в соответствии с…",
         "about": "Иллюстрация к событию «Воцарение Василия Шуйского»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Vasily_IV.jpg"
@@ -221,7 +219,6 @@
       ],
       "image": "images/events/e-vyborgskiy-dogovor.webp",
       "imageInfo": {
-        "date": "4 мая 2008 (дата первоначальной…",
         "about": "Иллюстрация к событию «Выборгский договор со Швецией»",
         "license": "CC BY-SA 1.0",
         "source": "https://commons.wikimedia.org/wiki/File:Vyborgroundtower.jpg"
@@ -245,7 +242,6 @@
       "imageInfo": {
         "title": "Восточная Европа в 1600-1648 гг",
         "author": "Николаев В.В",
-        "date": "2006",
         "about": "Восточная Европа в 1600-1648 гг",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D1%81%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%95%D0%B2%D1%80%D0%BE%D0%BF%D0%B0_%D0%B2_1600-1648_%D0%B3%D0%B3.gif"
@@ -294,7 +290,6 @@
       "details": "Битва при Клушине (польск. Bitwa pod Kłuszynem) — первое сражение русско-польской войны 1609—1618 годов, произошедшее 24 июня (4 июля) 1610 года между русско-шведскими войсками Д. Шуйского и Якоба Делагарди, с одной стороны, и войсками Речи Посполитой под командованием Станислава Жолкевского, с другой. Учитывая соединения, не принимавшие участия в битве (стояли в резерве или опоздали), общая численность коронных войск составила 12 400 человек, против 48 000 русских и шведских.",
       "place": "Клушино",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Иллюстрация к событию «Клушинская битва»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:POL_K%C5%82uszyn_1610.jpg"
@@ -321,7 +316,6 @@
       "details": "Бояре выбрали осадное решение: вместо избрания нового царя присягнули польскому королевичу Владиславу при условии принятия православия. Реальная власть в Москве перешла к польскому коменданту Гонсевскому, а страна распалась на враждующие земли.",
       "image": "images/events/e-semiboyarshchina.webp",
       "imageInfo": {
-        "date": "2019",
         "about": "Иллюстрация к событию «Семибоярщина»",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:W%C5%82adys%C5%82aw_IV_jako_car_Rosji_kopiejka.jpg"
@@ -420,8 +414,7 @@
         "p-pozharskiy"
       ],
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "about": "Заседание Земского Собора 1613 года. миниатюра из рукописи «Избрание на царство М.Ф. Романова» 1673 года Провозглашение Авраамием Палициным, келарем Троице-Сергиева монастыря, решения земского собора об избрании на царство Михаила…",
+        "about": "Заседание Земского Собора 1613 года. миниатюра из рукописи «Избрание на царство М.Ф.",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Election_of_Michael_I_of_Russia_05.jpg"
       },
@@ -444,7 +437,7 @@
       "place": "Столбово",
       "image": "images/events/e-stolbovskiy-mir.webp",
       "imageInfo": {
-        "author": "Замысловский, Егор Егорович (1841-1896)",
+        "author": "Замысловский, Егор Егорович",
         "date": "1869",
         "about": "Иллюстрация к событию «Столбовский мир со Швецией»",
         "license": "Общественное достояние",
@@ -477,7 +470,6 @@
       ],
       "image": "images/events/e-deulinskoe-peremirie.webp",
       "imageInfo": {
-        "date": "2011",
         "about": "Иллюстрация к событию «Деулинское перемирие»",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Truce_of_Deulino_1618-1619.PNG"
@@ -500,7 +492,6 @@
       "summary": "Попытка России вернуть Смоленск: армия Шеина осадила город, но была окружена армией короля Владислава и капитулировала. Неудача ускорила создание полков «нового строя». Смоленская война или Русско-польская война 1632—1634 годов — война между Русским царством и Речью Посполитой, связанная со стремлением России вернуть Смоленск и прилежащие территории, вошедшие в состав Речи Посполитой по результатам войны 1609—1618 годов.",
       "details": "Смоленская война или Русско-польская война 1632—1634 годов — война между Русским царством и Речью Посполитой, связанная со стремлением России вернуть Смоленск и прилежащие территории, вошедшие в состав Речи Посполитой по результатам войны 1609—1618 годов. Война велась за воз­врат Смо­лен­ских и Чер­ни­го­во-Се­вер­ских зе­мель, обеспечение выхода к Балтийскому и Чёрному морям, а также достижение безопасности южных границ от набегов крымского хана.",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Иллюстрация к событию «Смоленская война»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Shturm_Smolenska_1633.JPG"
@@ -524,7 +515,6 @@
       "place": "Поляновка",
       "image": "images/events/e-polyanovskiy-mir.webp",
       "imageInfo": {
-        "date": "2013",
         "about": "Карта Речи Посполитой (1635 год)",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Polish-Lithuanian-Commonwealth-1635-ru.png"
@@ -598,7 +588,7 @@
       ],
       "imageInfo": {
         "date": "1649",
-        "about": "ru:Соборное Уложение 1649 года, второе старопечатное издание, л. 66",
+        "about": "Соборное Уложение 1649 года, второе старопечатное издание, л. 66",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Sobornoe_Ulozhenie.jpg"
       },
@@ -673,7 +663,7 @@
       ],
       "image": "images/events/e-voyna-s-rechyu-pospolitoy-1654.webp",
       "imageInfo": {
-        "about": "Монтаж зображень, що стосуються війни Московії з Річчю Посполитою 1654—1667 років. За годинниковою стрілкою зверху: Облога Ляховичів московськими військами у 1660 році. Бій Богуна з Чарнецьким. Виїзд царя Олексія Михайловича на огляд…",
+        "about": "События Русско-польской войны 1654–1667 годов",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:War_between_Muscovy_and_the_Polish-Lithuanian_Commonwealth_of_1654-1667_Montage.png"
       },
@@ -701,7 +691,6 @@
       "image": "images/events/e-andrusovskoe-peremirie.webp",
       "imageInfo": {
         "title": "Камень Андрусово",
-        "date": "2010",
         "about": "Памятник, установленный в честь Андрусовского перемирия",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%BC%D0%B5%D0%BD%D1%8C_%D0%90%D0%BD%D0%B4%D1%80%D1%83%D1%81%D0%BE%D0%B2%D0%BE.jpg"
@@ -821,7 +810,6 @@
         "p-stepan-razin"
       ],
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1681",
         "about": "Иллюстрация к событию «Восстание Степана Разина»",
         "license": "Общественное достояние",
@@ -851,7 +839,6 @@
       ],
       "imageInfo": {
         "title": "300-летие - 1",
-        "author": "Неизвестный автор",
         "date": "1913",
         "about": "Кадр из фильма \"300-летие царствования дома Романовых\" (1913)",
         "license": "Общественное достояние",
@@ -880,7 +867,6 @@
         "p-sofya-alekseevna"
       ],
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Восстание стрельцов из коллекции Государственного исторического музея",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Moscow_Uprising_of_1682_(engraving).jpg"
@@ -909,7 +895,6 @@
       ],
       "image": "images/events/e-vechnyy-mir.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1686",
         "about": "Иллюстрация к событию ««Вечный мир» с Польшей»",
         "license": "Общественное достояние",
@@ -938,7 +923,7 @@
       "image": "images/events/e-krymskie-pokhody-golitsyna.webp",
       "imageInfo": {
         "title": "Крымские походы Голицына",
-        "author": "Устрялов Николай Герасимович (1805–1870)",
+        "author": "Устрялов Николай Герасимович",
         "date": "1858",
         "about": "Иллюстрация к событию «Крымские походы Голицына»",
         "license": "Общественное достояние",
@@ -1119,7 +1104,6 @@
       "wiki": "Азовское сидение",
       "image": "images/events/e-azovskoe-sidenie.webp",
       "imageInfo": {
-        "date": "Снято: 6 июня 2009",
         "about": "Памятник казакам, погибшим в Азовском Сидении, в Азове",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:AzovSeatingMemorial.jpg"
@@ -1287,8 +1271,7 @@
       "details": "Стрельцы, поддержавшие Хованского, требовали привилегий и выплат; многие из них сочувствовали старообрядцам. Летом 1682 года в Грановитой палате состоялся спор о вере старообрядцев с патриархом Иоакимом, после которого их вождь Никита Пустосвят был казнён. Софья вывела двор из Москвы и призвала дворянское ополчение. 17 сентября 1682 года Хованский с сыном Андреем были обезглавлены в Воздвиженском, и стрельцы подчинились. После этого Стрелецкий приказ возглавил Фёдор Шакловитый.",
       "image": "images/events/e-khovanshchina.webp",
       "imageInfo": {
-        "date": "21 ноября 2007 (дата первоначальной…",
-        "about": "ru:Шаляпин, Фёдор Иванович (1873-1938) в роли Досифея, опера \"Хованщина\" М. П. Мусоргского, Большой театр, Москва, 1912",
+        "about": "Шаляпин, Фёдор Иванович (1873-1938) в роли Досифея, опера \"Хованщина\" М. П. Мусоргского, Большой театр, Москва, 1912",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Chaliapin_F._(%D0%A8%D0%B0%D0%BB%D1%8F%D0%BF%D0%B8%D0%BD_%D0%A4._%D0%98.)_1912_as_Dosifei.jpg"
       },
@@ -1333,7 +1316,6 @@
       "details": "Падению Софьи способствовали неудачные Крымские походы Голицына и взросление Петра, которого в 1689 году женили. В ночь с 7 на 8 августа Пётр из Преображенского уехал в Троице-Сергиев монастырь, куда стали стекаться его сторонники и часть стрельцов. Начальник Стрелецкого приказа Фёдор Шакловитый был арестован и казнён, Василий Голицын лишён боярства и сослан. Софью отправили в Новодевичий монастырь. Фактически власть оказалась у Нарышкиных, а самостоятельно Пётр стал править только после смерти матери в 1694 году.",
       "image": "images/events/e-sverzhenie-sofi-1689.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Царевна Софья",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Sophia_Alekseyevna_of_Russia.jpg"
@@ -1406,7 +1388,6 @@
       "wiki": "Осада Тулы (1607)",
       "image": "images/events/e-osada-tuly-1607.webp",
       "imageInfo": {
-        "date": "2019",
         "about": "Ивановские ворота и башня Кремля в Туле",
         "license": "FAL",
         "source": "https://commons.wikimedia.org/wiki/File:Tula_asv2019-09_img11_Kremlin_Ivanovskiye_Gate.jpg"
@@ -1472,7 +1453,6 @@
       "image": "images/events/e-osada-pskova-1615.webp",
       "imageInfo": {
         "title": "Псков Кремль Вид с реки сбоку Власьевская башня",
-        "date": "2015",
         "about": "башня Власьевская: Кремль, Псков, Псковская область",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D1%81%D0%BA%D0%BE%D0%B2_%D0%9A%D1%80%D0%B5%D0%BC%D0%BB%D1%8C_%D0%92%D0%B8%D0%B4_%D1%81_%D1%80%D0%B5%D0%BA%D0%B8_%D1%81%D0%B1%D0%BE%D0%BA%D1%83_%D0%92%D0%BB%D0%B0%D1%81%D1%8C%D0%B5%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D0%B1%D0%B0%D1%88%D0%BD%D1%8F.jpg"
@@ -1625,10 +1605,9 @@
       "wiki": "Чигиринские походы",
       "image": "images/events/e-chigirinskie-pokhody.webp",
       "imageInfo": {
-        "title": "Чигирин. Облога міста турками",
-        "author": "Неизвестный автор",
+        "title": "Осада Чигирина османскими войсками",
         "date": "1678",
-        "about": "Рисунок фрагменту гравюри. Богданова гора - праворуч",
+        "about": "Фрагмент гравюры XVII века",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%A7%D0%B8%D0%B3%D0%B8%D1%80%D0%B8%D0%BD._%D0%9E%D0%B1%D0%BB%D0%BE%D0%B3%D0%B0_%D0%BC%D1%96%D1%81%D1%82%D0%B0_%D1%82%D1%83%D1%80%D0%BA%D0%B0%D0%BC%D0%B8.png"
       }
@@ -1746,7 +1725,6 @@
       "details": "Шереметев шёл на Львов в расчёте на помощь казаков, но Юрий Хмельницкий заключил договор с поляками. Окружённые русские несколько недель оборонялись в таборе и сдались; Шереметев провёл в крымском плену более двадцати лет. Поражение надолго подорвало позиции России на Правобережной Украине и предопределило условия Андрусовского перемирия.",
       "image": "images/events/e-bitva-pod-chudnovom-1660.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Осада лагеря Шереметева и Цецюры польскими войсками в 1660 году",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Chudhov_1660.JPG"
@@ -1785,7 +1763,6 @@
       "image": "images/events/e-osnovanie-okhotska-1647.webp",
       "imageInfo": {
         "author": "Романвер",
-        "date": "2017",
         "about": "Центральная площадь Охотска",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Lenin_in_Okhotsk.jpg"
@@ -1832,7 +1809,6 @@
       "image": "images/events/e-osnovanie-nerchinska.webp",
       "imageInfo": {
         "title": "Бутинский дворец",
-        "date": "2020",
         "about": "Городская усадьба М.Д. Бутина: Советская улица, 83 / улица Достовалова, 7 / улица Погодаева, 60, Нерчинск, Нерчинский район, Забайкальский край",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%91%D1%83%D1%82%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%B4%D0%B2%D0%BE%D1%80%D0%B5%D1%86.jpg"
@@ -1880,7 +1856,6 @@
       "image": "images/persons/p-boris-godunov.webp",
       "imageInfo": {
         "author": "неизвестен",
-        "about": "Изображение: Борис Годунов",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Boris_Godunov.jpg"
       },
@@ -1924,7 +1899,6 @@
         "Царствовал меньше года и погиб 17 мая 1606 года в ходе заговора знати."
       ],
       "imageInfo": {
-        "about": "Изображение: Лжедмитрий I",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Dmitry_Pretender_of_the_Emperor_of_Russia.jpg"
       },
@@ -1968,8 +1942,6 @@
         "Умер в польском плену в 1612 году."
       ],
       "imageInfo": {
-        "date": "27 октября 2005 (в соответствии с…",
-        "about": "Изображение: Василий Шуйский",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Vasily_IV.jpg"
       },
@@ -2000,9 +1972,7 @@
       ],
       "image": "images/persons/p-bolotnikov.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1938",
-        "about": "Изображение: Иван Болотников",
         "license": "CC BY 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Ivan_Bolotnikov_near_Troitsky.jpg"
       },
@@ -2082,7 +2052,6 @@
       "imageInfo": {
         "title": "Патриарх Гермоген",
         "author": "Царский титулярник",
-        "about": "Изображение: Гермоген",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D1%82%D1%80%D0%B8%D0%B0%D1%80%D1%85_%D0%93%D0%B5%D1%80%D0%BC%D0%BE%D0%B3%D0%B5%D0%BD.png"
       },
@@ -2117,7 +2086,6 @@
       "imageInfo": {
         "author": "Гравер Г. А. Афанасьев",
         "date": "1821",
-        "about": "Изображение: Кузьма Минин",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Kuzma_Minin_engraving.png"
       },
@@ -2164,7 +2132,6 @@
       "imageInfo": {
         "author": "Автор портрета неизвестен, гравер: Г. А. Афанасьев",
         "date": "1821",
-        "about": "Изображение: Дмитрий Пожарский",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Boyarin_Dmitry_Mikhailovich_Pozharsky.png"
       },
@@ -2251,7 +2218,6 @@
       ],
       "imageInfo": {
         "date": "1672",
-        "about": "Изображение: Филарет",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Philaret_titularnik.jpg"
       },
@@ -2293,7 +2259,6 @@
         "Современники называли его «тихим» за мягкость нрава."
       ],
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Неизвестный русский художник второй половины 17 века. Школа Оружейной палаты. Портрет царя Алексея Михайловича. Конец 1670 - начало 1680 годов",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Alexis_I_of_Russia_(1670-1680s,_GIM).jpg"
@@ -2336,9 +2301,8 @@
       ],
       "image": "images/persons/p-patriarkh-nikon.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "около 1660-1665",
-        "about": "ПАТРИАРХ НИКОН С БРАТИЕЙ ВОСКРЕСЕНСКОГО НОВОИЕРУСАЛИМСКОГО МОНАСТЫРЯ 1660–1665 годы Холст; масло Происходит из Воскресенского Новоиерусалимского монастыря Реставрирована: в 1854 году Н.И. Подключниковым; с 1952 по 1970 год в ГЦХРМ (ГЦХНРМ…",
+        "about": "ПАТРИАРХ НИКОН С БРАТИЕЙ ВОСКРЕСЕНСКОГО НОВОИЕРУСАЛИМСКОГО МОНАСТЫРЯ 1660–1665 годы Холст; масло Происходит из Воскресенского Новоиерусалимского монастыря Реставрирована: в 1854 году Н.И.",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Patriarch_Nikon.jpg"
       },
@@ -2373,8 +2337,6 @@
         "Пятнадцать лет провёл в земляной тюрьме в Пустозёрске и был сожжён."
       ],
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "about": "Изображение: Аввакум",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Protopop_Avvakym.jpg"
       },
@@ -2409,7 +2371,6 @@
       "imageInfo": {
         "author": "Василий Иванович Суриков",
         "date": "1887",
-        "about": "Изображение: Феодосия Морозова",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Boyaryna_Morozova_by_V.Surikov_(1884-1887,_Tretyakov_gallery)_detail_01.jpg"
       },
@@ -2448,8 +2409,6 @@
         "На раде 1654 года присягнул русскому царю вместе с запорожским войском."
       ],
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "about": "Изображение: Богдан Хмельницкий",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Bohdan_Khmelnytsky.jpg"
       },
@@ -2484,7 +2443,6 @@
         "После измены домовых казаков был выдан властям и казнён на Красной площади."
       ],
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Степан Разин. Английская гравюра",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Razin.jpg"
@@ -2550,7 +2508,6 @@
         "Его имя носит мыс на стыке двух океанов у пролива между Азией и Америкой."
       ],
       "imageInfo": {
-        "about": "Изображение: Семён Дежнёв",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:RU060_09.jpg"
       },
@@ -2584,7 +2541,6 @@
       "imageInfo": {
         "title": "Ерофей Хабаров",
         "date": "2011",
-        "about": "Изображение: Ерофей Хабаров",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%95%D1%80%D0%BE%D1%84%D0%B5%D0%B9_%D0%A5%D0%B0%D0%B1%D0%B0%D1%80%D0%BE%D0%B2.jpg"
       },
@@ -2662,7 +2618,6 @@
       ],
       "imageInfo": {
         "author": "Неизвестен",
-        "about": "Изображение: Фёдор Алексеевич",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Feodor_III_-_parsuna_near_1680.jpg"
       },
@@ -2702,7 +2657,6 @@
         "Проиграла борьбу младшему брату в 1689 году и была пострижена в монастырь."
       ],
       "imageInfo": {
-        "author": "Неизвестный автор",
         "about": "Портрет самодержицы Софьи Алексеевны",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82_%D1%81%D0%B0%D0%BC%D0%BE%D0%B4%D0%B5%D1%80%D0%B6%D0%B8%D1%86%D1%8B_%D0%A1%D0%BE%D1%84%D1%8C%D0%B8_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B5%D0%B2%D0%BD%D1%8B_(cropped).jpg"
@@ -2734,8 +2688,6 @@
         "После падения покровительницы отправлен в дальний сибирский город."
       ],
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "about": "Изображение: Василий Голицын",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Golytsin_GIM.jpg"
       },
@@ -2766,7 +2718,6 @@
       "image": "images/persons/p-simon-ushakov.webp",
       "imageInfo": {
         "date": "2008",
-        "about": "Изображение: Симон Ушаков",
         "license": "CC BY 2.0",
         "source": "https://commons.wikimedia.org/wiki/File:Simon_Ushakov_3.jpg"
       },
@@ -2795,7 +2746,6 @@
       ],
       "imageInfo": {
         "date": "1851",
-        "about": "Изображение: Иван Сусанин",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Ivan_Susanin.jpg"
       },
@@ -2825,8 +2775,6 @@
         "Умер весной 1610 года после княжеского пира — молва обвиняла завистников."
       ],
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "about": "Изображение: Скопин-Шуйский",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Mikhail_Vasilievich_Skopin-Shuisky.jpg"
       },
@@ -2872,9 +2820,7 @@
       "wiki": "Мстиславский, Фёдор Иванович",
       "image": "images/persons/p-fedor-ivanovich-mstislavskiy.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1673",
-        "about": "Изображение: Фёдор Мстиславский",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Fyodor_Ivanovich_Mstislavsky_showers_Tsar_Michael_with_money_at_the_coronation,_Nikifor_Vasilyevich_Trakhaniotov_holds_a_tray_of_money_2.0.png"
       }
@@ -2928,7 +2874,6 @@
       "wiki": "Заруцкий, Иван Мартынович",
       "image": "images/persons/p-zarutskiy.webp",
       "imageInfo": {
-        "about": "Изображение: Иван Заруцкий",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Astrakhan_Russia-v2-p168.jpg"
       }
@@ -3016,9 +2961,7 @@
       "wiki": "Матвеев, Артамон Сергеевич",
       "image": "images/persons/p-matveev.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1700",
-        "about": "Изображение: Артамон Матвеев",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Matveyev_Artamon_portrait.jpg"
       }
@@ -3048,9 +2991,7 @@
       "wiki": "Хованский, Иван Андреевич",
       "image": "images/persons/p-khovanskiy.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1670",
-        "about": "Изображение: Иван Хованский",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Prince_Ivan_Andreevich_Khovansky.jpg"
       }
@@ -3080,8 +3021,6 @@
       "wiki": "Мнишек, Марина",
       "image": "images/persons/p-marina-mnishek.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "about": "Изображение: Марина Мнишек",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Round_Portrait_of_Marina_Mnishek.jpg"
       }
@@ -3115,7 +3054,6 @@
       "imageInfo": {
         "author": "Михаил Микешин, Иван Шредер, архитектор Виктор Гартман",
         "date": "1862",
-        "about": "Изображение: Авраамий Палицын",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Abraham_Palitsyn.jpg"
       }
@@ -3144,7 +3082,6 @@
       "image": "images/persons/p-poyarkov.webp",
       "imageInfo": {
         "author": "Банк России",
-        "about": "Изображение: Василий Поярков",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:RR5216-0032R_%D0%9E%D1%81%D0%B2%D0%BE%D0%B5%D0%BD%D0%B8%D0%B5_%D0%B8_%D0%B8%D1%81%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D0%B1%D0%B8%D1%80%D0%B8,_XVI-XVII_%D0%B2%D0%B2..gif"
       }
@@ -3178,7 +3115,6 @@
       "image": "images/persons/p-epifaniy-slavinetskiy.webp",
       "imageInfo": {
         "author": "Кившенко, Алексей Данилович",
-        "about": "Изображение: Епифаний Славинецкий",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Patriarch_Nikon_Revising_Service-Books.jpg"
       }
@@ -3241,8 +3177,6 @@
       "wiki": "Иоаким (патриарх Московский)",
       "image": "images/persons/p-ioakim.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "about": "Изображение: Патриарх Иоаким",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Icon_02044_Patriarh_Ioakim_Moskovskij_1620-1690._Neizv._hud._XVII_v._Rossiya.jpg"
       }
@@ -3330,7 +3264,6 @@
       "wiki": "Владислав IV",
       "image": "images/persons/p-vladislav-iv.webp",
       "imageInfo": {
-        "about": "Изображение: Королевич Владислав",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Campana_Ladislaus_IV_Vasa_in_a_cuirass.jpg"
       }
@@ -3359,8 +3292,6 @@
       "wiki": "Жолкевский, Станислав",
       "image": "images/persons/p-zholkevskiy.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "about": "Изображение: Станислав Жолкевский",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Stanis%C5%82aw_%C5%BB%C3%B3%C5%82kiewski_11.PNG"
       }
@@ -3391,7 +3322,6 @@
       "image": "images/persons/p-shein.webp",
       "imageInfo": {
         "author": "Описание «в лицах» свадьбы царя Михаила Федоровича с Евдокией Лукьяновной Стрешневой. 29…",
-        "about": "Изображение: Михаил Шеин",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Mikhail_Borisovich_Shein,_Prince_Daniil_Gagarin,_Prince_Roman_Pozharsky_to_Marfa_Ivanovna_Romanova_with_royal_gifts.jpg"
       }
@@ -3455,7 +3385,6 @@
       "image": "images/persons/p-vygovskiy.webp",
       "imageInfo": {
         "author": "Васько Гаврило Андреевич / Автор оригинала — Самуил Васильевич Величко",
-        "about": "Изображение: Иван Выговский",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Ivan_Vyhovsky_(Portrait,_19th_century,_before_restoration).png"
       }
@@ -3487,7 +3416,6 @@
       "imageInfo": {
         "author": "Неизвестен",
         "date": "1680-е",
-        "about": "Изображение: Фёдор Шакловитый",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Fyodor_Leontyevich_Shaklovity_as_Fyodor_Stratilat.jpg"
       }
@@ -3593,7 +3521,6 @@
       "wiki": "Наталья Кирилловна",
       "image": "images/persons/p-natalya-naryshkina.webp",
       "imageInfo": {
-        "about": "Изображение: Наталья Нарышкина",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Natalia_Naryshkina_by_anonymous_(17-18_c.,_Yaroslavl_museum).jpg"
       }
@@ -3703,9 +3630,7 @@
       "wiki": "Виниус, Андрей Денисович",
       "image": "images/persons/p-vinius.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "Неизвестная дата",
-        "about": "Портрет Андрія Д. Вініуса",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Andries_Winius.JPG"
       }
@@ -3783,7 +3708,6 @@
       "image": "images/culture/c-teremnoy-dvorets.webp",
       "imageInfo": {
         "date": "2003",
-        "about": "Изображение: Теремной дворец Московского Кремля",
         "license": "CC BY 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Moscou-Kremlin-%D0%A2%D0%B5%D1%80%D0%B5%D0%BC%D0%BD%D0%BE%D0%B9_%D0%B4%D0%B2%D0%BE%D1%80%D0%B5%D1%86.jpg"
       },
@@ -3822,7 +3746,6 @@
       "imageInfo": {
         "author": "Михаил Микешин, Иван Шредер, архитектор Виктор Гартман",
         "date": "1862",
-        "about": "Изображение: «Сказание» Авраамия Палицына",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Abraham_Palitsyn.jpg"
       },
@@ -3888,8 +3811,6 @@
       "importance": 2,
       "image": "images/culture/c-grammatika-smotritskogo.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "about": "Изображение: «Грамматика» Мелетия Смотрицкого",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Meletij_Smotrickij.jpeg"
       },
@@ -3913,8 +3834,6 @@
       "image": "images/culture/c-sinopsis-gizelya.webp",
       "imageInfo": {
         "title": "Иннокентий (Гизель)",
-        "author": "Неизвестный автор",
-        "about": "Изображение: «Синопсис» Иннокентия Гизеля",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%98%D0%BD%D0%BD%D0%BE%D0%BA%D0%B5%D0%BD%D1%82%D0%B8%D0%B9_(%D0%93%D0%B8%D0%B7%D0%B5%D0%BB%D1%8C).jpg"
       },
@@ -3943,7 +3862,7 @@
       "imageInfo": {
         "author": "Ушаков, Симон Фёдорович",
         "date": "1658",
-        "about": "Икона Симона Ушакова \"Спас Нерукотворный\" происходит из церкви Троицы в Никитниках в Москве (построена и расписана в 1628–1653 годах). В нижней части иконы, под платом, сохранилась надпись: \"Писал государев иконописец в лето [7166(1658)]…",
+        "about": "Икона Симона Ушакова \"Спас Нерукотворный\" происходит из церкви Троицы в Никитниках в Москве (построена и расписана в 1628–1653 годах).",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Simon_Ushakov_-_%D0%A1%D0%BF%D0%B0%D1%81_%D0%9D%D0%B5%D1%80%D1%83%D0%BA%D0%BE%D1%82%D0%B2%D0%BE%D1%80%D0%BD%D1%8B%D0%B9_-_Google_Art_Project.jpg"
       },
@@ -4001,8 +3920,6 @@
       "importance": 3,
       "image": "images/culture/c-slavyano-greko-latinskaya-akademiya.webp",
       "imageInfo": {
-        "date": "2014",
-        "about": "Изображение: Славяно-греко-латинская академия",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Moscow_Nikolskaya7-9str3_F10.jpg"
       },
@@ -4144,8 +4061,6 @@
       "image": "images/culture/c-kniga-bolshomu-chertezhu.webp",
       "imageInfo": {
         "title": "Книга Большому Чертежу",
-        "date": "2012",
-        "about": "Изображение: «Книга Большому чертежу»",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BD%D0%B8%D0%B3%D0%B0_%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%BE%D0%BC%D1%83_%D0%A7%D0%B5%D1%80%D1%82%D0%B5%D0%B6%D1%83.png"
       }
@@ -4316,7 +4231,6 @@
       "imageInfo": {
         "author": "Симеон Полоцкий",
         "date": "1680",
-        "about": "Изображение: «Псалтирь рифмотворная»",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:IL3-009.jpg"
       }
@@ -8475,6 +8389,12 @@
                   "«Пятая деньга», регулярное жалованье, разгром Ходкевича и освобождение Москвы"
                 ]
               ]
+            },
+            {
+              "type": "map",
+              "mapId": "map-smuta",
+              "title": "Маршрут Второго ополчения и очаги Смуты (1604–1613)",
+              "task": "Проследите путь Второго ополчения К. Минина и Д. Пожарского из Нижнего Новгорода через Ярославль («Совет всея земли») к Москве."
             }
           ],
           "check": [

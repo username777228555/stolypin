@@ -191,7 +191,7 @@
     transition: transform var(--dur-1), background-color var(--dur-2), border-color var(--dur-2);
   }
   .opt:active:not(:disabled) { transform: scale(0.98); }
-  .n { width: 26px; height: 26px; flex: 0 0 auto; border-radius: 8px; display: grid; place-items: center; background: var(--surface-3); font-size: var(--text-xs); font-weight: 700; color: var(--ink-3); }
+  .n { width: 26px; height: 26px; flex: 0 0 auto; border-radius: 8px; display: inline-grid; place-items: center; padding: 0; line-height: 1; letter-spacing: 0; text-indent: 0; text-align: center; background: var(--surface-3); font-family: var(--font-ui); font-size: var(--text-xs); font-weight: 700; font-variant-numeric: lining-nums proportional-nums; color: var(--ink-3); }
   .right { border-color: var(--success); background: var(--success-soft); }
   .wrong { border-color: var(--danger); background: var(--danger-soft); animation: shake 400ms; }
   .reveal { padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--success-soft); }

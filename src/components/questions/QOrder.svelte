@@ -60,7 +60,7 @@
     {@const ok = revealed && q.items[i] === item}
     <li class="item" class:dragging={dragIndex === i} class:right={ok} class:wrong={revealed && !ok} animate:flip={{ duration: 220 }}>
       <span class="handle" onpointerdown={(e) => down(e, i)} role="presentation"><GripVertical size={18} /></span>
-      <span class="pos num">{i + 1}</span>
+      <span class="pos num"><span class="cn-t">{i + 1}</span></span>
       <span class="txt">{item}{#if revealed && !ok}<small>на месте {q.items.indexOf(item) + 1}</small>{/if}</span>
       {#if !revealed}
         <span class="arrows">
@@ -81,7 +81,7 @@
   .item { display: flex; align-items: center; gap: var(--sp-2); padding: 10px 10px 10px 6px; border: 1.5px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); box-shadow: var(--shadow-1); user-select: none; }
   .dragging { border-color: var(--accent); box-shadow: var(--shadow-3); transform: scale(1.02); z-index: 2; }
   .handle { color: var(--ink-3); cursor: grab; padding: 8px 4px; touch-action: none; display: grid; }
-  .pos { width: 26px; height: 26px; flex: 0 0 auto; border-radius: 8px; display: grid; place-items: center; background: var(--surface-3); font-weight: 700; font-size: var(--text-sm); }
+  .pos { width: 26px; height: 26px; flex: 0 0 auto; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; padding: 0; line-height: 1; letter-spacing: 0; text-indent: 0; text-align: center; background: var(--surface-3); font-family: var(--font-ui); font-weight: 700; font-size: 12px; font-variant-numeric: lining-nums proportional-nums; font-feature-settings: normal; contain: layout paint; }
   .txt { flex: 1; font-size: var(--text-md); line-height: 1.3; display: flex; flex-direction: column; }
   .txt small { font-size: var(--text-xs); color: var(--danger); }
   .arrows { display: flex; flex-direction: column; }

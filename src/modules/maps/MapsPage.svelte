@@ -29,6 +29,7 @@
     ChevronRight,
     ChevronDown,
     SlidersHorizontal,
+    BookOpen,
   } from '@lucide/svelte';
   import IconButton from '$lib/design/components/IconButton.svelte';
   import Card from '$lib/design/components/Card.svelte';
@@ -44,6 +45,8 @@
   import { haptic } from '$lib/core/platform';
   import { router } from '$lib/core/router.svelte';
   import { openSheet } from '$lib/core/ui.svelte';
+  import { pluralN, WORDS } from '$lib/core/utils/format';
+  import { mapsForLesson } from '$lib/modules/course/lesson-links';
   import MapCanvas from './MapCanvas.svelte';
   import AttributionPanel from './AttributionPanel.svelte';
   import {
@@ -78,19 +81,27 @@
   let catalogOpen = $state(false);
   let drillFiltersOpen = $state(false);
 
+  const lessonParam = $derived(router.query.get('lesson') || null);
+  let lessonFilterCleared = $state(false);
+  const activeLesson = $derived(
+    lessonParam && !lessonFilterCleared ? kb.lessons.find((l) => l.id === lessonParam) : undefined,
+  );
+  const lessonMaps = $derived(activeLesson ? mapsForLesson(activeLesson, HISTORICAL_MAPS) : null);
+  const baseMaps = $derived(lessonMaps && lessonMaps.length > 0 ? lessonMaps : HISTORICAL_MAPS);
+
   const visibleMaps = $derived(
-    filterMaps(HISTORICAL_MAPS, { period: periodFilter, scope: scopeFilter, query: searchQuery }),
+    filterMaps(baseMaps, { period: periodFilter, scope: scopeFilter, query: searchQuery }),
   );
   const periodScopedMaps = $derived(
-    filterMaps(HISTORICAL_MAPS, { period: periodFilter, query: searchQuery }),
+    filterMaps(baseMaps, { period: periodFilter, query: searchQuery }),
   );
   const campaignCount = $derived(periodScopedMaps.filter((m) => mapScope(m) === 'campaign').length);
   const battleCount = $derived(periodScopedMaps.filter((m) => mapScope(m) === 'battle').length);
   const periodsWithMaps = $derived(
-    kb.periods.filter((p) => HISTORICAL_MAPS.some((m) => m.period === p.id)),
+    kb.periods.filter((p) => baseMaps.some((m) => m.period === p.id)),
   );
   const stats = $derived(mapStats(HISTORICAL_MAPS, progress));
-  const hasActiveFilter = $derived(Boolean(periodFilter || scopeFilter || searchQuery.trim()));
+  const hasActiveFilter = $derived(Boolean(periodFilter || scopeFilter || searchQuery.trim() || activeLesson));
 
   // ——— Mode 1: Atlas explore ———
   let activeMapId = $state<string>(router.query.get('map') || HISTORICAL_MAPS[0]!.id);
@@ -127,12 +138,13 @@
   function applyFilterSelection(nextPeriod: string | null, nextScope: MapScope | null) {
     periodFilter = nextPeriod;
     scopeFilter = nextScope;
-    const first = filterMaps(HISTORICAL_MAPS, {
+    const filtered = filterMaps(baseMaps, {
       period: nextPeriod,
       scope: nextScope,
       query: searchQuery,
-    })[0];
-    if (first && !filterMaps(HISTORICAL_MAPS, { period: nextPeriod, scope: nextScope, query: searchQuery }).some((m) => m.id === activeMapId)) {
+    });
+    const first = filtered[0];
+    if (first && !filtered.some((m) => m.id === activeMapId)) {
       activeMapId = first.id;
       selectedPointId = first.points[0]?.id ?? null;
       if (mode === 'locate') startLocate(first);
@@ -140,6 +152,7 @@
   }
 
   function clearFilters() {
+    lessonFilterCleared = true;
     periodFilter = null;
     scopeFilter = null;
     searchQuery = '';
@@ -465,6 +478,17 @@
       />
     </div>
   </header>
+
+  {#if activeLesson}
+    <div class="lesson-scope">
+      <BookOpen size={14} />
+      <span class="ls-txt">
+        Урок: <strong>{activeLesson.title}</strong>
+        <small class="muted">· {pluralN(baseMaps.length, WORDS.map)}</small>
+      </span>
+      <button type="button" class="ls-clear" onclick={() => (lessonFilterCleared = true)}>Все карты</button>
+    </div>
+  {/if}
 
   {#if mode === 'atlas'}
     <!-- Compact mobile/tablet map switcher bar (replaces 3 stacked filter rows above the map) -->
@@ -1359,15 +1383,26 @@
     background: color-mix(in srgb, var(--accent) 10%, var(--surface));
   }
   .pt-num {
-    width: 20px;
-    height: 20px;
+    width: 22px;
+    height: 22px;
     border-radius: 50%;
     background: var(--surface-2);
     color: var(--ink);
+    font-family: var(--font-ui);
     font-weight: 800;
-    font-size: 11px;
-    display: grid;
-    place-items: center;
+    font-size: 12px;
+    line-height: 1;
+    padding: 0;
+    letter-spacing: 0;
+    text-indent: 0;
+    text-align: center;
+    font-variant-numeric: lining-nums proportional-nums;
+    font-feature-settings: normal;
+    contain: layout paint;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
   }
   .pt-pill.active .pt-num {
     background: var(--accent);
@@ -1390,10 +1425,20 @@
     border-radius: 50%;
     background: var(--accent);
     color: #fff;
+    font-family: var(--font-ui);
     font-weight: 800;
-    font-size: var(--text-sm);
-    display: grid;
-    place-items: center;
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    letter-spacing: 0;
+    text-indent: 0;
+    text-align: center;
+    font-variant-numeric: lining-nums proportional-nums;
+    font-feature-settings: normal;
+    contain: layout paint;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     flex: none;
   }
   .pc-note {
@@ -1738,5 +1783,40 @@
   .attribution-wrap {
     max-width: 760px;
     margin: 0 auto;
+  }
+
+  .lesson-scope {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    margin-bottom: var(--sp-3);
+    border-radius: var(--r-md);
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
+    background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+    font-size: var(--text-xs);
+    color: var(--ink);
+  }
+  .lesson-scope :global(svg) {
+    color: var(--accent);
+    flex: 0 0 auto;
+  }
+  .ls-txt {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ls-clear {
+    flex: 0 0 auto;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink-2);
+    border-radius: var(--r-full);
+    padding: 3px 10px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
   }
 </style>

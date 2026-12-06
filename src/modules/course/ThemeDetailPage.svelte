@@ -408,7 +408,7 @@
               {#each drillItems as ev, idx (ev.id)}
                 {@const isRightPos = drillChecked !== null && drillChecked.correctIds[idx] === ev.id}
                 <div class="drill-row" class:ok={drillChecked !== null && isRightPos} class:bad={drillChecked !== null && !isRightPos}>
-                  <span class="d-idx">{idx + 1}</span>
+                  <span class="d-idx"><span class="cn-t">{idx + 1}</span></span>
                   <div class="grow">
                     <strong>{ev.title}</strong>
                     {#if drillChecked}
@@ -466,7 +466,7 @@
 </div>
 
 <style>
-  :global(.hero-card) { border-left: 4px solid var(--c); margin-bottom: var(--sp-3); }
+  :global(.hero-card) { border: 1px solid color-mix(in srgb, var(--c) 26%, var(--line)); margin-bottom: var(--sp-3); }
   .hero-q { margin: 0 0 8px; font-family: var(--font-display); font-size: var(--text-xl); line-height: 1.26; }
   .hero-arc { margin: 0 0 var(--sp-3); font-size: var(--text-sm); color: var(--ink-2); line-height: 1.52; }
   .hero-prog { display: flex; flex-direction: column; gap: 5px; margin-bottom: var(--sp-3); }
@@ -475,11 +475,16 @@
   .tab-bar { margin-bottom: var(--sp-4); }
   .content-area { --gap: var(--sp-3); padding-bottom: var(--sp-6); }
 
-  .stage-card { padding: var(--sp-4); border-radius: var(--r-lg); border-left: 3px solid var(--c); display: flex; flex-direction: column; gap: var(--sp-3); }
+  .stage-card { padding: var(--sp-4); border-radius: var(--r-lg); border: 1px solid color-mix(in srgb, var(--c) 22%, var(--line)); display: flex; flex-direction: column; gap: var(--sp-3); }
   .st-head { display: flex; align-items: center; gap: var(--sp-3); }
   .st-num {
-    width: 30px; height: 30px; border-radius: 50%; background: var(--c); color: #fff; font-weight: 800; font-size: var(--text-sm);
-    display: grid; place-items: center; flex: none;
+    width: 30px; height: 30px; border-radius: 50%; background: var(--c); color: #fff;
+    font-family: var(--font-ui); font-weight: 700; font-size: 14px; line-height: 1; padding: 0;
+    letter-spacing: 0; text-indent: 0; text-align: center;
+    font-variant-numeric: lining-nums proportional-nums;
+    font-feature-settings: normal;
+    contain: layout paint;
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
   }
   .st-head .grow { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
   .st-years { font-size: var(--text-xs); font-weight: 700; color: var(--c); }
@@ -566,7 +571,12 @@
   .drill-row.bad { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 9%, var(--surface-2)); }
   .d-idx {
     width: 24px; height: 24px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line-strong);
-    display: grid; place-items: center; font-weight: 800; font-size: var(--text-xs); flex: none;
+    display: inline-flex; align-items: center; justify-content: center; padding: 0; line-height: 1;
+    letter-spacing: 0; text-indent: 0; text-align: center;
+    font-family: var(--font-ui); font-weight: 700; font-size: 12px; font-variant-numeric: lining-nums proportional-nums;
+    font-feature-settings: normal;
+    contain: layout paint;
+    flex: none;
   }
   .drill-row .grow { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .d-year { color: var(--c); font-weight: 700; font-size: var(--text-xs); }

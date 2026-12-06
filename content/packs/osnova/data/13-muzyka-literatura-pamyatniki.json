@@ -17,7 +17,6 @@
       "wiki": "Руслан и Людмила (опера)",
       "image": "images/culture/c-opera-ruslan-i-lyudmila.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
         "date": "1885",
         "about": "Опера М. И. Глинки \"Руслан и Людмила\". Обложка издания Гутхейля, 1885",
         "license": "Общественное достояние",
@@ -43,7 +42,6 @@
       "imageInfo": {
         "author": "Головин, Александр Яковлевич",
         "date": "1912",
-        "about": "Изображение: Опера «Борис Годунов»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Chaliapin_Godunov_1912.jpg"
       }
@@ -66,7 +64,6 @@
       "image": "images/culture/c-balet-lebedinoe-ozero.webp",
       "imageInfo": {
         "date": "1877",
-        "about": "Изображение: Балет «Лебединое озеро»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Swanlakedecor.jpg"
       }
@@ -88,8 +85,8 @@
       "wiki": "Князь Игорь (опера)",
       "image": "images/culture/c-opera-knyaz-igor.webp",
       "imageInfo": {
-        "date": "Снято: 1 июля 1967",
-        "about": "«Сцена из оперы \"Князь Игорь\"». Сцена из 2-го акта оперы А.П. Бородина \"Князь Игорь\". Художник-постановщик Ф. Ф. Федоровский. Государственный академический Большой театр Союза ССР (ныне - России). Россия, Москва",
+        "date": "1967",
+        "about": "Сцена из 2-го акта оперы А. П. Бородина «Князь Игорь» в Большом театре (художник Ф. Ф. Федоровский)",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:RIAN_archive_855177_Scene_Prince_Igor_opera.jpg"
       }
@@ -111,8 +108,7 @@
       "wiki": "Садко (опера)",
       "image": "images/culture/c-opera-sadko.webp",
       "imageInfo": {
-        "date": "21 ноября 2007 (дата первоначальной…",
-        "about": "ru:Шаляпин, Фёдор Иванович (1873-1938). Варяжский гость, опера \"Садко\" Римского-Корсакова, Русская частная опера, Москва, 1898",
+        "about": "Шаляпин, Фёдор Иванович (1873-1938). Варяжский гость, опера \"Садко\" Римского-Корсакова, Русская частная опера, Москва, 1898",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Chaliapin_F._(%D0%A8%D0%B0%D0%BB%D1%8F%D0%BF%D0%B8%D0%BD_%D0%A4._%D0%98.)_1898_as_varyag_in_Sadko.jpg"
       }
@@ -134,7 +130,7 @@
       "wiki": "Горе от ума",
       "image": "images/culture/c-gore-ot-uma.webp",
       "imageInfo": {
-        "title": "Кардовский, Горе от ума 7",
+        "title": "Иллюстрация к комедии «Горе от ума»",
         "author": "Дмитрий Николаевич Кардовский",
         "date": "1912",
         "about": "Иллюстрация к «Горю от ума»",
@@ -159,8 +155,8 @@
       "wiki": "Ревизор (комедия)",
       "image": "images/culture/c-revizor.webp",
       "imageInfo": {
-        "title": "Ревизор (Николай Гоголь) первое издание",
-        "author": "Типография А.Плюшара",
+        "title": "Титульный лист первого издания комедии «Ревизор»",
+        "author": "Типография А. Плюшара",
         "date": "1836",
         "about": "Титульный лист первого издания «Ревизора» Н. В. Гоголя (1836)",
         "license": "Общественное достояние",
@@ -185,7 +181,7 @@
       "image": "images/culture/c-geroy-nashego-vremeni.webp",
       "imageInfo": {
         "date": "1840",
-        "about": "Титульная страница первого издания романа \"Герой нашего времни\", 1840",
+        "about": "Титульная страница первого издания романа \"Герой нашего времени\", 1840",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:Geroy_nashego_vremeni.png"
       }
@@ -208,8 +204,6 @@
       "wiki": "Война и мир",
       "image": "images/culture/c-voyna-i-mir.webp",
       "imageInfo": {
-        "author": "Неизвестный автор",
-        "about": "Изображение: Роман-эпопея «Война и мир»",
         "license": "Общественное достояние",
         "source": "https://commons.wikimedia.org/wiki/File:T25-011.jpg"
       }
@@ -255,8 +249,6 @@
       "wiki": "Памятник Минину и Пожарскому (Москва)",
       "image": "images/culture/c-pamyatnik-mininu-i-pozharskomu.webp",
       "imageInfo": {
-        "author": "Юрий Д.К",
-        "date": "Снято: 23 мая 2026",
         "about": "Москва. Барельеф памятника Минину и Пожарскому",
         "license": "CC BY 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Moscow_-_2026_-_Bas-relief_of_the_monument_to_Minin_and_Pozharsky_(panorama).jpg"
@@ -303,7 +295,7 @@
       "wiki": "Самсон, раздирающий пасть льва",
       "image": "images/culture/c-samson-petergof.webp",
       "imageInfo": {
-        "date": "Снято: 2 августа 2012",
+        "date": "2012",
         "about": "Фонтан \"Самсон\" в Петергофе",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Samson_fountain_in_Peterhof_02.jpg"
@@ -327,7 +319,6 @@
       "image": "images/culture/c-aleksandrovskaya-kolonna.webp",
       "imageInfo": {
         "date": "2023",
-        "about": "Изображение: Александровская колонна",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Alexander_column.jpg"
       }
@@ -398,7 +389,7 @@
       "image": "images/culture/c-pashkov-dom.webp",
       "imageInfo": {
         "author": "Диего Дельсо",
-        "date": "Снято: 3 октября 2016",
+        "date": "2016",
         "about": "Ночной вид на Дом Пашкова в Москве. Здание выполнено в стиле классицизма и сейчас принадлежит Российской государственной библиотеке",
         "license": "CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Casa_Pashkov,_Mosc%C3%BA,_Rusia,_2016-10-03,_DD_36-37_HDR.jpg"
@@ -424,7 +415,7 @@
       "imageInfo": {
         "title": "Дворцовая площадь Санкт-Петербурга. Вид из Эрмитажа",
         "date": "2014",
-        "about": "Главный штаб и Министерства (Санкт-Петербург и Лен.область, Санкт-Петербург, Дворцовая площадь, 6, 8, 10, Невский проспект, 2, Большая Морская улица, 1, 2, р. Мойки наб., 39-47)",
+        "about": "Здание Главного штаба на Дворцовой площади в Санкт-Петербурге",
         "license": "CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B2%D0%BE%D1%80%D1%86%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D1%8C_%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0._%D0%92%D0%B8%D0%B4_%D0%B8%D0%B7_%D0%AD%D1%80%D0%BC%D0%B8%D1%82%D0%B0%D0%B6%D0%B0..JPG"
       }

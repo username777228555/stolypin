@@ -84,7 +84,16 @@
   });
   const themeId = $derived(router.query.get('theme') || null);
   const activeTheme = $derived(themeId ? findThemeById(themeId) : undefined);
-  const themeLessonIds = $derived(activeTheme ? themeLessonIdSet(activeTheme) : null);
+  const lessonParam = $derived(router.query.get('lesson') || null);
+  let lessonFilterCleared = $state(false);
+  const activeLesson = $derived(
+    lessonParam && !lessonFilterCleared ? kb.lessons.find((l) => l.id === lessonParam) : undefined,
+  );
+  const scopedLessonIds = $derived.by(() => {
+    if (activeLesson) return new Set([activeLesson.id]);
+    if (activeTheme) return themeLessonIdSet(activeTheme);
+    return null;
+  });
 
   const askedMode = router.query.get('mode') as Mode | null;
   let mode = $state<Mode>(
@@ -104,30 +113,30 @@
       onlyUnsolved,
       query,
       doneMap,
-      lessonIds: themeLessonIds,
+      lessonIds: scopedLessonIds,
     }),
   );
 
   const stats = $derived(
     projectStats(
-      themeLessonIds ? allProjects.filter((p) => themeLessonIds.has(p.lessonId)) : allProjects,
+      scopedLessonIds ? allProjects.filter((p) => scopedLessonIds.has(p.lessonId)) : allProjects,
       doneMap,
     ),
   );
 
   const periodsWithDocs = $derived(
     kb.periods.filter((p) =>
-      allProjects.some((d) => d.period === p.id && (!themeLessonIds || themeLessonIds.has(d.lessonId))),
+      allProjects.some((d) => d.period === p.id && (!scopedLessonIds || scopedLessonIds.has(d.lessonId))),
     ),
   );
 
   const activeGenres = $derived(
     (Object.keys(GENRES) as SourceGenre[]).filter((g) =>
-      allProjects.some((d) => d.genre === g && (!themeLessonIds || themeLessonIds.has(d.lessonId))),
+      allProjects.some((d) => d.genre === g && (!scopedLessonIds || scopedLessonIds.has(d.lessonId))),
     ),
   );
 
-  const hasFilters = $derived(Boolean(selectedPeriod || selectedGenre || onlyUnsolved || query.trim()));
+  const hasFilters = $derived(Boolean(selectedPeriod || selectedGenre || onlyUnsolved || query.trim() || activeLesson));
 
   // ——— Active 4-step WSOSh trainer state ———
   let current = $state<DocumentProject | undefined>();
@@ -191,6 +200,7 @@
     selectedGenre = null;
     onlyUnsolved = false;
     query = '';
+    lessonFilterCleared = true;
   }
 
   onMount(async () => {
@@ -207,10 +217,10 @@
   });
 
   $effect(() => {
-    void themeLessonIds;
+    void scopedLessonIds;
     if (!current && scopedProjects.length) {
       loadNext();
-    } else if (current && themeLessonIds && !themeLessonIds.has(current.lessonId)) {
+    } else if (current && scopedLessonIds && !scopedLessonIds.has(current.lessonId)) {
       loadNext();
     }
   });
@@ -370,6 +380,15 @@
     openSheet({ component: EntityPreview, props: { id, from: 'Исторический проект' } });
   }
 
+  function refClicks(node: HTMLElement) {
+    node.addEventListener('click', openRef);
+    return {
+      destroy() {
+        node.removeEventListener('click', openRef);
+      },
+    };
+  }
+
   function openEntity(id: string) {
     openSheet({ component: EntityPreview, props: { id, from: 'Исторический проект' } });
   }
@@ -392,8 +411,16 @@
 <div class="page projects-page">
   <PageHeader
     title="Исторический проект"
-    eyebrow={activeTheme ? `Линия: ${activeTheme.title}` : 'Источниковедение ВсОШ · 50 баллов'}
-    back={activeTheme ? `/course/themes/${activeTheme.id}` : '/practice'}
+    eyebrow={activeLesson
+      ? `Урок: ${activeLesson.title}`
+      : activeTheme
+        ? `Линия: ${activeTheme.title}`
+        : 'Источниковедение ВсОШ · 50 баллов'}
+    back={activeLesson
+      ? `/lesson/${activeLesson.id}`
+      : activeTheme
+        ? `/course/themes/${activeTheme.id}`
+        : '/practice'}
   />
 
   <div class="top-strip">
@@ -575,8 +602,7 @@
             {/if}
 
             {#if dateSubmitted && current.clues.length > 0}
-              <!-- svelte-ignore a11y_click_events_have_key_events a11y_no_static_element_interactions -->
-              <div class="clues-strip" onclick={openRef}>
+              <div class="clues-strip" use:refClicks>
                 <span class="lbl">Слова-улики для атрибуции и датировки</span>
                 <ul class="clues-list">
                   {#each current.clues as clue, i (i)}
@@ -603,7 +629,7 @@
                   if (unlocked) step = s.n;
                 }}
               >
-                <span class="sn num">{s.n}</span>
+                <span class="sn num"><span class="cn-t">{s.n}</span></span>
                 <span class="sl">{s.label}</span>
               </button>
             {/each}
@@ -757,8 +783,7 @@
                   Сверить с эталоном ВсОШ
                 </Button>
               {:else}
-                <!-- svelte-ignore a11y_click_events_have_key_events a11y_no_static_element_interactions -->
-                <div class="canon-grid" onclick={openRef}>
+                <div class="canon-grid" use:refClicks>
                   {#if current.moment}
                     <div class="canon-box">
                       <span class="lbl">Эталон · Характеристика исторического момента</span>
@@ -827,8 +852,7 @@
                 </p>
               </div>
 
-              <!-- svelte-ignore a11y_click_events_have_key_events a11y_no_noninteractive_element_interactions a11y_no_static_element_interactions -->
-              <ol class="tasks-list" onclick={openRef}>
+              <ol class="tasks-list" use:refClicks>
                 {#each activeTasks as task, i (i)}
                   <li class="task-item">
                     <p class="task-q"><strong>Задача {i + 1}.</strong> {@html lessonInline(task.q)}</p>
@@ -1343,13 +1367,23 @@
     color: var(--ink);
   }
   .sn {
-    width: 18px;
-    height: 18px;
+    width: 22px;
+    height: 22px;
     border-radius: 50%;
-    display: grid;
-    place-items: center;
-    font-size: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 1;
+    letter-spacing: 0;
+    text-indent: 0;
+    text-align: center;
+    font-family: var(--font-ui);
+    font-size: 12px;
     font-weight: 700;
+    font-variant-numeric: lining-nums proportional-nums;
+    font-feature-settings: normal;
+    contain: layout paint;
     background: var(--bg);
     flex: none;
   }

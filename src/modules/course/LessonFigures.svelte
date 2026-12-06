@@ -92,22 +92,60 @@
 {/if}
 
 <style>
-  /* Full width at the picture's own proportions; several — sideways, the next one peeking out. */
-  .figs { display: flex; align-items: flex-start; gap: var(--sp-3); overflow-x: auto; scroll-snap-type: x mandatory; margin: var(--sp-1) calc(-1 * var(--sp-1)) var(--sp-5); padding: 2px var(--sp-1) 6px; scrollbar-width: none; font-family: var(--font-ui, inherit); }
+  /* Gallery-grade figure framing with warm hairline mat and smooth hover zoom */
+  .figs { display: flex; align-items: flex-start; gap: var(--sp-3); overflow-x: auto; scroll-snap-type: x mandatory; margin: var(--sp-2) calc(-1 * var(--sp-1)) var(--sp-5); padding: 4px var(--sp-1) 8px; scrollbar-width: none; font-family: var(--font-ui, inherit); }
   .figs::-webkit-scrollbar { display: none; }
-  figure { margin: 0; flex: 0 0 88%; scroll-snap-align: center; display: flex; flex-direction: column; gap: 6px; }
+  figure { margin: 0; flex: 0 0 88%; scroll-snap-align: center; display: flex; flex-direction: column; gap: 8px; }
   .one figure { flex-basis: 100%; }
-  .pic { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: var(--r-md); overflow: hidden; cursor: zoom-in; background: var(--surface-2, var(--surface)); box-shadow: var(--shadow-2); }
-  .pic img { display: block; width: 100%; height: auto; max-height: min(72dvh, 760px); object-fit: contain; }
-  .count { position: absolute; right: 8px; top: 8px; padding: 2px 8px; border-radius: var(--r-full); background: rgba(20, 14, 9, 0.6); color: #f3eadb; font-size: var(--text-2xs); font-weight: 700; }
-  figcaption { font-size: var(--text-sm); line-height: 1.35; color: var(--ink-2); }
+  .pic {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--line-strong) 55%, transparent);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    cursor: zoom-in;
+    background: var(--surface-2, var(--surface));
+    box-shadow: var(--shadow-2);
+    transition: box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .pic:active { transform: scale(0.99); }
+  .pic img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: min(72dvh, 760px);
+    object-fit: contain;
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (hover: hover) {
+    .pic:hover { box-shadow: var(--shadow-3); }
+    .pic:hover img { transform: scale(1.02); }
+  }
+  .count {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    padding: 3px 9px;
+    border-radius: var(--r-full);
+    background: rgba(20, 14, 9, 0.56);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #f3eadb;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  figcaption { font-size: var(--text-xs); line-height: 1.42; color: var(--ink-2); padding: 0 2px; }
   figcaption b { color: var(--ink); font-weight: 650; }
   .viewer { position: fixed; inset: 0; z-index: 80; background: radial-gradient(120% 90% at 50% 20%, #2b2016, #0d0906); overflow-y: auto; padding: calc(var(--safe-top) + 56px) var(--sp-4) calc(var(--safe-bottom) + var(--sp-6)); touch-action: pan-y; }
   .stage { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--sp-3); }
   .info { color: #f3eadb; display: flex; flex-direction: column; gap: var(--sp-2); align-items: flex-start; }
   .info h3 { font-family: var(--font-display); font-size: var(--text-xl); color: #fff8ea; margin: 0; }
   .info .date { margin: 0; font-weight: 700; color: #f0cf82; }
-  .close, .nav { position: fixed; z-index: 81; border: 1px solid rgba(255, 240, 210, 0.2); background: rgba(20, 14, 9, 0.55); color: #f3eadb; display: grid; place-items: center; cursor: pointer; backdrop-filter: blur(8px); }
+  .close, .nav { position: fixed; z-index: 81; border: 1px solid rgba(255, 240, 210, 0.22); background: rgba(20, 14, 9, 0.55); color: #f3eadb; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: background-color 160ms ease, transform 140ms ease; }
+  .close:hover, .nav:hover { background: rgba(20, 14, 9, 0.78); }
+  .close:active, .nav:active { transform: scale(0.94); }
   .close { top: calc(var(--safe-top) + 10px); right: 12px; width: 42px; height: 42px; border-radius: 50%; }
   .nav { top: 38%; width: 40px; height: 56px; border-radius: 14px; }
   .prev { left: 6px; }

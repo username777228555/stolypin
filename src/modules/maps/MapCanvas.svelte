@@ -499,7 +499,7 @@
                     <circle r={hitR} class="pin-hit" fill="transparent" fill-opacity="0" />
                     <circle r={badgeR + 2.2} class="pin-halo" />
                     <circle r={badgeR} class="pin-circle" />
-                    <text y={Math.round(fontSz * 0.36)} text-anchor="middle" font-size={fontSz} class="pin-num">
+                    <text x="0" y="0" text-anchor="middle" dominant-baseline="central" font-size={fontSz} class="pin-num">
                       {pt.num}
                     </text>
                   </g>
@@ -786,8 +786,10 @@
   }
   .pin-num {
     fill: #18130e;
-    font-family: var(--font-sans);
+    font-family: var(--font-ui);
     font-weight: 800;
+    font-variant-numeric: lining-nums proportional-nums;
+    font-feature-settings: normal;
     pointer-events: none;
   }
 

@@ -247,18 +247,46 @@ const CONFUSABLE_GENRES: Record<SourceGenre, readonly SourceGenre[]> = {
   historiography: ['publicism', 'chronicle', 'literature', 'personal'],
 };
 
-/** Extracts all plausible 3–4 digit historical years (800..2030) from a Russian date string. */
+const ROMAN_CENTURY: Record<string, number> = {
+  V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10, XI: 11, XII: 12,
+  XIII: 13, XIV: 14, XV: 15, XVI: 16, XVII: 17, XVIII: 18, XIX: 19, XX: 20, XXI: 21,
+};
+
+function centuryRange(c: number, qual?: string): [number, number] {
+  const start = (c - 1) * 100;
+  const q = qual?.toLowerCase() ?? '';
+  if (q.startsWith('начал')) return [start + 1, start + 30];
+  if (q.startsWith('серед')) return [start + 30, start + 70];
+  if (q.startsWith('кон')) return [start + 75, start + 100];
+  return [start + 1, start + 100];
+}
+
+/** Extracts all plausible 3–4 digit historical years (800..2030) or Roman centuries from a Russian date string. */
 export function extractYearSpan(dateStr?: string): YearSpan | undefined {
   if (!dateStr) return undefined;
   const matches = [...dateStr.matchAll(/\b(\d{3,4})\b/g)]
     .map((m) => Number(m[1]))
     .filter((n) => n >= 800 && n <= 2030);
-  if (!matches.length) return undefined;
-  return {
-    primary: matches[0]!,
-    min: Math.min(...matches),
-    max: Math.max(...matches),
-  };
+  if (matches.length) {
+    return {
+      primary: matches[0]!,
+      min: Math.min(...matches),
+      max: Math.max(...matches),
+    };
+  }
+  const m = /(?:(начал[оае]|середин[аеы]|кон[её]?ц[ае]?)\s+)?(XXI|XX|XIX|XVIII|XVII|XVI|XV|XIV|XIII|XII|XI|X|IX|VIII|VII|VI|V)(?:\s*[–—-]\s*(?:(начал[оае]|середин[аеы]|кон[её]?ц[ае]?)\s+)?(XXI|XX|XIX|XVIII|XVII|XVI|XV|XIV|XIII|XII|XI|X|IX|VIII|VII|VI|V))?\s*(?:век[аеуо]?|вв?\.?)/i.exec(dateStr);
+  if (!m) return undefined;
+  const c1 = ROMAN_CENTURY[m[2]!.toUpperCase()];
+  if (!c1) return undefined;
+  const [min1, max1] = centuryRange(c1, m[1]);
+  const c2 = m[4] ? ROMAN_CENTURY[m[4].toUpperCase()] : undefined;
+  if (c2) {
+    const [, max2] = centuryRange(c2, m[3]);
+    const min = min1;
+    const max = Math.max(max1, max2);
+    return { primary: Math.round((min + max) / 2), min, max };
+  }
+  return { primary: Math.round((min1 + max1) / 2), min: min1, max: max1 };
 }
 
 /** Extracts the first plausible 3–4 digit historical year (800..2030) from a Russian date string. */

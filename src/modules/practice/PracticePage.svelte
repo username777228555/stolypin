@@ -97,7 +97,7 @@
       options={[
         { value: 'drills', label: 'Тренажёры', count: allPractice.length },
         { value: 'games', label: 'Игры', count: games.length },
-        { value: 'formats', label: 'По форматам', count: QUESTION_TYPES.length },
+        { value: 'formats', label: 'Форматы', count: QUESTION_TYPES.length },
       ]}
     />
   </div>
@@ -173,8 +173,8 @@
 
 <style>
   :global(.today-card) { display: flex; flex-direction: column; gap: var(--sp-2); }
-  .today-row { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; }
-  .today-info { min-width: 140px; }
+  .today-row { display: flex; align-items: center; gap: var(--sp-3); }
+  .today-info { min-width: 0; }
   .today-info strong { display: block; font-size: var(--text-md); line-height: 1.2; }
   .today-info p { margin: 2px 0 0; font-size: var(--text-xs); }
   .today-acts { flex: none; }
@@ -268,8 +268,9 @@
     border-radius: 10px;
     display: grid;
     place-items: center;
-    background: color-mix(in srgb, var(--t) 13%, transparent);
-    color: var(--t);
+    background: color-mix(in srgb, var(--t) 18%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--t) 28%, transparent);
+    color: color-mix(in srgb, var(--t) 58%, var(--ink) 42%);
   }
   .hr-body {
     flex: 1;
@@ -281,15 +282,16 @@
   .hr-body strong {
     font-size: var(--text-md);
     font-weight: 680;
-    line-height: 1.2;
+    line-height: 1.25;
+    white-space: normal;
   }
   .hr-body small {
     font-size: var(--text-xs);
     color: var(--ink-2);
-    line-height: 1.3;
+    line-height: 1.35;
     display: -webkit-box;
-    -webkit-line-clamp: 1;
-    line-clamp: 1;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }

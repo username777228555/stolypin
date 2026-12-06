@@ -22,6 +22,7 @@
   import { sample, shuffle } from '$lib/core/utils/random';
   import { centuryLabel, formatEventDate, pluralN, WORDS } from '$lib/core/utils/format';
   import { burst } from '$lib/design/confetti';
+  import { buildLessonGamePools, GAME_MIN } from '$lib/modules/course/lesson-links';
 
   const ROUNDS = 10;
   interface Round {
@@ -40,16 +41,26 @@
   let score = $state(0);
   let streak = $state(0);
   let right = $state(0);
+  let lessonFilterCleared = $state(false);
+  const lessonParam = $derived(router.query.get('lesson') || null);
+  const activeLesson = $derived(
+    lessonParam && !lessonFilterCleared ? kb.lessons.find((l) => l.id === lessonParam) : undefined,
+  );
 
-  onMount(async () => (best = await bestResult('reign')));
+  onMount(async () => {
+    best = await bestResult('reign');
+    if (activeLesson && build().length >= GAME_MIN.reign) start();
+  });
   const current = $derived(rounds[i]);
   const keyOf = (r: Reign) => `${r.person.id}-${r.from}`;
   const colorOf = (r: Reign) => kb.periods.find((p) => r.from >= p.from && r.from < p.to)?.color;
 
   function build(): Round[] {
     const heads = kb.rulers().filter((r) => r.kind === 'head');
-    const pool = kb.events
-      .filter((e) => e.scope !== 'world' && (e.importance ?? 2) >= 2 && (!periods.length || periods.includes(e.period)))
+    const sourceEvents = activeLesson
+      ? buildLessonGamePools(activeLesson, kb).reignEvents
+      : kb.events.filter((e) => e.scope !== 'world' && (e.importance ?? 2) >= 2 && (!periods.length || periods.includes(e.period)));
+    const pool = sourceEvents
       .map((e) => ({ e, on: kb.rulersOn(e).filter((r) => r.kind === 'head') }))
       .filter((x) => x.on.length === 1);
     return sample(pool, Math.min(ROUNDS, pool.length)).map(({ e, on }) => {
@@ -117,6 +128,8 @@
 {#if phase === 'setup'}
   <div class="page immersive">
     <GameSetup title="При ком это было?" icon={Crown} tint="#a87a28" {best} bind:periods onstart={start}
+      lessonTitle={activeLesson?.title}
+      onClearLesson={() => (lessonFilterCleared = true)}
       rules="Событие без даты — выберите правителя, при котором оно произошло. Соседи по престолу подобраны нарочно. Серия верных ответов приносит бонус, подсказка с веком — половину очков." />
   </div>
 {:else}
@@ -136,7 +149,11 @@
         <Ornament />
         <p class="secondary">{pluralN(score, WORDS.point)} · рекорд {best}</p>
         <Button full onclick={start}>Ещё раз</Button>
-        <Button full variant="secondary" onclick={() => (phase = 'setup')}>Настройки</Button>
+        {#if activeLesson}
+          <Button full variant="secondary" onclick={() => router.back(`/lesson/${activeLesson.id}`)}>← Вернуться к уроку</Button>
+        {:else}
+          <Button full variant="secondary" onclick={() => (phase = 'setup')}>Настройки</Button>
+        {/if}
       </div>
     {:else if current}
       {#key i}

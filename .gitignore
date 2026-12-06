@@ -24,8 +24,6 @@ content/packs/*/_work/
 dist-packs/
 !android/keystores/stolypin-debug.keystore
 
-# Локальные материалы кружка (книги ~1.5 ГБ, не для коммита и APK)
-материалы)/
 .cache/
 __pycache__/
 
@@ -40,5 +38,3 @@ import/olympiads/png/
 
 # Черновики агентов (content:brief → *-plus*.json → content:check → content:merge): в git попадает только слитый файл эпохи
 content/packs/*/data/*-plus*.json
-server/data/
-data/ai-state.json
