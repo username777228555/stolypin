@@ -31,6 +31,7 @@
   import { epochExamState } from '$lib/modules/course/epoch-exam-store';
   import type { EpochExamMap } from '$lib/modules/course/epoch-exam';
   import { computeOlympiadPlan } from '$lib/modules/course/olymp-plan';
+  import { pickStudyFocus } from '$lib/modules/course/study-focus';
   import OlympiadGoalSheet from '$lib/modules/course/OlympiadGoalSheet.svelte';
   import type { LessonItem } from '$lib/core/content/schema';
   import { masteryMap, weakest, SKILL_LABELS, type Skill, type Cell } from '$lib/core/mastery';
@@ -107,25 +108,27 @@
 
   // Выносим первый шаг плана на обложку, не меняя очерёдность или режим перед туром.
   const focus = $derived.by(() => {
-    const review = lessonsDue[0];
-    const exam = olymp.activeEpoch;
-    if (!review && exam?.examStatus === 'ready') {
+    const step = pickStudyFocus({
+      reviews: lessonsDue, epoch: olymp.activeEpoch, next: nextLesson, phase: olymp.phase, state: courseProg,
+    });
+    if (step?.kind === 'exam') {
       return {
-        kind: 'exam', icon: Award, label: 'Рубежный зачёт', title: exam.short,
+        kind: 'exam', icon: Award, label: 'Рубежный зачёт', title: step.epoch.short,
         note: 'Все основные уроки эпохи пройдены', action: 'К зачёту',
-        href: `/course/exam/${exam.periodId}`, period: exam.periodId,
+        href: `/course/exam/${step.epoch.periodId}`, period: step.epoch.periodId,
       };
     }
-    const lesson = review ?? (olymp.phase !== 'sprint' ? nextLesson : undefined);
-    if (lesson) {
+    if (step?.kind === 'review' || step?.kind === 'lesson') {
+      const review = step.kind === 'review';
+      const started = !review && step.opened !== undefined;
       return {
-        kind: review ? 'review' : 'lesson', icon: BookOpen,
-        label: review ? 'На повторение' : nextStarted ? 'Урок начат' : 'Новый урок',
-        title: lesson.title, period: lesson.period, href: `/lesson/${lesson.id}`,
+        kind: step.kind, icon: BookOpen,
+        label: review ? 'На повторение' : started ? 'Урок начат' : 'Новый урок',
+        title: step.lesson.title, period: step.lesson.period, href: `/lesson/${step.lesson.id}`,
         note: review
-          ? `Вспомните урок и проверьте себя${lessonsDue.length > 1 ? ` · Ещё ${pluralN(lessonsDue.length - 1, WORDS.lesson)}` : ''}`
+          ? `Вспомните урок и проверьте себя${step.more > 0 ? ` · Ещё ${pluralN(step.more, WORDS.lesson)}` : ''}`
           : nextNote.join('\n'),
-        action: review ? 'Повторить урок' : nextStarted ? 'Продолжить' : 'Начать урок',
+        action: review ? 'Повторить урок' : started ? 'Продолжить' : 'Начать урок',
       };
     }
     // Перед туром и после курса не предлагаем новый урок: оставляем быстрый вход в карточки.

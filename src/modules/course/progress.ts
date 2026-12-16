@@ -70,6 +70,8 @@ export function lessonFinished(id: string, share: number): Promise<LessonState> 
  */
 export interface LessonSession {
   shown: number;
+  /** Zero-based section at the top of the reader, separate from the number opened. */
+  readingSection?: number;
   phase: 'read' | 'recall' | 'final';
   review?: boolean;
   /** Scores by question key: `w0` warm-up, `s2-0` check 0 of section 2. */

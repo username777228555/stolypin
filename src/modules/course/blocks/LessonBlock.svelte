@@ -931,6 +931,9 @@
 
   .mode-switch {
     display: inline-flex;
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
     align-items: center;
     padding: 3px;
     border-radius: var(--r-md);
@@ -946,9 +949,11 @@
     font-size: var(--text-xs);
     font-weight: 650;
     padding: 5px 10px;
+    min-height: 44px;
+    max-width: 100%;
     border-radius: calc(var(--r-md) - 3px);
     cursor: pointer;
-    white-space: nowrap;
+    white-space: normal;
     transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
   }
   .mbtn.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(48, 34, 18, 0.1); }

@@ -14,7 +14,7 @@
   import Card from '$lib/design/components/Card.svelte';
   import ProgressBar from '$lib/design/components/ProgressBar.svelte';
   import ProgressRing from '$lib/design/components/ProgressRing.svelte';
-  import Ornament from '$lib/design/components/Ornament.svelte';
+  import CourseFinishActions from './CourseFinishActions.svelte';
   import EmptyState from '$lib/design/components/EmptyState.svelte';
   import QuestionImage from '$lib/components/questions/QuestionImage.svelte';
   import { QUESTION_COMPONENTS } from '$lib/components/questions/registry';
@@ -51,6 +51,7 @@
   let scores = $state<number[]>([]);
   let startedAt = $state(Date.now());
   let openReview = $state<number | null>(null);
+  let examSaved = $state(false);
 
   // Blind primary-source stage (up to 2 distinct documents)
   let docIndex = $state(0);
@@ -177,11 +178,13 @@
   async function finishExam() {
     if (!exam || !period) return;
     stage = 'done';
+    window.scrollTo(0, 0);
     const n = Math.max(1, totalItems);
     const xp = Math.round(totalPoints * 6) + (totalCorrect === n ? 25 : 0);
     await record({ quizzes: 1, questions: n, xp });
     await saveResult({ kind: 'quiz', ref: `exam:${period.id}`, score: totalCorrect, total: n, ms: Date.now() - startedAt });
     await saveEpochExamPassed(period.id, totalCorrect, n);
+    examSaved = true;
     if (totalCorrect / n >= 0.7) setTimeout(() => burst(), 250);
   }
 
@@ -331,12 +334,14 @@
     {@const n = Math.max(1, totalItems)}
     <div class="results" in:scale={{ start: 0.94, duration: 320 }}>
       <span class="eyebrow">Рубежный зачёт · {period.short}</span>
-      <ProgressRing value={totalCorrect / n} size={144} stroke={12} color={totalCorrect / n >= 0.7 ? 'var(--success)' : 'var(--accent)'}>
+      <ProgressRing value={totalCorrect / n} size={104} stroke={9} color={totalCorrect / n >= 0.7 ? 'var(--success)' : 'var(--accent)'}>
         <div class="score"><strong class="num">{Math.round((totalPoints / n) * 100)}%</strong><span>{totalCorrect} из {n}</span></div>
       </ProgressRing>
       <h1>{totalCorrect === n ? 'Эпоха пройдена на максимум' : totalCorrect / n >= 0.7 ? 'Уверенный рубеж' : 'Полезная диагностика пробелов'}</h1>
-      <Ornament />
       <p class="muted">Время: {formatDuration(Date.now() - startedAt)} · +{Math.round(totalPoints * 6) + (totalCorrect === n ? 25 : 0)} опыта</p>
+      <CourseFinishActions waiting={!examSaved} step={nextPeriod ? {
+        title: nextPeriod.title, detail: nextPeriod.range, action: 'Следующая эпоха', href: `/course?period=${nextPeriod.id}`,
+      } : null} />
 
       {#if skillSummary.length > 0}
         <div class="skills-card surface">
@@ -366,13 +371,7 @@
       </div>
 
       <div class="stack actions">
-        {#if nextPeriod}
-          <Button full iconRight={ArrowRight} onclick={() => navigate(`/course?period=${nextPeriod.id}`, { replace: true })}>
-            Следующая эпоха: {nextPeriod.short}
-          </Button>
-        {/if}
         <Button full variant="secondary" icon={RotateCcw} onclick={() => location.reload()}>Новый вариант зачёта</Button>
-        <Button full variant="ghost" onclick={() => navigate('/course', { replace: true })}>Вернуться к курсу</Button>
       </div>
     </div>
   {/if}
