@@ -15,6 +15,7 @@
   import { kb } from '$lib/core/content/kb.svelte';
   import { formatSpan } from '$lib/core/utils/format';
   import { haptic } from '$lib/core/platform';
+  import { router } from '$lib/core/router.svelte';
   import type { Figure } from './text';
 
   interface Props {
@@ -25,17 +26,39 @@
   let { figs, onopen }: Props = $props();
   let open = $state<number | null>(null);
   let busy = $state(false);
+  let closeButton: HTMLButtonElement | undefined = $state();
+  let opener: HTMLButtonElement | undefined;
   let downX = 0;
   const cur = $derived(open === null ? undefined : figs[open]);
   function show(i: number) {
     haptic('tap');
     open = (i + figs.length) % figs.length;
   }
+  function dismiss() {
+    open = null;
+    if (opener?.isConnected) opener.focus({ preventScroll: true });
+    opener = undefined;
+  }
+
+  $effect(() => {
+    if (!closeButton) return;
+    closeButton.focus({ preventScroll: true });
+    return router.addBackGuard(() => {
+      if (open === null) return false;
+      dismiss();
+      return true;
+    });
+  });
+
   function onKey(e: KeyboardEvent) {
-    if (open === null) return;
-    if (e.key === 'Escape') open = null;
-    else if (e.key === 'ArrowRight') show(open + 1);
-    else if (e.key === 'ArrowLeft') show(open - 1);
+    if (open === null || e.defaultPrevented) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      dismiss();
+    } else if (e.target instanceof Element && e.target.closest('.viewer') === closeButton?.parentElement) {
+      if (e.key === 'ArrowRight') show(open + 1);
+      else if (e.key === 'ArrowLeft') show(open - 1);
+    }
   }
   /** «Иван Шишкин, 1889» — who made it and when; an event — its year, a portrait — the years of life. */
   function sub(f: Figure): string {
@@ -58,7 +81,7 @@
   <div class="figs" class:one={figs.length === 1}>
     {#each figs as f, i (f.id)}
       <figure>
-        <button type="button" class="pic" onclick={() => show(i)} aria-label="Открыть: {f.title}">
+        <button type="button" class="pic" onclick={(e) => { opener = e.currentTarget; show(i); }} aria-haspopup="dialog" aria-label="Открыть: {f.title}">
           <img src={f.src} alt={f.title} loading="lazy" decoding="async" />
           {#if figs.length > 1}<span class="count num">{i + 1} / {figs.length}</span>{/if}
         </button>
@@ -69,18 +92,18 @@
 {/if}
 
 {#if cur && open !== null}
-  <div class="viewer" transition:fade={{ duration: 180 }} role="dialog" tabindex="-1" aria-modal="true" aria-label={cur.title}
+  <div class="viewer" transition:fade={{ duration: 180 }} role="dialog" tabindex="-1" aria-label={cur.title}
     onpointerdown={(e) => (downX = e.clientX)}
     onpointerup={(e) => { const dx = e.clientX - downX; if (!busy && figs.length > 1 && Math.abs(dx) > 60) show(open! + (dx < 0 ? 1 : -1)); }}>
-    <button class="close" aria-label="Закрыть" onclick={() => (open = null)}><X size={22} /></button>
+    <button class="close" bind:this={closeButton} aria-label="Закрыть" onclick={dismiss}><X size={22} /></button>
     {#key cur.id}
       <div class="stage" in:scale={{ start: 0.97, duration: 240 }}>
-        <ZoomImage src={cur.src} alt={cur.title} height="min(64dvh, 600px)" bind:busy />
+        <ZoomImage src={cur.src} alt={cur.title} height="var(--viewer-photo-height)" bind:busy />
         <div class="info">
           <h3>{cur.title}</h3>
           {#if sub(cur)}<p class="date num">{sub(cur)}</p>{/if}
           <ImageCredit info={cur.info} light shown={[cur.title, sub(cur)]} />
-          <Button variant="gold" size="sm" iconRight={ArrowRight} onclick={() => { const id = cur.id; open = null; onopen(id); }}>Карточка</Button>
+          <Button variant="gold" size="sm" iconRight={ArrowRight} onclick={() => { const id = cur.id; dismiss(); onopen(id); }}>Карточка</Button>
         </div>
       </div>
     {/key}
@@ -138,7 +161,23 @@
   }
   figcaption { font-size: var(--text-xs); line-height: 1.42; color: var(--ink-2); padding: 0 2px; }
   figcaption b { color: var(--ink); font-weight: 650; }
-  .viewer { position: fixed; inset: 0; z-index: 80; background: radial-gradient(120% 90% at 50% 20%, #2b2016, #0d0906); overflow-y: auto; padding: calc(var(--safe-top) + 56px) var(--sp-4) calc(var(--safe-bottom) + var(--sp-6)); touch-action: pan-y; }
+  .viewer {
+    /* The lesson's stacking context is below the tabs; keep their area out of the viewer's scrollport. */
+    --viewer-bottom: calc(var(--tabbar-h) + var(--safe-bottom) + var(--sp-2));
+    --viewer-top: calc(var(--safe-top) + 56px);
+    /* Leave part of a short screen available for the caption and a vertical swipe outside the zoom stage. */
+    --viewer-photo-height: min(64dvh, 600px, max(160px, calc(100dvh - var(--viewer-bottom) - var(--viewer-top) - 184px)));
+    position: fixed;
+    inset: 0 0 var(--viewer-bottom);
+    z-index: 80;
+    background: radial-gradient(120% 90% at 50% 20%, #2b2016, #0d0906);
+    /* Keep the same dark backing under the tabs without covering their hit targets. */
+    box-shadow: 0 var(--viewer-bottom) 0 #0d0906;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--viewer-top) var(--sp-4) var(--sp-6);
+    touch-action: pan-y;
+  }
   .stage { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--sp-3); }
   .info { color: #f3eadb; display: flex; flex-direction: column; gap: var(--sp-2); align-items: flex-start; }
   .info h3 { font-family: var(--font-display); font-size: var(--text-xl); color: #fff8ea; margin: 0; }

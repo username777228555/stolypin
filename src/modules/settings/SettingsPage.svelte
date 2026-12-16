@@ -108,7 +108,7 @@
     </button>
     <button class="link tour" onclick={() => navigate('/widgets')}>
       <Vasily size={44} head mood="happy" hat={winter !== 'off' ? 'boyar' : 'wreath'} still />
-      <span class="grow">Виджеты Василия<small>12 мемов и «Живой» для главного экрана</small></span>
+      <span class="grow">Виджеты Василия<small>Для главного экрана Android</small></span>
       <ChevronRight size={18} />
     </button>
   </Card>

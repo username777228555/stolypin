@@ -1,16 +1,18 @@
 /**
- * Стили виджетов Василия: двенадцать сцен-мемов и «Живой» (стиль по умолчанию), который сам выбирает сцену по часам
+ * Стили виджетов Василия: одиннадцать сцен-мемов и «Живой» (стиль по умолчанию), который сам выбирает сцену по часам
  * и вашему дню (как сова в Duolingo): утром «Привет!», днём «Хм…», вечером «Ждун», ночью «Соня». Сцена — поза
  * и настроение Василия, шапка, фон и реквизит (рисует WidgetScene.svelte); подписи — voice.ts. Картинки для Android
  * снимает scripts/media/widget_export.py (res/drawable-nodpi/wg_<id>_sq|wd.webp), каждому стилю соответствует свой
  * виджет в списке виджетов телефона (VasilyWidget.java).
- *   SCENES.floppa.name        // «Шлёпа»
+ *   SCENES.hello.name         // «Привет!»
  *   STYLES                    // порядок в галерее: live первым
  */
 import type { VasilyHat, VasilyMood, VasilyPose } from '$lib/design/components/Vasily.svelte';
 
 export type SceneId = 'floppa' | 'hello' | 'yay' | 'hmm' | 'grumpy' | 'reader' | 'sleepy' | 'vzhuh' | 'zhdun' | 'shock' | 'knight' | 'tsar';
-export type WidgetStyleId = SceneId | 'live';
+/** The archived couch scene still renders in the dev art lab, but is no longer a widget choice. */
+export type WidgetSceneId = Exclude<SceneId, 'floppa'>;
+export type WidgetStyleId = WidgetSceneId | 'live';
 
 export interface Scene {
   id: SceneId;
@@ -42,8 +44,8 @@ export const SCENES: Record<SceneId, Scene> = {
 export const LIVE = { id: 'live' as const, name: 'Живой Василий', blurb: 'Живёт по часам: утром машет, днём спрашивает, вечером ждёт урок, ночью спит в колпаке' };
 
 /** Gallery order: the living one first, then the memes. */
-export const STYLES: WidgetStyleId[] = ['live', 'floppa', 'hello', 'yay', 'hmm', 'grumpy', 'reader', 'sleepy', 'vzhuh', 'zhdun', 'shock', 'knight', 'tsar'];
-export const SCENE_IDS = STYLES.filter((s): s is SceneId => s !== 'live');
+export const STYLES: WidgetStyleId[] = ['live', 'hello', 'yay', 'hmm', 'grumpy', 'reader', 'sleepy', 'vzhuh', 'zhdun', 'shock', 'knight', 'tsar'];
+export const SCENE_IDS = STYLES.filter((s): s is WidgetSceneId => s !== 'live');
 
 export const styleName = (id: WidgetStyleId) => (id === 'live' ? LIVE.name : SCENES[id].name);
 export const styleBlurb = (id: WidgetStyleId) => (id === 'live' ? LIVE.blurb : SCENES[id].blurb);

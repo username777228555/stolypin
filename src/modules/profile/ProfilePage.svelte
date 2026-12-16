@@ -10,6 +10,7 @@
   import OrderSheet from './OrderSheet.svelte';
   import OlympiadGoalSheet from '$lib/modules/course/OlympiadGoalSheet.svelte';
   import { OLYMPIAD_TRACK_BY_ID, formatGoalDate } from '$lib/modules/course/olymp-plan';
+  import { STYLES } from '$lib/modules/widgets/scenes';
   import { progress, currentRank, nextRank, rankIndex } from '$lib/core/progress.svelte';
   import { ORDERS, RANKS } from '$lib/core/achievements';
   import { settings } from '$lib/core/settings.svelte';
@@ -114,7 +115,7 @@
     <Card padding="sm">
       <button class="link" onclick={() => openSheet({ component: OlympiadGoalSheet, title: 'Маршрут до олимпиады' })}><Flag size={20} /><span class="grow">Маршрут до олимпиады<small>Цель, дата тура и недельный ритм</small></span><span class="muted olymp-val">{olympSummary}</span><ChevronRight size={18} /></button>
       <button class="link" onclick={() => navigate('/ranks')}><Trophy size={20} /><span class="grow">Табель о рангах</span><span class="muted">{rankIndex() + 1}/{RANKS.length}</span><ChevronRight size={18} /></button>
-      <button class="link" onclick={() => navigate('/widgets')}><LayoutGrid size={20} /><span class="grow">Виджеты Василия</span><span class="muted">13 стилей</span><ChevronRight size={18} /></button>
+      <button class="link" onclick={() => navigate('/widgets')}><LayoutGrid size={20} /><span class="grow">Виджеты Василия</span><span class="muted">{pluralN(STYLES.length, ['стиль', 'стиля', 'стилей'])}</span><ChevronRight size={18} /></button>
       <button class="link" onclick={() => navigate('/packs')}><Package size={20} /><span class="grow">Пакеты материалов</span><ChevronRight size={18} /></button>
       <button class="link" onclick={() => navigate('/settings')}><Settings size={20} /><span class="grow">Настройки и резервная копия</span><ChevronRight size={18} /></button>
       <a class="link" href={TELEGRAM_URL} target="_blank" rel="noreferrer"><Send size={20} /><span class="grow">Чат в Telegram<small>{TELEGRAM_NAME} · новости, вопросы, ошибки</small></span><ChevronRight size={18} /></a>

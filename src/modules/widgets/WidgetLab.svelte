@@ -4,16 +4,16 @@
    * без подписи в точном размере — с неё scripts/media/widget_export.py снимает картинки для Android.
    *   #/widget-lab                                  — все сцены, квадрат и широкая, с примерной подписью
    *   #/widget-lab?scene=floppa&shape=wide&h=440     — одна, без подписи и скруглений
-   *   #/widget-lab?preview=floppa                     — картинка для списка виджетов телефона (с примерной подписью; углы скругляет скрипт)
+   *   #/widget-lab?preview=hello                      — картинка для списка виджетов телефона (с примерной подписью; углы скругляет скрипт)
    */
   import { router } from '$lib/core/router.svelte';
   import WidgetScene from './WidgetScene.svelte';
-  import { SCENE_IDS, SCENES, type SceneId, type WidgetStyleId } from './scenes';
+  import { SCENE_IDS, SCENES, STYLES, type SceneId } from './scenes';
   import { say, details, type Moment } from './voice';
 
   const q = $derived(router.query);
   const one = $derived(q.get('scene') as SceneId | null);
-  const preview = $derived(q.get('preview') as WidgetStyleId | null);
+  const preview = $derived(STYLES.find((style) => style === q.get('preview')));
   const sample: Moment = { sit: 'evening', part: 'evening', streak: 5, due: 12, gap: 1, xp: 0, goal: 50, seed: 3, lesson: { id: 'x', title: 'Смутное время', minutes: 7 }, quiz: { id: 'q', q: 'Полтавская битва — в каком году?', a: '1709', title: 'Полтавская битва' } };
   const morning: Moment = { ...sample, sit: 'morning', part: 'morning', seed: 1 };
 </script>

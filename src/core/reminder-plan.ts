@@ -214,7 +214,7 @@ function say(p: PlanInput, day: number, seed: number, turn: number): Note {
       { route, mood: 'smile', title: 'Первый урок ждёт', body: `«${p.next.title}»${p.next.minutes ? ` — ${minutes(p.next.minutes)} чтения с вопросами` : ''}. Я буду рядом.` },
       { route, mood: 'think', title: 'Начнём историю?', body: `Первый урок — «${p.next.title}». Я уже открыл книгу.` },
       { route, mood: 'idle', title: 'С чего начинается история?', body: `С первого урока: «${p.next.title}». Коротко, с вопросами по ходу чтения.` },
-      { route, mood: 'meh', title: 'Я всё ещё жду', body: 'Лежу, как Шлёпа на диване, и жду первого урока. Пять минут — и мы знакомы с историей поближе.' },
+      { route, mood: 'meh', title: 'Я всё ещё жду', body: 'Лежу на диване и жду первого урока. Пять минут — и мы знакомы с историей поближе.' },
     );
   }
   if (gap <= 1) {
@@ -252,7 +252,7 @@ function say(p: PlanInput, day: number, seed: number, turn: number): Note {
     return pick<Note>(
       turn,
       { route: read, mood: 'sad', title: 'Василий ждёт', body: 'Один урок — и мы снова в строю. Я держу книгу открытой.' },
-      { route: read, mood: 'meh', title: 'Я тут лежу', body: 'Как Шлёпа на диване. Жду, когда вы вернётесь к истории.' },
+      { route: read, mood: 'meh', title: 'Я тут лежу', body: 'Свернулся на диване. Жду, когда вы вернётесь к истории.' },
     );
   }
   return pick<Note>(

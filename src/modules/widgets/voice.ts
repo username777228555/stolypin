@@ -9,7 +9,7 @@
 import { pluralN, WORDS } from '$lib/core/utils/format';
 import type { DayFact, DayQuiz } from '$lib/core/daily';
 import type { PlanLesson } from '$lib/core/reminder-plan';
-import type { SceneId } from './scenes';
+import type { WidgetSceneId } from './scenes';
 
 /**
  * `new` — ещё ни одного занятия; `night` — 23:00–6:00; `morning`/`day`/`evening`/`late` — сегодня ещё не занимались,
@@ -48,7 +48,7 @@ export const answerOut = (m: Moment) => m.sit === 'evening' || m.sit === 'late' 
 
 type Voice = (m: Moment) => string;
 
-const VOICES: Record<SceneId, Voice> = {
+const VOICES: Record<WidgetSceneId, Voice> = {
   hello: (m) => {
     switch (m.sit) {
       case 'new': return pick(m.seed, 'Привет! Я Василий. Начнём?', 'Здравствуйте! Первый урок ждёт');
@@ -204,26 +204,12 @@ const VOICES: Record<SceneId, Voice> = {
       case 'away': return `Царь гневается: ${days(m.gap)} без урока`;
     }
   },
-  floppa: (m) => {
-    switch (m.sit) {
-      case 'new': return '— Шлёпа, планы? — Первый урок.';
-      case 'night': return 'Шлёпа спит. Интервью завтра';
-      case 'morning': return '— Шлёпа, планы? — Урок.';
-      case 'day': return m.due ? `— Ваш комментарий? — ${cards(m.due)}.` : '— Ваш комментарий? — Урок.';
-      case 'evening': return 'Шлёпа ждёт урок. Лёжа.';
-      case 'late': return '— Серия сгорит? — Без комментариев.';
-      case 'done': return 'Шлёпа одобряет';
-      case 'goal': return m.streak >= 2 ? `Шлёпа доволен: ${days(m.streak)} подряд` : 'Шлёпа доволен';
-      case 'lost': return '— Где серия? — Без комментариев.';
-      case 'away': return `Шлёпа ждёт уже ${days(m.gap)}`;
-    }
-  },
 };
 
-export const say = (scene: SceneId, m: Moment): string => VOICES[scene](m);
+export const say = (scene: WidgetSceneId, m: Moment): string => VOICES[scene](m);
 
 /** The second line of a wide widget: what exactly is waiting (the same for all scenes, except the quiz and the fact). */
-export function details(m: Moment, scene?: SceneId): string {
+export function details(m: Moment, scene?: WidgetSceneId): string {
   if (scene === 'hmm' && m.quiz) return answerOut(m) ? `Вопрос дня: ${m.quiz.q}` : 'Вопрос дня. Ответ — вечером, а пока — в приложении';
   if (scene === 'reader' && m.fact && !answerOut(m)) return `${m.fact.date} ${m.fact.year} года — ${m.fact.title}`; // plural-ok: «года» — the year of the date, not a count
   const todo = [
@@ -239,15 +225,15 @@ export function details(m: Moment, scene?: SceneId): string {
   }
 }
 
-const pickScene = (seed: number, ...scenes: SceneId[]): SceneId => scenes[Math.abs(seed) % scenes.length]!;
+const pickScene = (seed: number, ...scenes: WidgetSceneId[]): WidgetSceneId => scenes[Math.abs(seed) % scenes.length]!;
 
 /**
  * «Живой Василий» — the scene that fits the moment. He lives by the clock: waves in the morning, asks the question of
  * the day in the afternoon, waits for the lesson in the evening, falls asleep in his nightcap late in the evening and
  * sleeps at night. Only a streak about to burn keeps him awake after 21:30 («в шоке»). After a lesson he is glad,
- * then lounges like Шлёпа; when you are away, he changes his mood through the day.
+ * also in the evening; when you are away, he changes his mood through the day.
  */
-export function liveScene(m: Moment): SceneId {
+export function liveScene(m: Moment): WidgetSceneId {
   if (m.sit === 'night') return 'sleepy';
   if (m.part === 'late') return m.sit === 'late' && m.streak ? 'shock' : 'sleepy';
   switch (m.sit) {
@@ -258,9 +244,9 @@ export function liveScene(m: Moment): SceneId {
     case 'late': return m.streak ? 'shock' : 'sleepy';
     case 'done':
     case 'goal':
-      if (m.part === 'evening') return m.sit === 'goal' && m.seed % 2 ? 'tsar' : 'floppa';
+      if (m.part === 'evening') return m.sit === 'goal' && m.seed % 2 ? 'tsar' : 'yay';
       return m.part === 'day' && m.seed % 2 ? 'vzhuh' : 'yay';
     case 'lost': return pickScene(m.seed, 'zhdun', 'hello', m.quiz ? 'hmm' : 'yay');
-    case 'away': return m.gap <= 6 ? pickScene(m.seed, 'grumpy', 'zhdun', m.quiz ? 'hmm' : 'shock') : pickScene(m.seed, 'floppa', 'zhdun', 'sleepy');
+    case 'away': return m.gap <= 6 ? pickScene(m.seed, 'grumpy', 'zhdun', m.quiz ? 'hmm' : 'shock') : pickScene(m.seed, 'hello', 'zhdun', 'sleepy');
   }
 }

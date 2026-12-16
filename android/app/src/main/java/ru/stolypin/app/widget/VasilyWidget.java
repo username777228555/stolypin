@@ -37,6 +37,7 @@ public abstract class VasilyWidget extends AppWidgetProvider {
     protected abstract String style();
 
     public static class Live extends VasilyWidget { @Override protected String style() { return "live"; } }
+    /** Original component retained for launchers that have an existing pin. */
     public static class Floppa extends VasilyWidget { @Override protected String style() { return "floppa"; } }
     public static class Hello extends VasilyWidget { @Override protected String style() { return "hello"; } }
     public static class Yay extends VasilyWidget { @Override protected String style() { return "yay"; } }
@@ -50,9 +51,9 @@ public abstract class VasilyWidget extends AppWidgetProvider {
     public static class Knight extends VasilyWidget { @Override protected String style() { return "knight"; } }
     public static class Tsar extends VasilyWidget { @Override protected String style() { return "tsar"; } }
 
-    static final String[] STYLES = { "live", "floppa", "hello", "yay", "hmm", "grumpy", "reader", "sleepy", "vzhuh", "zhdun", "shock", "knight", "tsar" };
+    static final String[] STYLES = { "live", "hello", "yay", "hmm", "grumpy", "reader", "sleepy", "vzhuh", "zhdun", "shock", "knight", "tsar" };
     private static final Class<?>[] PROVIDERS = {
-        Live.class, Floppa.class, Hello.class, Yay.class, Hmm.class, Grumpy.class, Reader.class,
+        Live.class, Hello.class, Yay.class, Hmm.class, Grumpy.class, Reader.class,
         Sleepy.class, Vzhuh.class, Zhdun.class, Shock.class, Knight.class, Tsar.class,
     };
 
@@ -66,6 +67,9 @@ public abstract class VasilyWidget extends AppWidgetProvider {
         AppWidgetManager mgr = AppWidgetManager.getInstance(ctx);
         java.util.List<String> out = new java.util.ArrayList<>();
         for (int k = 0; k < STYLES.length; k++) if (mgr.getAppWidgetIds(new ComponentName(ctx, PROVIDERS[k])).length > 0) out.add(STYLES[k]);
+        if (!out.contains("live") && mgr.getAppWidgetIds(new ComponentName(ctx, Floppa.class)).length > 0) {
+            out.add(0, "live");
+        }
         return out;
     }
 
@@ -91,6 +95,10 @@ public abstract class VasilyWidget extends AppWidgetProvider {
                 render(ctx, mgr, id, STYLES[k], plan);
                 any = true;
             }
+        }
+        for (int id : mgr.getAppWidgetIds(new ComponentName(ctx, Floppa.class))) {
+            render(ctx, mgr, id, "floppa", plan);
+            any = true;
         }
         if (any) scheduleTick(ctx, plan);
     }
@@ -128,10 +136,9 @@ public abstract class VasilyWidget extends AppWidgetProvider {
         if (wide) {
             v.setTextViewText(R.id.more, e.more);
             v.setViewVisibility(R.id.more, e.more.isEmpty() ? View.GONE : View.VISIBLE);
-            // Шлёпа lies on the right of his picture: the text goes on the left.
-            boolean left = "floppa".equals(e.scene);
-            v.setViewVisibility(R.id.gap_left, left ? View.GONE : View.VISIBLE);
-            v.setViewVisibility(R.id.gap_right, left ? View.VISIBLE : View.GONE);
+            // A launcher may reuse RemoteViews inflated with the old scene's alignment.
+            v.setViewVisibility(R.id.gap_left, View.VISIBLE);
+            v.setViewVisibility(R.id.gap_right, View.GONE);
         }
         v.setContentDescription(android.R.id.background, "Василий: " + e.say);
         Intent open = new Intent(ctx, MainActivity.class)

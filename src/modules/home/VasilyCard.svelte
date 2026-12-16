@@ -45,15 +45,15 @@
     if (xp > 0) return { mood: 'smile', say: `Хорошее начало! До цели дня — ещё ${pluralN(goal - xp, WORDS.point)} опыта.` };
     if (gap === undefined) {
       if (winter !== 'off') {
-        if (toNy === 0) return { mood: 'happy', say: 'С Новым годом! Начнём год с первого урока? Я буду рядом.' };
-        if (toNy !== null) return { mood: 'smile', say: 'В предновогодней суете хорошо согреться историей — начнём с первого урока?' };
-        return { mood: 'smile', say: 'За окном зима, а у нас уютно — начнём с первого урока? Я буду рядом.' };
+        if (toNy === 0) return { mood: 'happy', say: 'С Новым годом! Можем начать с урока. План на сегодня уже здесь.' };
+        if (toNy !== null) return { mood: 'smile', say: 'Пока за окном зима, давайте начнём с урока. Остальное найдёте в Эпохах и Практике.' };
+        return { mood: 'smile', say: 'Начнём с урока? Справочники и практика всегда под рукой.' };
       }
-      return { mood: 'smile', say: 'Начнём с первого урока? Я буду рядом.' };
+      return { mood: 'smile', say: 'Начнём с урока? Если захочется выбрать другую эпоху, она есть в Курсе.' };
     }
     if (gap <= 1) {
       const streak = progress.streak ? `Серия — ${pluralN(progress.streak, WORDS.day)}. ` : '';
-      return { mood: 'idle', say: `${streak}${due ? `${pluralN(due, WORDS.card)} ${verb(due)} повторения — покормите меня знаниями?` : 'Продолжим? План на сегодня — чуть ниже.'}` };
+      return { mood: 'idle', say: `${streak}${due ? `${pluralN(due, WORDS.card)} ${verb(due)} повторения — покормите меня знаниями?` : 'Продолжим? На Главной подскажу следующий шаг.'}` };
     }
     if (gap <= 6) return { mood: 'sad', say: 'Я соскучился… Начнём с малого — пять минут?' };
     return { mood: 'sad', say: 'Давно не виделись! Я успел дочитать книгу. Вернёмся с одного урока?' };

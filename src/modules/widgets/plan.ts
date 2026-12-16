@@ -3,11 +3,11 @@
  * должен «жить» сам: утром махать, вечером волноваться за серию, ночью спать, а если вы пропали — скучать. Поэтому
  * телефону отдаётся лента: с какого момента что говорить (по шесть отрезков в день на восемь дней, дальше — одна
  * запись «давно не виделись»). Android показывает последнюю наступившую запись (VasilyWidget.java).
- *   planWidgets(input)  // { t: [...], streak: [...], more: [...], route: [...], styles: { floppa: { say: [...] }, … } }
+ *   planWidgets(input)  // { t: [...], streak: [...], more: [...], route: [...], styles: { hello: { say: [...] }, … } }
  */
 import type { DayFact, DayQuiz } from '$lib/core/daily';
 import type { PlanLesson } from '$lib/core/reminder-plan';
-import { SCENE_IDS, type SceneId, type WidgetStyleId } from './scenes';
+import { SCENE_IDS, type WidgetSceneId, type WidgetStyleId } from './scenes';
 import { details, liveScene, say, type DayPart, type Moment, type Situation } from './voice';
 
 export interface WidgetInput {
@@ -34,7 +34,7 @@ export interface StylePlan {
   more?: string[];
   route?: string[];
   /** «Живой Василий»: the scene of each entry. */
-  scene?: SceneId[];
+  scene?: WidgetSceneId[];
 }
 
 /** Entries share the index: from t[i] on, a widget shows styles[style].say[i]. */
@@ -143,6 +143,6 @@ export function entryAt(plan: WidgetPlan, style: WidgetStyleId, now = Date.now()
     more: s.more?.[i] ?? plan.more[i] ?? '',
     streak: plan.streak[i] ?? 0,
     route: s.route?.[i] ?? plan.route[i] ?? '/',
-    scene: (s.scene?.[i] ?? (style === 'live' ? 'hello' : style)) as SceneId,
+    scene: (s.scene?.[i] ?? (style === 'live' ? 'hello' : style)) as WidgetSceneId,
   };
 }

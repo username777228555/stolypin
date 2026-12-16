@@ -1,14 +1,12 @@
 <script lang="ts">
-  /**
-   * «Знакомство с Василием» — обзор возможностей при первом входе (пока не стоит settings.onboarded) и по кнопке
-   * в настройках (ui.tour). Василий рассказывает о разделах: реплика печатается, пока он «говорит», под ним —
-   * живая мини-сцена раздела. Под конец предлагает поставить «Живого Василия» на главный экран (виджет сам листает
-   * утро → день → вечер → ночь) и зовёт в чат приложения в Telegram, в конце — первый урок или главная. Назад/вперёд: кнопки, стрелки, «Назад» Android.
+  /** Обзор открывается сразу при первом входе. Пропуск сохраняется как обычное завершение;
+   * из Настроек обзор можно открыть снова без повторного первого запуска.
    */
   import { onMount } from 'svelte';
+  import { activateModal } from './modal';
   import { fade, fly } from 'svelte/transition';
   import { backOut, cubicOut } from 'svelte/easing';
-  import { ArrowLeft, ArrowRight, BookOpen, RotateCcw, Target, Check, ChartGantt, Network, Crown, ScrollText, Images, Swords, Crosshair, UserSearch, Flame, Library, MapPin, Layers, BellOff, Plus, Send, Megaphone, MessageCircleQuestionMark, Bug } from '@lucide/svelte';
+  import { ArrowLeft, ArrowRight, BookOpen, RotateCcw, Target, Check, ChartGantt, Network, Crown, ScrollText, Images, Swords, Crosshair, UserSearch, Flame, Library, MapPin, Layers, BellOff, Plus, Send, Megaphone, MessageCircleQuestionMark, Bug, X } from '@lucide/svelte';
   import Vasily, { type VasilyMood } from '$lib/design/components/Vasily.svelte';
   import Button from '$lib/design/components/Button.svelte';
   import TextField from '$lib/design/components/TextField.svelte';
@@ -39,21 +37,22 @@
   let name = $state(settings.name);
   const who = $derived(name.trim());
   const STEPS: Step[] = [
-    { scene: 'hello', mood: 'smile', say: () => 'Здравствуйте! Я Василий, кот учёный. Раньше ходил по цепи у лукоморья, а теперь помогаю готовиться к олимпиадам по истории. Как мне к вам обращаться?' },
-    { scene: 'course', mood: 'idle', where: 'Эпохи → Курс', say: () => `${who ? `Приятно познакомиться, ${who}! ` : ''}Главное здесь — «Курс»: ${pluralN(kb.lessons.length, WORDS.lesson)} от Древней Руси до 2020-х годов. Прочитали, ответили на вопросы, пересказали по памяти, выучили даты. А через 2, 7 и 21 день я напомню повторить.` },
-    { scene: 'plan', mood: 'think', where: 'Главная', say: () => 'Не знаете, с чего начать? На главной каждый день готов план: урок, ошибки, которые пора повторить, и слабое место по «Карте знаний».' },
-    { scene: 'cards', mood: 'idle', where: 'Практика → Карточки', say: () => 'Даты, деятели и термины живут в «Карточках». Я сам слежу, что пора повторить, а что вы и так помните, — только отвечайте честно.' },
-    { scene: 'tests', mood: 'surprised', where: 'Практика → Тесты и Пробники', say: () => 'Тесты в олимпиадных форматах и настоящие пробники: ВсОШ, «Высшая проба», «Изумруд». Каждый ответ ложится в «Карту знаний» — сразу видно, где пробел.' },
-    { scene: 'epochs', mood: 'think', where: 'Эпохи', say: () => 'Для любопытных — «Эпохи»: лента времени, граф связей, лестница правителей, хрестоматия и галерея картин. Я тут могу пропасть на весь вечер.' },
-    { scene: 'games', mood: 'smile', where: 'Практика → Игры', say: () => 'Устанете — поиграем: «Хронология», «Год-снайпер», «Кто я?» и «При ком это было?». Тоже учёба, только незаметная.' },
-    { scene: 'profile', mood: 'idle', where: 'Библиотека · Профиль', say: () => 'В «Библиотеке» — ваши книги и заметки. А в «Профиле» растут чины по Табели о рангах и жалуются ордена — разумеется, за усердие.' },
-    { scene: 'remind', mood: 'smile', where: 'Профиль → Настройки', small: true, say: () => 'Хотите, я буду напоминать о занятиях? Раз в день и по делу: урок на повторение, карточки, вопрос дня. Пропадёте надолго — стану писать реже, а через две недели замолчу.' },
-    { scene: 'widget', mood: 'happy', where: 'Профиль → Виджеты Василия', small: true, say: () => 'А ещё я могу жить у вас на главном экране! Утром помашу, днём задам вопрос дня, вечером подожду урок, а ночью усну в колпаке. Поставить меня туда?' },
-    { scene: 'chat', mood: 'smile', where: 'Профиль → Чат в Telegram', say: () => 'И последнее: у нас есть чат в Telegram. Там новости о новых версиях, там можно задать вопрос, а если я где-то напутал с датой — скажите, исправим. Заглянете?' },
-    { scene: 'finish', mood: 'happy', say: () => `Вот и всё${who ? `, ${who}` : ''}! Захотите послушать меня снова — «Настройки». С чего начнём? И да: меня можно погладить.` },
+    { scene: 'hello', mood: 'smile', say: () => 'Я Василий, кот учёный. Покажу, где найти уроки, справочники и практику. Как к вам обращаться?' },
+    { scene: 'course', mood: 'idle', where: 'Эпохи → Курс', say: () => 'В курсе можно выбрать эпоху или идти по порядку. В уроке есть чтение и вопросы, а пройденное вернётся на повторение.' },
+    { scene: 'plan', mood: 'think', where: 'Главная', say: () => 'Не знаете, с чего начать? На Главной я подскажу следующий урок или повторение. Если уже начали, можно продолжить с того же места.' },
+    { scene: 'cards', mood: 'idle', where: 'Практика → Карточки', say: () => 'Даты, люди и термины можно повторять по карточкам. Оцените, насколько хорошо вспомнили ответ, а я подберу срок следующего повторения.' },
+    { scene: 'tests', mood: 'surprised', where: 'Практика', say: () => 'В Практике есть тесты, олимпиадные пробники и разборы источников. Можно проверить себя на коротком задании или взять целый вариант.' },
+    { scene: 'epochs', mood: 'think', where: 'Эпохи → Справочники', say: () => 'Сверяйте события по ленте времени, ищите людей и понятия, читайте исторические источники. А если хочется рассмотреть эпоху в картинах, есть галерея.' },
+    { scene: 'games', mood: 'smile', where: 'Практика → Игры', say: () => 'Хочется сменить темп? Поиграем: расставим события по порядку, вспомним год или угадаем исторического деятеля.' },
+    { scene: 'profile', mood: 'idle', where: 'Библиотека · Профиль', say: () => 'В Библиотеке можно читать свои книги, сохранять закладки и заметки. В Профиле видны успехи, чины и награды.' },
+    { scene: 'remind', mood: 'smile', where: 'Профиль → Настройки', small: true, say: () => 'Если хотите, я напомню о занятиях. Выберите удобное время или оставьте напоминания выключенными.' },
+    { scene: 'widget', mood: 'happy', where: 'Профиль → Виджеты Василия', small: true, say: () => 'На Android я могу жить и на главном экране. Вот как «Живой Василий» меняется в течение дня.' },
+    { scene: 'chat', mood: 'smile', where: 'Профиль → Чат в Telegram', say: () => 'Нашли ошибку или придумали, как сделать приложение лучше? Об этом можно написать в чате. Заглядывать туда для занятий не нужно.' },
+    { scene: 'finish', mood: 'happy', say: () => `Вот и всё${who ? `, ${who}` : ''}! Давайте к уроку или возвращайтесь на Главную. Этот обзор всегда можно открыть в Настройках.` },
   ];
 
   let step = $state(0);
+  let tourEl: HTMLDialogElement | undefined = $state();
   let dir = $state(1);
   const cur = $derived(STEPS[step]!);
   const text = $derived(cur.say());
@@ -139,17 +138,21 @@
     haptic('select');
     dir = to > step ? 1 : -1;
     step = to;
+    tourEl?.scrollTo({ top: 0 });
   }
   const next = () => go(step + 1);
   const back = () => go(step - 1);
 
   function close() {
+    open = false;
     settings.name = who;
     settings.onboarded = true;
     onclose();
   }
   async function firstLesson() {
+    const seq = router.seq;
     const plan = await duePlan();
+    if (!open || router.seq !== seq) return;
     close();
     navigate(plan.next ? `/lesson/${plan.next.id}` : '/course');
   }
@@ -160,8 +163,7 @@
 
   function onkey(e: KeyboardEvent) {
     const typing = (e.target as HTMLElement | null)?.closest?.('input, textarea');
-    if (e.key === 'Escape') close();
-    else if (typing) return;
+    if (typing || e.altKey || e.ctrlKey || e.metaKey) return;
     else if (e.key === 'ArrowRight') next();
     else if (e.key === 'ArrowLeft') back();
   }
@@ -170,31 +172,41 @@
   // Vasily takes the height left over by the bubble, the scene and the buttons (~620 px on a phone).
   const catSize = $derived(Math.round(Math.max(96, Math.min(230, (vh - 620) * 0.75)) * (cur.small ? 0.62 : 1)));
 
+  let open = true;
+  function androidBack() {
+    if (!open) return false;
+    if (step > 0) back();
+    else close();
+    return true;
+  }
+
   onMount(() => {
+    const oldOverflow = document.documentElement.style.overflow;
     document.documentElement.style.overflow = 'hidden';
-    const off = router.addBackGuard(() => {
-      if (step > 0) back();
-      else close();
-      return true;
-    });
-    return () => {
-      off();
-      document.documentElement.style.overflow = '';
-    };
+    return () => { document.documentElement.style.overflow = oldOverflow; };
   });
 </script>
 
-<svelte:window onkeydown={onkey} bind:innerHeight={vh} />
+<svelte:window bind:innerHeight={vh} />
 
-<div class="tour" class:still={!motionOK()} role="dialog" aria-modal="true" aria-label="Знакомство с приложением" transition:fade={{ duration: 260 }}>
+<dialog
+  class="tour"
+  bind:this={tourEl}
+  class:still={!motionOK()}
+  aria-label="Знакомство с приложением"
+  use:activateModal={{ initial: '.skip', back: androidBack }}
+  onkeydown={onkey}
+  oncancel={(e) => { e.preventDefault(); close(); }}
+  transition:fade={{ duration: motionOK() ? 260 : 0 }}
+>
   <div class="col">
     <header>
       <div class="dots" aria-label="Шаг {step + 1} из {STEPS.length}">
         {#each STEPS as _, i (i)}
-          <button class:on={i === step} class:done={i < step} aria-label="Шаг {i + 1}" onclick={() => go(i)}></button>
+          <button class:on={i === step} class:done={i < step} aria-label="Шаг {i + 1}" aria-current={i === step ? 'step' : undefined} onclick={() => go(i)}></button>
         {/each}
       </div>
-      <button class="skip" onclick={close}>{settings.onboarded ? 'Закрыть' : 'Пропустить'}</button>
+      <button class="skip" type="button" onclick={close}><X size={15} aria-hidden="true" />{settings.onboarded ? 'Закрыть' : 'Пропустить'}</button>
     </header>
 
     <button class="bubble" onclick={() => (typed = text.length)} aria-label="Показать реплику целиком">
@@ -218,7 +230,7 @@
           {#if cur.scene === 'hello'}
             <div class="card">
               <TextField bind:value={name} label="Как к вам обращаться" placeholder="Имя" onenter={next} />
-              <small class="note">Имя нужно только для приветствия на главной.</small>
+              <small class="note">Имя необязательно. Оно нужно только для приветствия на Главной.</small>
             </div>
           {:else if cur.scene === 'course'}
             <div class="card lesson">
@@ -230,10 +242,7 @@
                   {#if i < 3}<i class="arrow">→</i>{/if}
                 {/each}
               </div>
-              <div class="reviews">
-                <span>Повторения:</span>
-                {#each ['через 2 дня', '7', '21'] as r, i (r)}<span class="rev" style="--d: {2.2 + i * 0.3}s">{r}</span>{/each}
-              </div>
+              <div class="reviews"><span class="rev" style="--d: 2.2s">Повторение по расписанию</span></div>
             </div>
           {:else if cur.scene === 'plan'}
             <div class="card rows">
@@ -329,9 +338,9 @@
                 <Button variant={asked || placed.includes('live') ? 'soft' : 'primary'} full icon={asked || placed.includes('live') ? Check : Plus} onclick={placeWidget}>
                   {asked ? 'Подтвердите в окне Android' : placed.includes('live') ? 'Уже на экране · поставить ещё' : 'Поставить на главный экран'}
                 </Button>
-                <small class="note">Это «Живой Василий». Шлёпа, Ждун, Самодержец и ещё девять — в «Профиль → Виджеты Василия».</small>
+                <small class="note">Это «Живой Василий». Другие варианты — в «Профиль → Виджеты Василия».</small>
               {:else}
-                <small class="note">Виджеты работают в приложении для Android. Шлёпа, Ждун, Самодержец и ещё девять стилей — в «Профиль → Виджеты Василия».</small>
+                <small class="note">Виджеты работают в приложении для Android. Другие варианты — в «Профиль → Виджеты Василия».</small>
               {/if}
             </div>
           {:else if cur.scene === 'chat'}
@@ -360,33 +369,68 @@
     </div>
 
     <footer>
-      <Button variant="ghost" icon={ArrowLeft} onclick={back} disabled={step === 0} class={step === 0 ? 'hide' : ''}>Назад</Button>
+      {#if step === 0}
+        <Button variant="secondary" icon={BookOpen} onclick={firstLesson}>К уроку</Button>
+      {:else}
+        <Button variant="ghost" icon={ArrowLeft} onclick={back}>Назад</Button>
+      {/if}
       {#if step < STEPS.length - 1}
-        <Button variant="primary" iconRight={ArrowRight} onclick={next}>{step === 0 ? (who ? 'Знакомьтесь' : 'Дальше') : 'Дальше'}</Button>
+        <Button variant="primary" iconRight={ArrowRight} onclick={next}>Дальше</Button>
       {/if}
     </footer>
   </div>
-</div>
+</dialog>
 
 <style>
   .tour {
     position: fixed;
     inset: 0;
-    z-index: 200;
-    display: flex;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    color: inherit;
     overflow-y: auto;
-    padding: calc(var(--safe-top) + var(--sp-2)) var(--page-x) calc(var(--safe-bottom) + var(--sp-3));
+    padding: 0 var(--page-x) calc(var(--safe-bottom) + var(--sp-3));
+    overscroll-behavior: contain;
     background:
       radial-gradient(120% 60% at 50% 34%, var(--glow), transparent 70%),
       var(--bg);
   }
+  .tour[open] { display: flex; }
   .col { width: 100%; max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--sp-2); min-height: 100%; }
-  header { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
-  .dots { display: flex; gap: 6px; }
-  .dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: var(--r-full); background: var(--line-strong); transition: width var(--dur-3) var(--ease-out), background var(--dur-3); }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-1);
+    flex-shrink: 0;
+    min-height: 44px;
+    margin-inline: calc(-1 * var(--page-x));
+    padding: calc(var(--safe-top) + var(--sp-2)) var(--page-x) var(--sp-1);
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+  }
+  .dots { display: flex; flex: 0 1 auto; gap: clamp(3px, .75vw, 6px); min-width: 0; }
+  .dots button {
+    position: relative; flex: 0 1 8px; width: 8px; min-width: 4px; height: 8px; padding: 0; border: 0;
+    border-radius: var(--r-full); background: var(--line-strong);
+    cursor: pointer; transition: flex-basis var(--dur-3) var(--ease-out), background var(--dur-3);
+  }
+  .dots button::before { content: ''; position: absolute; inset: -12px 0; }
   .dots button.done { background: color-mix(in srgb, var(--accent) 45%, var(--line-strong)); }
-  .dots button.on { width: 24px; background: var(--accent); }
-  .skip { border: 0; background: none; color: var(--ink-3); font: inherit; font-size: var(--text-sm); padding: var(--sp-2) var(--sp-1); }
+  .dots button.on { flex-basis: 24px; width: 24px; background: var(--accent); }
+  .skip {
+    flex: none; display: inline-flex; align-items: center; gap: var(--sp-1);
+    min-height: 44px; border: 0; background: none; color: var(--ink-2); font: inherit;
+    font-size: var(--text-sm); font-weight: 650; padding: var(--sp-1) var(--sp-1);
+    white-space: nowrap; cursor: pointer;
+  }
 
   .bubble {
     position: relative;
@@ -528,7 +572,6 @@
   .finish { display: flex; flex-direction: column; gap: var(--sp-2); margin-top: var(--sp-4); }
 
   footer { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-2); padding-top: var(--sp-3); }
-  footer :global(.hide) { visibility: hidden; }
 
   .still .flip, .still .grades .hot, .still .caret { animation: none; }
 </style>
