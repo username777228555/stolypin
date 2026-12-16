@@ -20,7 +20,7 @@
     active: string | null;
     courseDone: number;
     courseTotal: number;
-    onselect: (period: string | null) => void;
+    onselect: (period: string | null, anchor?: () => HTMLButtonElement | undefined) => void;
   }
   let { epochs, selected, active, courseDone, courseTotal, onselect }: Props = $props();
   const uid = $props.id();
@@ -49,8 +49,12 @@
     return () => cancelAnimationFrame(frame);
   });
 
+  function choosePeriod(period: string | null) {
+    onselect(period, period ? () => cardFor(period) ?? undefined : undefined);
+  }
+
   async function pickFromIndex(period: string | null) {
-    onselect(period);
+    choosePeriod(period);
     indexOpen = false;
     await tick();
     (period ? cardFor(period) : indexToggle)?.focus({ preventScroll: true });
@@ -91,7 +95,7 @@
     {#each epochs as epoch, i (epoch.id)}
       <button type="button" class="atlas-era" class:current={epoch.id === active}
         data-era={epoch.id} aria-pressed={selected === epoch.id}
-        onclick={() => onselect(selected === epoch.id ? null : epoch.id)}>
+        onclick={() => choosePeriod(selected === epoch.id ? null : epoch.id)}>
         <span class="atlas-era-meta">
           <span class="num atlas-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           {#if epoch.id === active}<span class="atlas-now">Сейчас</span>{/if}

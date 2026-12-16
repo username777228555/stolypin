@@ -8,9 +8,9 @@
 </script>
 
 <script lang="ts">
-  import { CalendarClock, CircleCheck } from '@lucide/svelte';
+  import { CalendarClock } from '@lucide/svelte';
   import { kb } from '$lib/core/content/kb.svelte';
-  import { settings } from '$lib/core/settings.svelte';
+  import { motionOK, settings, systemReducedMotion } from '$lib/core/settings.svelte';
   import { formatDuration } from '$lib/core/utils/format';
   import CourseFinishActions, { type CourseFinishStep } from './CourseFinishActions.svelte';
   import { duePlan } from './progress';
@@ -34,6 +34,14 @@
   let progress: EpochRoadmap | undefined = $state();
   let next: CourseFinishStep | null = $state(null);
   let routeReady = $state(false);
+  let animateInk = $state(false);
+  let stamped = false;
+
+  $effect(() => {
+    if (!completion || stamped) return;
+    stamped = true;
+    animateInk = motionOK() && !systemReducedMotion();
+  });
 
   const stamp = $derived.by(() => {
     if (!completion || completion.previous === undefined) return 'Проверка завершена';
@@ -81,12 +89,22 @@
   });
 </script>
 
-<div class="lesson-check-summary">
+<div class="lesson-check-summary" class:inking={animateInk && motionOK()}>
   <header class="lesson-result-title">
-    <p class="eyebrow"><CircleCheck size={16} aria-hidden="true" /> {stamp}</p>
+    <p class="eyebrow">
+      {#if completion}
+        <svg class="lesson-seal" viewBox="0 0 22 22" width="22" height="22" aria-hidden="true" focusable="false">
+          <circle class="seal-rim" cx="11" cy="11" r="8.5" pathLength="1" />
+          <circle class="seal-inner" cx="11" cy="11" r="6.3" />
+          <path class="seal-check" d="m7.8 11 2.1 2.2 4.3-4.4" pathLength="1" />
+        </svg>
+      {/if}
+      {stamp}
+    </p>
     <h1>{title}</h1>
   </header>
   <div class="lesson-result-score">
+    {#if completion}<span class="score-ink" aria-hidden="true"></span>{/if}
     <div class="score-number num"><strong>{Math.round(points / total * 100)}%</strong><small>от максимума</small></div>
     <div class="score-detail">
       <strong>Без ошибок: {correct} из {total}</strong>
@@ -115,9 +133,26 @@
   .lesson-check-summary { width: 100%; display: grid; gap: var(--sp-2); text-align: left; overflow-wrap: anywhere; }
   .lesson-result-title { display: grid; gap: var(--sp-1); }
   .lesson-result-title p { display: flex; gap: var(--sp-1); align-items: center; color: var(--accent); }
-  .lesson-result-title p :global(svg) { flex: none; }
+  .lesson-seal { flex: none; color: var(--accent); overflow: visible; }
+  .lesson-seal circle, .lesson-seal path { fill: none; stroke: currentColor; }
+  .seal-rim { stroke-width: 1.55; }
+  .seal-inner { stroke-width: .7; opacity: .48; }
+  .seal-check { stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
+  .lesson-check-summary.inking .lesson-seal { animation: seal-press 310ms cubic-bezier(.16, 1, .32, 1) both; }
+  .lesson-check-summary.inking .seal-rim { animation: seal-rim 300ms ease-out both; }
+  .lesson-check-summary.inking .seal-check { animation: seal-rim 220ms ease-out 105ms both; }
+  @keyframes seal-press {
+    0% { opacity: .15; transform: scale(1.34) rotate(-8deg); }
+    65% { opacity: 1; transform: scale(.94) rotate(2deg); }
+    100% { opacity: 1; transform: none; }
+  }
+  @keyframes seal-rim {
+    from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  }
   .lesson-result-title h1 { font-size: var(--text-2xl); line-height: 1.15; text-wrap: pretty; }
   .lesson-result-score {
+    position: relative;
     display: grid;
     grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
     gap: var(--sp-3);
@@ -126,6 +161,28 @@
     border: 1px solid var(--line);
     border-radius: var(--r-md);
     background: var(--accent-soft);
+  }
+  .score-ink {
+    position: absolute;
+    inset-block: var(--sp-2);
+    inset-inline-start: -1px;
+    inline-size: 3px;
+    border-radius: var(--r-full);
+    background: var(--accent);
+    opacity: .86;
+    pointer-events: none;
+    transform-origin: top;
+  }
+  .lesson-check-summary.inking .score-ink { animation: score-ink 280ms cubic-bezier(.22,.74,.19,1) 90ms both; }
+  @keyframes score-ink {
+    from { opacity: 0; transform: scaleY(0); }
+    to { opacity: .86; transform: scaleY(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lesson-check-summary.inking .lesson-seal,
+    .lesson-check-summary.inking .seal-rim,
+    .lesson-check-summary.inking .seal-check,
+    .lesson-check-summary.inking .score-ink { animation: none; }
   }
   .score-number { display: grid; }
   .score-number strong { color: var(--accent); font-family: var(--font-display); font-size: var(--text-2xl); line-height: 1; }

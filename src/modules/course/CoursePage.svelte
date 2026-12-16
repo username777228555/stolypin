@@ -34,7 +34,7 @@
   import { kb } from '$lib/core/content/kb.svelte';
   import type { LessonItem } from '$lib/core/content/schema';
   import { router } from '$lib/core/router.svelte';
-  import { motionOK, settings } from '$lib/core/settings.svelte';
+  import { motionOK, settings, systemReducedMotion } from '$lib/core/settings.svelte';
   import { haptic } from '$lib/core/platform';
   import { openSheet, toast } from '$lib/core/ui.svelte';
   import { pluralN, WORDS } from '$lib/core/utils/format';
@@ -49,6 +49,7 @@
   import { computeOlympiadPlan, formatGoalDate } from './olymp-plan';
   import OlympiadGoalSheet from './OlympiadGoalSheet.svelte';
   import CourseAtlas, { type CourseAtlasEntry } from './CourseAtlas.svelte';
+  import AtlasPassage, { type Passage } from './AtlasPassage.svelte';
 
   interface CourseView {
     period: string | null;
@@ -74,6 +75,30 @@
   let expanded = $state<Record<string, boolean>>(restored?.expanded ?? {});
   let openBranches = $state<Record<string, boolean>>(restored?.branches ?? {});
   let pageEl = $state<HTMLElement | null>(null);
+  let studyEl = $state<HTMLElement>();
+  let passage = $state<Passage>();
+  let passageTicket = 0;
+  let passageFrame = 0;
+  let passageTimer: ReturnType<typeof setTimeout> | undefined;
+
+  function clearPassage() {
+    passageTicket++;
+    cancelAnimationFrame(passageFrame);
+    clearTimeout(passageTimer);
+    passage = undefined;
+  }
+
+  $effect(() => { if (!motionOK()) clearPassage(); });
+  onMount(() => {
+    const preference = matchMedia('(prefers-reduced-motion: reduce)');
+    preference.addEventListener('change', clearPassage);
+    window.addEventListener('resize', clearPassage);
+    return () => {
+      preference.removeEventListener('change', clearPassage);
+      window.removeEventListener('resize', clearPassage);
+      clearPassage();
+    };
+  });
 
   // The filters and open groups belong to this history entry, not to the app-wide route or profile.
   $effect(() => {
@@ -102,9 +127,42 @@
     (origin ?? pageEl.querySelector<HTMLElement>('.lesson-filters [aria-pressed="true"]'))?.focus({ preventScroll: true });
   }
 
-  function selectPeriod(periodId: string | null) {
+  function selectPeriod(periodId: string | null, anchor?: () => HTMLButtonElement | undefined) {
+    // Update the actual recommendation first; the ink must never gate the action.
+    const previousDestination = recommendation?.href;
+    clearPassage();
+    const ticket = passageTicket;
     selectedPeriod = periodId;
     if (periodId) expanded[periodId] = true;
+    if (!periodId || !anchor || !motionOK() || systemReducedMotion() ||
+        !recommendation || recommendation.href === previousDestination) return;
+
+    void tick().then(() => {
+      if (ticket !== passageTicket) return;
+      passageFrame = requestAnimationFrame(() => {
+        if (ticket !== passageTicket || !motionOK() || systemReducedMotion()) return;
+        const card = anchor();
+        const rail = card?.parentElement;
+        if (!card || !rail || !studyEl?.isConnected) return;
+        // The atlas has already recentered after closing the picker. Clip to its real visible width.
+        const origin = card.getBoundingClientRect();
+        const viewport = rail.getBoundingClientRect();
+        const target = studyEl.getBoundingClientRect();
+        const left = Math.max(origin.left, viewport.left, target.left + 5);
+        const right = Math.min(origin.right, viewport.right, target.right - 5);
+        const height = target.top - origin.bottom;
+        if (right - left < 16 || height < 7 || height > 36 ||
+            target.top < 0 || target.top > window.innerHeight) return;
+        passage = {
+          id: ticket,
+          start: (left + right) / 2 - target.left,
+          end: 19,
+          width: target.width,
+          height,
+        };
+        passageTimer = setTimeout(() => { if (ticket === passageTicket) passage = undefined; }, 525);
+      });
+    });
   }
 
   function selectFilter(filter: LessonFilter) {
@@ -296,7 +354,10 @@
     {:else}
       <div class="atlas-preview-space" aria-hidden="true"></div>
     {/if}
-    <section class="study-block" aria-label="Ближайший шаг" aria-busy={!loaded}>
+    <section class="study-block" aria-label="Ближайший шаг" aria-busy={!loaded} bind:this={studyEl}>
+      {#if passage}
+        {#key passage.id}<AtlasPassage trail={passage} />{/key}
+      {/if}
       {#if loaded && recommendation}
         <Card padding="sm" class="course-next">
           <div class="step-top">
@@ -578,7 +639,7 @@
 <style>
   .course { overflow-wrap: anywhere; }
   .atlas-preview-space { min-height: 137px; }
-  .study-block { margin: var(--sp-2) 0; }
+  .study-block { position: relative; margin: var(--sp-2) 0; }
   .study-block[aria-busy='true'] { min-height: 132px; }
   .course :global(.course-next) {
     display: flex;
