@@ -90,7 +90,7 @@ export interface WsoshScoreInput {
   periodCorrect: boolean;
   /** When the user filtered the pool to a single epoch, period selection must not award free points. */
   periodPreFiltered?: boolean;
-  yearScore: number; // 0..1
+  yearScore: number | null; // 0..1, or null when dating is not graded
   usedHint?: boolean;
   /** Step 2: 2 criteria for historical moment (context + problem/challenge) */
   momentChecks: number; // 0..2
@@ -112,7 +112,7 @@ export interface WsoshBreakdown {
 
 export interface WsoshScoreResult {
   points: number; // 0..50
-  maxPoints: 50;
+  maxPoints: 45 | 50;
   score: number; // 0..1
   percent: number; // 0..100
   xp: number;
@@ -440,10 +440,10 @@ export function explainGenreTrap(picked: SourceGenre, correct: SourceGenre): str
 }
 
 /** Evaluates a student's year guess against the document's canonical year span. */
-export function evaluateYearGuess(guessYear: number, years?: YearSpan): YearEvaluation {
-  if (!years) {
-    return { verdict: 'exact', diff: 0, score: 1, label: 'Дата учтена' };
-  }
+export function evaluateYearGuess(guessYear: number, years: YearSpan): YearEvaluation;
+export function evaluateYearGuess(guessYear: number, years?: YearSpan): YearEvaluation | null;
+export function evaluateYearGuess(guessYear: number, years?: YearSpan): YearEvaluation | null {
+  if (!years) return null;
   const diff =
     guessYear < years.min
       ? years.min - guessYear
@@ -519,16 +519,18 @@ export function resolveProjectTasks(project: DocumentProject): ProjectTaskItem[]
  *   2. Характеристика источника:           max 15 (6 genre by purpose + 9 external/internal criticism)
  *   3. Основная часть (задачи по тексту):  max 18
  *   4. Заключение (вывод + потенциал):     max 7
- * Total: 0..50 points.
+ * With no date key, the 5 dating/epoch points are unavailable. Other blocks stay the same.
  */
 export function scoreWsoshProject(input: WsoshScoreInput): WsoshScoreResult {
-  const yearScore = Math.max(0, Math.min(1, input.yearScore));
+  const gradingDate = input.yearScore !== null;
+  const maxPoints = gradingDate ? 50 : 45;
+  const yearScore = Math.max(0, Math.min(1, input.yearScore ?? 0));
 
   // Block 1 (max 10): 5 pts dating/epoch (fair when pre-filtered!) + 5 pts moment criteria (2 checks)
   const datingRaw = input.periodPreFiltered
     ? yearScore * 5
     : (input.periodCorrect ? 2 : 0) + yearScore * 3;
-  const datingPts = Math.max(0, datingRaw - (input.usedHint ? 1 : 0));
+  const datingPts = gradingDate ? Math.max(0, datingRaw - (input.usedHint ? 1 : 0)) : 0;
   const momentCheckPts = (Math.max(0, Math.min(2, input.momentChecks)) / 2) * 5;
   const moment = Math.round(Math.min(10, datingPts + momentCheckPts));
 
@@ -548,13 +550,15 @@ export function scoreWsoshProject(input: WsoshScoreInput): WsoshScoreResult {
   const clampedConcl = Math.max(0, Math.min(2, input.conclusionChecks));
   const conclusion = clampedConcl === 2 ? 7 : clampedConcl === 1 ? 4 : 0;
 
-  const points = Math.max(0, Math.min(50, moment + source + tasks + conclusion));
-  const score = Math.round((points / 50) * 100) / 100;
-  const percent = Math.round((points / 50) * 100);
+  const points = Math.max(0, Math.min(maxPoints, moment + source + tasks + conclusion));
+  const percent = Math.round((points / maxPoints) * 100);
+  const score = percent / 100;
   const xp = Math.max(12, Math.round(14 + score * 30));
 
   let verdict: string;
-  if (points >= 43) {
+  if (!gradingDate) {
+    verdict = 'Вид источника сверен с ключом, дата и эпоха не оцениваются. Остальные баллы — по вашим отметкам.';
+  } else if (points >= 43) {
     verdict = 'Уровень победителя ЗЭ ВсОШ: точная атрибуция, критика источника и аргументация по тексту';
   } else if (points >= 34) {
     verdict = 'Сильная работа уровня призёра РЭ/ЗЭ — мелкие детали легко добрать по критериям';
@@ -566,7 +570,7 @@ export function scoreWsoshProject(input: WsoshScoreInput): WsoshScoreResult {
 
   return {
     points,
-    maxPoints: 50,
+    maxPoints,
     score,
     percent,
     xp,

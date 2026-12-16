@@ -21,6 +21,7 @@ const project: DocumentProject = {
   sectionTitle: 'Реформы',
   title: 'Документ',
   date: '1861',
+  years: { primary: 1861, min: 1861, max: 1861 },
   genre: 'law',
   excerpt: 'Отрывок из исторического источника',
   clues: ['Слово-улика'],
@@ -80,6 +81,17 @@ test('does not resume corrupt state, out-of-range task grades, or a locked step'
   const badPeriod = draft();
   badPeriod.attempt.givenPeriod = 'c18';
   assert.ok(!canResumeProjectDraft(badPeriod, project));
+});
+
+test('keeps the existing fingerprint and resumes both old guessed and new skipped undated drafts', () => {
+  const undated = { ...project, date: 'Текст по публикации НИУ ВШЭ', years: undefined };
+  const old = draft();
+  old.documentVersion = projectDocumentVersion(undated);
+  old.attempt.yearInput = '1981';
+  assert.ok(canResumeProjectDraft(old, undated));
+  const skipped = { ...old, attempt: { ...old.attempt, yearInput: '', pickedPeriod: '', givenPeriod: null } };
+  assert.ok(canResumeProjectDraft(skipped, undated));
+  assert.ok(!canResumeProjectDraft({ ...skipped, documentVersion: projectDocumentVersion(project) }, project));
 });
 
 test('an untouched or now-empty attempt does not create a draft; a hint or partial date entry does', () => {

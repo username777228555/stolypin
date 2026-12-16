@@ -20,6 +20,6 @@ export default defineModule({
     { hub: 'explore', title: 'Курс', description: 'Уроки по эпохам: объяснение, вопросы, повторение', icon: BookOpen, href: '/course', order: 1, tint: '#7c1d2b' },
     { hub: 'explore', title: 'Сквозные линии', description: 'Маршруты через века: таблицы, сравнения и эссе', icon: Route, href: '/course/themes', order: 2, tint: '#2d5a4c' },
     { hub: 'explore', title: 'Споры историков', description: 'Позиции и работы для эссе: конспект и тренировка', icon: Scale, href: '/course/debates', order: 3, tint: '#b5842c' },
-    { hub: 'practice', title: 'Исторический проект', description: 'Разбор 259 источников по критериям ВсОШ (50 баллов)', icon: ScrollText, href: '/course/projects', order: 17, tint: '#8f2d38' },
+    { hub: 'practice', title: 'Исторический проект', description: 'Разбор источников по шкале тренажёра: 45 или 50 баллов', icon: ScrollText, href: '/course/projects', order: 17, tint: '#8f2d38' },
   ],
 });

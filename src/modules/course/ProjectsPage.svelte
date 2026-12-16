@@ -115,7 +115,8 @@
   let onlyUnsolved = $state(false);
   let query = $state('');
   let filtersOpen = $state(false);
-  let doneMap = $state<ProjectProgressMap>({});
+  // Replaced as a whole; nested records must stay cloneable for IndexedDB.
+  let doneMap = $state.raw<ProjectProgressMap>({});
 
   const scopedProjects = $derived(
     filterProjects(allProjects, {
@@ -352,15 +353,16 @@
     current && attempt.pickedGenre ? explainGenreTrap(attempt.pickedGenre, current.genre) : undefined,
   );
 
+  const gradingYears = $derived(current?.years);
   const parsedYear = $derived(projectYear(attempt.yearInput));
 
   const yearEval = $derived.by(() => {
     if (!current || !attempt.dateSubmitted || parsedYear === null) return null;
-    return evaluateYearGuess(parsedYear, current.years);
+    return evaluateYearGuess(parsedYear, gradingYears);
   });
 
   const periodCorrect = $derived(
-    Boolean(current && attempt.dateSubmitted && (periodPreFiltered || attempt.pickedPeriod === current.period)),
+    Boolean(current && gradingYears && attempt.dateSubmitted && (periodPreFiltered || attempt.pickedPeriod === current.period)),
   );
 
   const step1Done = $derived(attempt.pickedGenre !== null && attempt.dateSubmitted);
@@ -388,7 +390,7 @@
       genreCorrect,
       periodCorrect,
       periodPreFiltered,
-      yearScore: yearEval?.score ?? 0,
+      yearScore: gradingYears ? (yearEval?.score ?? 0) : null,
       usedHint: attempt.hintLevel > 0,
       momentChecks: attempt.momentChecks.filter(Boolean).length,
       sourceChecks: attempt.sourceChecks.filter(Boolean).length,
@@ -406,12 +408,18 @@
 
   function submitDating(e?: Event) {
     e?.preventDefault();
-    if (!current || attempt.dateSubmitted || parsedYear === null) return;
+    if (!current || !gradingYears || attempt.dateSubmitted || parsedYear === null) return;
     if (!periodPreFiltered && !attempt.pickedPeriod) return;
     attempt.dateSubmitted = true;
-    const ev = evaluateYearGuess(parsedYear, current.years);
+    const ev = evaluateYearGuess(parsedYear, gradingYears);
     const ok = (periodPreFiltered || attempt.pickedPeriod === current.period) && ev.score >= 0.75;
     haptic(ok ? 'success' : 'error');
+  }
+
+  function revealUndated() {
+    if (!current || gradingYears || attempt.dateSubmitted || attempt.pickedGenre === null) return;
+    attempt.dateSubmitted = true;
+    haptic('tap');
   }
 
   function toggleMomentCheck(idx: number) {
@@ -436,7 +444,7 @@
     finishing = true;
     const genreOk = genreCorrect;
     const periodOk = periodCorrect;
-    const qCount = 2 + activeTasks.length;
+    const qCount = 1 + Number(Boolean(gradingYears)) + activeTasks.length;
     const hitsCount = (genreOk ? 1 : 0) +
       ((yearEval?.score ?? 0) >= 0.75 ? 1 : 0) +
       Object.values(attempt.taskGrades).filter(Boolean).length;
@@ -471,10 +479,10 @@
         toast('Результат сохранён, но не удалось удалить черновик.', 'error');
       }
     }
-    haptic(result.points >= 34 ? 'success' : 'tap');
+    haptic(result.percent >= 68 ? 'success' : 'tap');
     finishing = false;
 
-    const analysisScore = (result.breakdown.moment + result.breakdown.tasks + result.breakdown.conclusion) / 35;
+    const analysisScore = (result.breakdown.moment + result.breakdown.tasks + result.breakdown.conclusion) / (result.maxPoints - 15);
     logAnswer({ period: doc.period, skill: 'sources', entity: doc.source, type: 'open', score: result.score, src: 'project' });
     logAnswer({
       period: doc.period,
@@ -538,7 +546,7 @@
       ? `Урок: ${activeLesson.title}`
       : activeTheme
         ? `Линия: ${activeTheme.title}`
-        : 'Источниковедение ВсОШ · 50 баллов'}
+        : 'Источниковедение ВсОШ'}
     back={activeLesson
       ? `/lesson/${activeLesson.id}`
       : activeTheme
@@ -551,7 +559,7 @@
       <span class="muted small">
         Разобрано <strong class="num">{stats.solved}</strong> из {pluralN(stats.total, WORDS.project)}
         {#if stats.solved > 0}
-          · средний балл <strong class="num">{Math.round(stats.avgScore * 50)}/50</strong>
+          · средний результат <strong class="num">{Math.round(stats.avgScore * 100)}%</strong>
         {/if}
       </span>
       <button
@@ -639,7 +647,7 @@
               if (!(await changeTrainerFilter(() => { onlyUnsolved = checked; }))) input.checked = onlyUnsolved;
             }}
           />
-          <span>Только неосвоенные (&lt; 35/50 б.)</span>
+          <span>Только неосвоенные (&lt; 70%)</span>
         </label>
         {#if hasFilters}
           <button
@@ -726,7 +734,7 @@
                       .join(' · ')}
                   </p>
                 {:else}
-                  <span class="paper-tag">Слепой документ ВсОШ · даты скрыты как […]</span>
+                  <span class="paper-tag">{gradingYears ? 'Слепой документ ВсОШ · даты скрыты как […]' : 'Слепой разбор · без проверки даты'}</span>
                   <h2 class="paper-title">Атрибутируйте источник по тексту</h2>
                   <p class="paper-sub">
                     Ищите в тексте термины, титулы, учреждения, упоминания событий и стиль речи
@@ -752,7 +760,7 @@
                     onclick={() => (attempt.hintLevel = Math.min(2, attempt.hintLevel + 1))}
                   >
                     <Lightbulb size={14} />
-                    <span>Улика (−1 б.)</span>
+                    <span>{gradingYears ? 'Улика (−1 б.)' : 'Улика (без штрафа)'}</span>
                   </button>
                 {/if}
                 <button type="button" class="tool-btn" onclick={otherProject} disabled={finishing} title="Загрузить другой источник">
@@ -778,7 +786,7 @@
 
             {#if attempt.dateSubmitted && current.clues.length > 0}
               <div class="clues-strip" use:refClicks>
-                <span class="lbl">Слова-улики для атрибуции и датировки</span>
+                <span class="lbl">{gradingYears ? 'Слова-улики для атрибуции и датировки' : 'Слова-улики для атрибуции'}</span>
                 <ul class="clues-list">
                   {#each current.clues as clue, i (i)}
                     <li>{@html lessonInline(clue)}</li>
@@ -874,74 +882,86 @@
 
               <hr class="sep" />
 
-              <div class="block-head">
-                <span class="eyebrow">Шаг 1б · Атрибуция и датировка (до 5 б.)</span>
-                <h3>К какому времени относится документ?</h3>
-              </div>
+              {#if gradingYears}
+                <div class="block-head">
+                  <span class="eyebrow">Шаг 1б · Атрибуция и датировка (до 5 б.)</span>
+                  <h3>К какому времени относится документ?</h3>
+                </div>
 
-              <form class="dating-form" onsubmit={submitDating}>
-                {#if periodPreFiltered}
-                  <p class="prefilter-note">
-                    Эпоха уже задана фильтром ({kb.periodById.get(attempt.givenPeriod!)?.short}) — в зачёт идёт точность указанного года.
-                  </p>
-                {:else}
-                  <label class="f-field">
-                    <span class="f-lbl">Историческая эпоха</span>
-                    <select
-                      class="f-select"
-                      bind:value={attempt.pickedPeriod}
-                      disabled={attempt.dateSubmitted}
-                    >
-                      <option value="">Выберите эпоху…</option>
-                      {#each kb.periods as p (p.id)}
-                        <option value={p.id}>{p.short} ({p.from}–{p.to})</option>
-                      {/each}
-                    </select>
-                  </label>
-                {/if}
-
-                <div class="year-row">
-                  <label class="f-field grow">
-                    <span class="f-lbl">Предполагаемый год создания (напр., 1861)</span>
-                    <input
-                      type="text"
-                      inputmode="numeric"
-                      pattern={'[0-9]{3,4}'}
-                      class="f-input num"
-                      placeholder="Введите год…"
-                      bind:value={attempt.yearInput}
-                      disabled={attempt.dateSubmitted}
-                    />
-                  </label>
-                  {#if !attempt.dateSubmitted}
-                    <Button
-                      type="submit"
-                      size="sm"
-                      disabled={parsedYear === null || (!periodPreFiltered && !attempt.pickedPeriod)}
-                    >
-                      Проверить
-                    </Button>
+                <form class="dating-form" onsubmit={submitDating}>
+                  {#if periodPreFiltered}
+                    <p class="prefilter-note">
+                      Эпоха уже задана фильтром ({kb.periodById.get(attempt.givenPeriod!)?.short}) — в зачёт идёт точность указанного года.
+                    </p>
+                  {:else}
+                    <label class="f-field">
+                      <span class="f-lbl">Историческая эпоха</span>
+                      <select
+                        class="f-select"
+                        bind:value={attempt.pickedPeriod}
+                        disabled={attempt.dateSubmitted}
+                      >
+                        <option value="">Выберите эпоху…</option>
+                        {#each kb.periods as p (p.id)}
+                          <option value={p.id}>{p.short} ({p.from}–{p.to})</option>
+                        {/each}
+                      </select>
+                    </label>
                   {/if}
-                </div>
-              </form>
 
-              {#if attempt.dateSubmitted && yearEval}
-                <div
-                  class="feedback"
-                  class:ok={periodCorrect && yearEval.score >= 0.75}
-                  class:bad={!periodCorrect || yearEval.score < 0.4}
-                >
-                  <strong>{yearEval.label} · {current.date ?? current.year}</strong>
-                  <p>
-                    Эпоха: <strong>{kb.periodById.get(current.period)?.short}</strong>
-                    {#if !periodPreFiltered}
-                      ({periodCorrect ? 'угадана верно' : 'выбрана другая эпоха'})
+                  <div class="year-row">
+                    <label class="f-field grow">
+                      <span class="f-lbl">Предполагаемый год создания (напр., 1861)</span>
+                      <input
+                        type="text"
+                        inputmode="numeric"
+                        pattern={'[0-9]{3,4}'}
+                        class="f-input num"
+                        placeholder="Введите год…"
+                        bind:value={attempt.yearInput}
+                        disabled={attempt.dateSubmitted}
+                      />
+                    </label>
+                    {#if !attempt.dateSubmitted}
+                      <Button
+                        type="submit"
+                        size="sm"
+                        disabled={parsedYear === null || (!periodPreFiltered && !attempt.pickedPeriod)}
+                      >
+                        Проверить
+                      </Button>
                     {/if}
-                    {#if attempt.hintLevel > 0}
-                      · использована подсказка (−1 б.)
-                    {/if}
-                  </p>
+                  </div>
+                </form>
+
+                {#if attempt.dateSubmitted && yearEval}
+                  <div
+                    class="feedback"
+                    class:ok={periodCorrect && yearEval.score >= 0.75}
+                    class:bad={!periodCorrect || yearEval.score < 0.4}
+                  >
+                    <strong>{yearEval.label} · {current.date ?? current.year}</strong>
+                    <p>
+                      Эпоха: <strong>{kb.periodById.get(current.period)?.short}</strong>
+                      {#if !periodPreFiltered}
+                        ({periodCorrect ? 'угадана верно' : 'выбрана другая эпоха'})
+                      {/if}
+                      {#if attempt.hintLevel > 0}
+                        · использована подсказка (−1 б.)
+                      {/if}
+                    </p>
+                  </div>
+                {/if}
+              {:else}
+                <div class="block-head">
+                  <h3>Датировка не оценивается</h3>
+                  <p class="muted small">В материалах нет даты, с которой можно сверить ответ. Дату и эпоху не нужно угадывать; за остальные части можно получить до 45 баллов.</p>
                 </div>
+                {#if !attempt.dateSubmitted}
+                  <Button full variant="secondary" disabled={attempt.pickedGenre === null} onclick={revealUndated}>
+                    Открыть сведения
+                  </Button>
+                {/if}
               {/if}
 
               {#if step1Done}
@@ -1141,14 +1161,14 @@
                     Назад
                   </Button>
                   <Button size="sm" icon={CircleCheck} loading={finishing} onclick={finishProject}>
-                    Подвести итог (50 баллов)
+                    Подвести итог ({wsoshResult?.maxPoints} баллов)
                   </Button>
                 </div>
               {:else if wsoshResult}
                 <div class="scorecard">
                   <div class="sc-top">
                     <div class="sc-num num">
-                      <strong>{wsoshResult.points}</strong><span>/ 50</span>
+                      <strong>{wsoshResult.points}</strong><span>/ {wsoshResult.maxPoints}</span>
                     </div>
                     <div class="grow">
                       <strong class="sc-title">Ведомость исторического проекта</strong>
@@ -1160,8 +1180,8 @@
                   <table class="sc-table">
                     <tbody>
                       <tr>
-                        <td>1. Момент и датировка</td>
-                        <td class="num sc-pts">{wsoshResult.breakdown.moment} / 10</td>
+                        <td>1. {gradingYears ? 'Момент и датировка' : 'Исторический момент'}</td>
+                        <td class="num sc-pts">{wsoshResult.breakdown.moment} / {wsoshResult.maxPoints - 40}</td>
                       </tr>
                       <tr>
                         <td>2. Критика источника (вид + анализ)</td>
@@ -1240,11 +1260,12 @@
               <div class="cat-top">
                 <span class="cat-meta">
                   {GENRES[doc.genre].label} · {doc.date ?? doc.year ?? 'без даты'}
+                  {#if !doc.years} · дата не оценивается{/if}
                   {#if period} · {period.short}{/if}
                 </span>
                 {#if rec}
-                  <span class="cat-score num" class:good={(rec.bestPoints ?? Math.round(rec.bestScore * 50)) >= 35}>
-                    {rec.bestPoints ?? Math.round(rec.bestScore * 50)}/50
+                  <span class="cat-score num" class:good={rec.bestScore >= 0.7}>
+                    {doc.years ? (rec.bestPoints ?? Math.round(rec.bestScore * 50)) + '/50' : Math.round(rec.bestScore * 100) + '%'}
                   </span>
                 {/if}
               </div>
@@ -1275,6 +1296,7 @@
           источнику. Жюри оценивает не пересказ учебника, а <strong>внешнюю и внутреннюю критику текста</strong> и
           доказательность выводов.
         </p>
+        <p class="muted small">В тренажёре без ключа к дате этот этап не оценивается: максимум — 45 баллов.</p>
 
         <table class="crit-tbl">
           <tbody>

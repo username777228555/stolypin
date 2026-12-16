@@ -37,12 +37,22 @@ describe('Historical Project (WSOSh 50-point methodology)', () => {
   const lessons = loadAllLessons();
   const projects = extractDocumentProjects(lessons);
 
-  it('extracts all 259 document blocks with parseable dates and non-empty excerpts', () => {
+  it('extracts project excerpts independently of whether a date key exists', () => {
     assert.ok(projects.length >= 250, `Expected >= 250 docs, got ${projects.length}`);
     for (const p of projects) {
       assert.ok(p.excerpt.trim().length > 20, `Empty excerpt on ${p.id}`);
-      assert.ok(p.years, `Missing parsed year span on ${p.id} (${p.date})`);
     }
+  });
+
+  it('does not infer a key from the publication note of the real undated Russkaya Pravda project', () => {
+    const project = projects.find(({ id }) => id === 'l-ancient-obshchestvo:s1:doc0');
+    assert.ok(project);
+    assert.equal(project.source, 's-russkaya-pravda-zakup-i-ryadovich');
+    assert.match(project.date ?? '', /публикации НИУ ВШЭ/);
+    assert.equal(project.year, undefined);
+    assert.equal(project.years, undefined);
+    assert.equal(evaluateYearGuess(1113, project.years), null);
+    assert.equal(evaluateYearGuess(1981, project.years), null);
   });
 
   it('official WSOSh criteria table sums strictly to 50 points', () => {
@@ -111,6 +121,32 @@ describe('Historical Project (WSOSh 50-point methodology)', () => {
         assert.equal(tasks.length, p.questions.length);
         assert.equal(tasks[0]!.isSynthetic, false);
       }
+    }
+  });
+
+  it('scores an ungraded date out of 45 without awarding period points or deducting the hint', () => {
+    const answer = {
+      genreCorrect: true,
+      periodCorrect: true,
+      yearScore: null,
+      momentChecks: 2,
+      sourceChecks: 3,
+      tasksHit: 2,
+      tasksTotal: 2,
+      conclusionChecks: 2,
+    };
+    for (const periodPreFiltered of [false, true]) {
+      const full = scoreWsoshProject({ ...answer, periodPreFiltered });
+      assert.deepEqual(scoreWsoshProject({ ...answer, periodPreFiltered, usedHint: true }), full);
+      assert.deepEqual(full.breakdown, { moment: 5, source: 15, tasks: 18, conclusion: 7 });
+      assert.equal(full.points, 45);
+      assert.equal(full.maxPoints, 45);
+      assert.equal(full.score, 1);
+      assert.equal(full.percent, 100);
+      const partial = scoreWsoshProject({ ...answer, periodPreFiltered, momentChecks: 0 });
+      assert.equal(partial.points, 40);
+      assert.equal(partial.percent, 89);
+      assert.equal(partial.breakdown.moment, 0);
     }
   });
 

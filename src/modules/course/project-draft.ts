@@ -107,7 +107,8 @@ export function canResumeProjectDraft(draft: ProjectDraft, project: DocumentProj
   if (new Set(a.genreOptions).size !== 5 || !a.genreOptions.includes(project.genre)) return false;
   if (a.pickedGenre !== null && !a.genreOptions.includes(a.pickedGenre)) return false;
   if (a.givenPeriod !== null && a.givenPeriod !== project.period) return false;
-  if (a.dateSubmitted && (projectYear(a.yearInput) === null || (!a.givenPeriod && !a.pickedPeriod))) return false;
+  // Without a date key, the same saved flag only means the source details were revealed.
+  if (a.dateSubmitted && project.years && (projectYear(a.yearInput) === null || (!a.givenPeriod && !a.pickedPeriod))) return false;
   if (a.step >= 2 && (!a.dateSubmitted || a.pickedGenre === null)) return false;
   if (a.step >= 3 && !a.criticismRevealed) return false;
 

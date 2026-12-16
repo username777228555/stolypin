@@ -394,7 +394,7 @@
     {#if docProjectId}
       <div class="doc-foot">
         <button type="button" class="proj-btn" onclick={() => goWithReturn(`/course/projects?id=${encodeURIComponent(docProjectId)}`)}>
-          <span>Пройти полный проект (50 б.)</span>
+          <span>Пройти полный проект ({docYearSpan ? 50 : 45} б.)</span>
           <ArrowRight size={14} />
         </button>
       </div>
