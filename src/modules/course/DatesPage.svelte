@@ -19,12 +19,13 @@
   import { quizTitle } from '$lib/core/content/titles';
   import { router, navigate } from '$lib/core/router.svelte';
   import { logAnswer } from '$lib/core/mastery';
-  import { enroll, grade, Rating } from '$lib/core/srs';
+  import { enroll, grade, Rating, type Grade } from '$lib/core/srs';
   import { db } from '$lib/core/db';
   import { haptic } from '$lib/core/platform';
   import { pluralN, WORDS } from '$lib/core/utils/format';
   import { shuffle } from '$lib/core/utils/random';
   import { gapLabel, lessonDates, yearLabel } from './dates';
+  import { APPROXIMATE_YEAR_TOLERANCE, chooseDateOrder, groupDateMatches } from './date-drill';
   import { lessonDatesDone } from './progress';
 
   const lesson = kb.lessons.find((l) => l.id === router.params.id);
@@ -34,26 +35,18 @@
   /** How each year was typed: right at once, right on the second try, missed (or not reached). */
   const typed = $state<Record<string, 'first' | 'second' | 'missed'>>({});
   /** `match` — events ↔ years on one screen; `order` — the chronology; `type` — a year from memory (`again` — the retry). */
-  type Task = { kind: 'match'; group: EventItem[] } | { kind: 'order' } | { kind: 'type'; e: EventItem; again?: boolean };
+  type Task = { kind: 'match'; group: EventItem[] } | { kind: 'order'; group: EventItem[] } | { kind: 'type'; e: EventItem; again?: boolean };
   let tasks = $state<Task[]>([]);
   let pos = $state(0);
   let phase = $state<'chain' | 'drill' | 'done'>('chain');
   let result = $state<number | null>(null);
-
-  // Up to four events per matching screen, groups of even size, no repeated year on one screen (the years are the chips).
-  function matchGroups(): EventItem[][] {
-    const groups: EventItem[][] = Array.from({ length: Math.ceil(dates.length / 4) }, () => []);
-    const size = Math.ceil(dates.length / groups.length);
-    for (const e of shuffle(dates)) {
-      const g = groups.find((x) => x.length < size && !x.some((o) => yearLabel(o) === yearLabel(e))) ?? groups.reduce((a, b) => (a.length <= b.length ? a : b));
-      g.push(e);
-    }
-    return groups.filter((g) => g.length);
-  }
+  let saving = $state(false);
+  let saveError = $state(false);
 
   function start() {
-    const plan: Task[] = matchGroups().map((group) => ({ kind: 'match', group }));
-    if (dates.length >= 3) plan.push({ kind: 'order' });
+    const plan: Task[] = groupDateMatches(shuffle(dates), yearLabel, quizTitle).map((group) => ({ kind: 'match', group }));
+    const order = chooseDateOrder(shuffle(dates), quizTitle);
+    if (order.length) plan.push({ kind: 'order', group: order });
     plan.push(...shuffle(dates).map((e): Task => ({ kind: 'type', e })));
     tasks = plan;
     pos = 0;
@@ -67,14 +60,17 @@
     if (!t) return null;
     if (t.kind === 'match') return { type: 'match', prompt: 'Соедините события с годами', pairs: t.group.map((e) => [quizTitle(e), yearLabel(e)] as [string, string]) };
     if (t.kind === 'order') {
-      const set = shuffle(dates).slice(0, 5).sort((a, b) => a.year - b.year);
-      return { type: 'order', prompt: 'Расположите события урока по порядку', items: set.map(quizTitle), explain: set.map((e) => `${yearLabel(e)} — ${e.title}`).join('; ') };
+      return { type: 'order', prompt: 'Расположите события по годам начала', items: t.group.map(quizTitle),
+        explain: t.group.map((e) => `${yearLabel(e)} — ${e.title}`).join('; ') };
     }
     const span = t.e.endYear && t.e.endYear !== t.e.year;
-    return { type: 'year', prompt: `${t.again ? 'Ещё раз, по памяти' : 'Напишите год'}${span ? ' начала' : ''}: «${quizTitle(t.e)}»`, answer: t.e.year, tolerance: t.e.circa ? 3 : 0, explain: `${yearLabel(t.e)} — ${t.e.title}` };
+    const ask = t.again ? (t.e.circa ? 'Ещё раз, примерно' : 'Ещё раз, по памяти') : (t.e.circa ? 'Напишите примерный год' : 'Напишите год');
+    return { type: 'year', prompt: `${ask}${span ? ' начала' : ''}: «${quizTitle(t.e)}»`, answer: t.e.year,
+      tolerance: t.e.circa ? APPROXIMATE_YEAR_TOLERANCE : 0, explain: `${yearLabel(t.e)} — ${t.e.title}` };
   });
 
   function answer(score: number) {
+    if (saving) return;
     result = score;
     const ok = score >= 0.999;
     haptic(ok ? 'success' : 'error');
@@ -88,22 +84,34 @@
     } else logAnswer({ period: lesson.period, skill: 'dates', type: t.kind, score, src: `lesson-dates:${lesson.id}` });
   }
   function next() {
+    if (saving) return;
     result = null;
     if (pos + 1 >= tasks.length) void finish();
     else pos++;
   }
 
   async function finish() {
-    if (phase === 'done') return;
-    phase = 'done';
-    if (!lesson) return;
-    // Into «Карточки»: the first grade follows the drill, then FSRS spaces the reviews.
-    await enroll('lessons', dates.map((e) => `a:e:${e.id}`));
-    for (const e of dates) {
-      const rec = await db.srs.get(`a:e:${e.id}`);
-      if (rec) await grade(rec, typed[e.id] === 'first' ? Rating.Good : typed[e.id] === 'second' ? Rating.Hard : Rating.Again);
-    }
-    await lessonDatesDone(lesson.id);
+    if (phase === 'done' || saving || !lesson) return;
+    saving = true;
+    saveError = false;
+    const grades: { id: string; rating: Grade }[] = dates.map((e) => ({ id: `a:e:${e.id}`,
+      rating: typed[e.id] === 'first' ? Rating.Good : typed[e.id] === 'second' ? Rating.Hard : Rating.Again }));
+    try {
+      // Enrollment, every review, and the course marker either commit together or all remain unchanged.
+      await db.transaction('rw', [db.srs, db.reviews, db.kv], async () => {
+        await enroll('lessons', grades.map((entry) => entry.id));
+        for (const entry of grades) {
+          const rec = await db.srs.get(entry.id);
+          if (!rec) throw new Error('lesson review card is missing');
+          await grade(rec, entry.rating);
+        }
+        await lessonDatesDone(lesson.id);
+      });
+      phase = 'done';
+    } catch (error) {
+      console.warn('lesson dates save:', error);
+      saveError = true;
+    } finally { saving = false; }
   }
 
   const QC = $derived(question ? QUESTION_COMPONENTS[question.type] : null);
@@ -118,6 +126,8 @@
   <PageHeader title="Даты урока" eyebrow={lesson?.title ?? ''} back={lesson ? `/lesson/${lesson.id}` : '/course'} />
   {#if !lesson || !dates.length}
     <EmptyState icon={CalendarClock} title="Дат нет" text="В этом уроке нет датированных событий для тренировки." />
+  {:else if saving}
+    <Card padding="md"><p class="muted small" role="status">Сохраняем даты в карточки…</p></Card>
   {:else if phase === 'chain'}
     <p class="muted small">{pluralN(dates.length, WORDS.event)} урока на одной оси. Запоминайте не только год, но и промежутки: «через два года после…» держится в памяти лучше, чем отдельное число.</p>
     <ol class="chain">
@@ -132,6 +142,12 @@
     <Button full size="lg" icon={ListChecks} onclick={start}>Запоминать</Button>
   {:else if phase === 'drill' && task && question && QC}
     <div class="bar"><span class="pb"><ProgressBar value={(pos + (result !== null ? 1 : 0)) / tasks.length} /></span><span class="muted small num">{pos + 1} из {tasks.length}</span><button type="button" class="end" onclick={() => void finish()}>Закончить</button></div>
+    {#if saveError}
+      <Card padding="sm">
+        <p class="small" role="alert">Не удалось сохранить даты. Попробуйте ещё раз.</p>
+        <Button size="sm" variant="secondary" onclick={finish}>Повторить сохранение</Button>
+      </Card>
+    {/if}
     {#key pos}
       <article class="q" in:fly={{ x: 30, duration: 240 }}>
         <h2 class="prompt">{question.prompt}</h2>

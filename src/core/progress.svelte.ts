@@ -79,7 +79,7 @@ let queue: Promise<void> = Promise.resolve();
 
 /** Adds activity to today's row; awards XP; checks rank-ups, daily goal and orders. */
 export function record(delta: Partial<Omit<DayActivity, 'date'>>): Promise<void> {
-  queue = queue.then(async () => {
+  const write = queue.then(async () => {
     const key = todayKey();
     const row = (await db.activity.get(key)) ?? emptyDay(key);
     const before = { xp: progress.xpTotal, rank: rankIndex(), goalDone: row.xp >= settings.dailyGoal };
@@ -95,7 +95,9 @@ export function record(delta: Partial<Omit<DayActivity, 'date'>>): Promise<void>
     }
     await checkOrders();
   });
-  return queue;
+  // Report this write's failure to its caller, but keep the next update eligible to run.
+  queue = write.then(() => undefined, () => undefined);
+  return write;
 }
 
 export async function saveResult(r: Omit<ResultRow, 'id' | 'ts'>): Promise<void> {

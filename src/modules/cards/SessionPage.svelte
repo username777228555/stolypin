@@ -16,6 +16,7 @@
   import { record } from '$lib/core/progress.svelte';
   import { router } from '$lib/core/router.svelte';
   import { haptic } from '$lib/core/platform';
+  import { toast, ui } from '$lib/core/ui.svelte';
   import { burst } from '$lib/design/confetti';
   import { pluralN } from '$lib/core/utils/format';
 
@@ -34,6 +35,9 @@
   let flipped = $state(false);
   let loading = $state(true);
   let finished = $state(false);
+  let saving = $state(false);
+  let saveError = $state(false);
+  let pendingXp = $state(0);
   let stats = $state({ reviewed: 0, correct: 0, xp: 0 });
   let dragX = $state(0);
   let dragging = $state(false);
@@ -64,21 +68,38 @@
 
   async function rate(g: Grade) {
     const item = current;
-    if (!item) return;
+    if (!item || !flipped || saving) return;
+    // Touch, swipe and keyboard all enter here. Keep this card in place until its write commits.
+    saving = true;
+    saveError = false;
+    cancelDrag();
     haptic(g === Rating.Again ? 'error' : 'tap');
+    let next: SrsRecord;
+    try {
+      next = await grade(item.rec, g);
+    } catch (error) {
+      console.warn('review save:', error);
+      saveError = true;
+      haptic('error');
+      return;
+    } finally { saving = false; }
     const wasNew = item.rec.state === State.New;
-    const next = await grade(item.rec, g);
     const ok = g >= Rating.Good;
     const xp = ok ? 2 : 1;
     stats.reviewed++;
     if (ok) stats.correct++;
-    stats.xp += xp;
-    void record({ reviews: 1, correct: ok ? 1 : 0, xp, newCards: wasNew ? 1 : 0 });
+    pendingXp++;
+    void record({ reviews: 1, correct: ok ? 1 : 0, xp, newCards: wasNew ? 1 : 0 }).then(
+      () => { stats.xp += xp; },
+      (error) => {
+        console.warn('review XP:', error);
+        toast('Ответ сохранён, но опыт не обновился.', 'error');
+      },
+    ).finally(() => { pendingXp--; });
     // A review (not the first sight of a new card) is a recall test: it counts for the «Карта знаний».
     const skill = CARD_SKILL[item.card.kind];
     if (!wasNew && skill) logAnswer({ period: item.card.period, skill, entity: item.card.entity, type: 'card', score: g === Rating.Again ? 0 : g === Rating.Hard ? 0.6 : 1, src: 'cards' });
     flipped = false;
-    dragX = 0;
     const rest = queue.slice(1);
     // Cards due again within the session (learning steps) come back a few positions later.
     if (next.due - Date.now() < 15 * 60 * 1000) {
@@ -93,30 +114,41 @@
     }
   }
 
+  function toggleAnswer() {
+    if (!saving) flipped = !flipped;
+  }
+
   function onKey(e: KeyboardEvent) {
-    if (finished || !current) return;
+    if (e.defaultPrevented || e.repeat || saving || finished || !current || ui.confirm || ui.celebrations.length) return;
     if (e.key === ' ' || e.key === 'Enter') {
+      // Let the focused card and native buttons handle their own activation.
+      if (e.target instanceof Element && e.target.closest('button,a,input,select,textarea,[role="button"],[contenteditable]')) return;
       e.preventDefault();
-      flipped = !flipped;
+      toggleAnswer();
     } else if (flipped && ['1', '2', '3', '4'].includes(e.key)) {
+      e.preventDefault();
       void rate(Number(e.key) as Grade);
     }
   }
 
   function down(e: PointerEvent) {
-    if (!flipped) return;
+    if (!flipped || saving || !e.isPrimary || e.button !== 0) return;
     dragging = true;
     startX = e.clientX;
   }
   function move(e: PointerEvent) {
-    if (dragging) dragX = e.clientX - startX;
+    if (dragging && e.isPrimary) dragX = e.clientX - startX;
   }
-  function up() {
-    if (!dragging) return;
+  function up(e: PointerEvent) {
+    if (!dragging || !e.isPrimary) return;
     dragging = false;
     if (dragX > 110) void rate(Rating.Good);
     else if (dragX < -110) void rate(Rating.Again);
     else dragX = 0;
+  }
+  function cancelDrag() {
+    dragging = false;
+    dragX = 0;
   }
 </script>
 
@@ -140,7 +172,7 @@
         <div class="grid-3 nums">
           <div><b class="num">{stats.reviewed}</b><span>повторено</span></div>
           <div><b class="num">{Math.round((stats.correct / stats.reviewed) * 100)}%</b><span>верно</span></div>
-          <div><b class="num">+{stats.xp}</b><span>опыта</span></div>
+          <div><b class="num">{pendingXp ? '…' : `+${stats.xp}`}</b><span>опыта</span></div>
         </div>
         <Button full href="/cards">К колодам</Button>
       {:else}
@@ -155,7 +187,7 @@
       onpointerdown={down}
       onpointermove={move}
       onpointerup={up}
-      onpointercancel={up}
+      onpointercancel={cancelDrag}
       role="presentation"
     >
       {#key current.rec.id + current.rec.reps}
@@ -165,7 +197,7 @@
           style:transform="translateX({dragX}px) rotate({dragX / 22}deg)"
           style:transition={dragging ? 'none' : 'transform 300ms var(--ease-out)'}
         >
-          <FlashCard card={current.card} {flipped} onflip={() => (flipped = !flipped)} />
+          <FlashCard card={current.card} {flipped} onflip={toggleAnswer} />
           {#if dragX > 40}<span class="stamp ok" style:opacity={Math.min(1, dragX / 110)}>Помню</span>{/if}
           {#if dragX < -40}<span class="stamp bad" style:opacity={Math.min(1, -dragX / 110)}>Снова</span>{/if}
         </div>
@@ -174,18 +206,23 @@
 
     <div class="controls">
       {#if !flipped}
-        <Button size="lg" full variant="secondary" icon={RotateCcw} onclick={() => (flipped = true)}>Показать ответ</Button>
+        <Button size="lg" full variant="secondary" icon={RotateCcw} onclick={toggleAnswer}>Показать ответ</Button>
       {:else if intervals}
-        <div class="grades" in:fly={{ y: 16, duration: 220 }}>
-          <button class="g again" onclick={() => rate(Rating.Again)}><b>Снова</b><span>{intervals[Rating.Again]}</span></button>
-          <button class="g hard" onclick={() => rate(Rating.Hard)}><b>Трудно</b><span>{intervals[Rating.Hard]}</span></button>
-          <button class="g good" onclick={() => rate(Rating.Good)}><b>Хорошо</b><span>{intervals[Rating.Good]}</span></button>
-          <button class="g easy" onclick={() => rate(Rating.Easy)}><b>Легко</b><span>{intervals[Rating.Easy]}</span></button>
+        <div class="grades" aria-busy={saving} in:fly={{ y: 16, duration: 220 }}>
+          <button class="g again" disabled={saving} onclick={() => rate(Rating.Again)}><b>Снова</b><span>{intervals[Rating.Again]}</span></button>
+          <button class="g hard" disabled={saving} onclick={() => rate(Rating.Hard)}><b>Трудно</b><span>{intervals[Rating.Hard]}</span></button>
+          <button class="g good" disabled={saving} onclick={() => rate(Rating.Good)}><b>Хорошо</b><span>{intervals[Rating.Good]}</span></button>
+          <button class="g easy" disabled={saving} onclick={() => rate(Rating.Easy)}><b>Легко</b><span>{intervals[Rating.Easy]}</span></button>
         </div>
-        <p class="tip muted">Свайп вправо — «Хорошо», влево — «Снова»</p>
+        {#if saving}
+          <p class="tip muted" role="status">Сохраняем оценку…</p>
+        {:else}
+          <p class="tip muted">Свайп вправо — «Хорошо», влево — «Снова»</p>
+        {/if}
       {/if}
+      {#if saveError}<p class="tip save-error" role="alert">Не удалось сохранить оценку. Попробуйте ещё раз.</p>{/if}
     </div>
-    <p class="muted remain">{pluralN(stats.reviewed, ['карточка', 'карточки', 'карточек'])} за сессию · +{stats.xp} опыта</p>
+    <p class="muted remain">{pluralN(stats.reviewed, ['карточка', 'карточки', 'карточек'])} за сессию · {pendingXp ? 'начисляем опыт…' : `+${stats.xp} опыта`}</p>
   {/if}
 </div>
 
@@ -225,7 +262,9 @@
     cursor: pointer;
     transition: transform var(--dur-1);
   }
-  .g:active { transform: scale(0.94); }
+  .g:active:not(:disabled) { transform: scale(0.94); }
+  .g:disabled { opacity: 0.65; cursor: default; }
+  .save-error { color: var(--danger); }
   .g b { font-size: var(--text-sm); }
   .g span { font-size: var(--text-xs); color: var(--ink-3); }
   .again b { color: var(--danger); }
