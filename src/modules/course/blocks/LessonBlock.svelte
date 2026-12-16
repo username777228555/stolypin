@@ -762,7 +762,7 @@
   <section class="blk cmp">
     <span class="eyebrow"><GitCompareArrows size={14} /> Сопоставление источников</span>
     <p class="cap">{@html h(b.title)}</p>
-    <p class="cmp-q">{@html h(b.question)}</p>
+    {#if !b.practice}<p class="cmp-q">{@html h(b.question)}</p>{/if}
     <div class="cmp-grid">
       {#each b.sources as s, i (i)}
         <div class="cmp-card">
@@ -774,7 +774,23 @@
         </div>
       {/each}
     </div>
-    {#if cmpRevealed}
+    {#if b.practice}
+      {#key b}
+        <p class="cmp-q">{@html h(b.question)}</p>
+        <label class="cmp-practice">
+          <span>Ваш ответ</span>
+          <textarea rows={3} maxlength={600} autocomplete="off"></textarea>
+        </label>
+        <p class="cmp-practice-note">Можно пропустить или ответить устно. Баллы не начисляются, черновик исчезнет при выходе из урока.</p>
+        <details class="cmp-self-check">
+          <summary>Показать пример и самопроверку</summary>
+          <div class="cmp-ans">
+            <p><span class="lbl">Пример ответа</span> {@html h(b.facts)}</p>
+            <p><span class="lbl">Как себя проверить</span> {@html h(b.bias)}</p>
+          </div>
+        </details>
+      {/key}
+    {:else if cmpRevealed}
       <div class="cmp-ans" transition:slide={{ duration: 200 }}>
         <p><span class="lbl">Что совпадает (факты)</span> {@html h(b.facts)}</p>
         <p><span class="lbl">Где позиция и предвзятость авторов</span> {@html h(b.bias)}</p>
@@ -1455,6 +1471,42 @@
   .cmp-card { display: flex; flex-direction: column; gap: 7px; }
   .cmp-h { display: flex; flex-direction: column; gap: 2px; font-size: var(--text-xs); }
   .cmp-h strong { font-size: var(--text-sm); color: var(--ink); }
+  .cmp-practice {
+    display: grid;
+    gap: var(--sp-2);
+    min-width: 0;
+    font: 600 var(--text-sm)/1.4 var(--font-ui);
+    color: var(--ink);
+  }
+  .cmp-practice textarea {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: var(--sp-2) var(--sp-3);
+    resize: vertical;
+    font: 400 max(16px, var(--text-sm))/1.5 var(--font-ui);
+    color: var(--ink);
+    background: var(--surface-2);
+    border: 1px solid var(--ink-2);
+    border-radius: var(--r-md);
+  }
+  .cmp-practice textarea:focus-visible,
+  .cmp-self-check summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .cmp-practice-note { margin: 0; font-size: var(--text-xs); color: var(--ink-2); }
+  .cmp-self-check summary {
+    display: list-item;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: var(--sp-2) var(--sp-3);
+    font: 600 var(--text-sm)/1.45 var(--font-ui);
+    color: var(--ink);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    cursor: pointer;
+  }
+  .cmp-self-check[open] .cmp-ans { margin-top: var(--sp-2); }
   .cmp-ans {
     display: flex;
     flex-direction: column;

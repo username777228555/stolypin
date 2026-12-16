@@ -422,6 +422,8 @@ export const LessonBlockSchema = z.discriminatedUnion('type', [
   /** «Два свидетеля»: two contrasting primary-source excerpts on the same event to train source criticism. */
   z.strictObject({
     type: z.literal('source-compare'), at,
+    /** Optional in-lesson draft and an unscored self-check; legacy comparisons stay unchanged. */
+    practice: z.literal(true).optional(),
     title: Text,
     question: Text,
     sources: z.array(z.strictObject({
