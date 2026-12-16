@@ -1,18 +1,6 @@
 <script lang="ts">
-  /**
-   * «Русская зима» — атмосферный орнаментальный слой (Гжель и Хохлома):
-   * 1) Бесшовный векторный узор с отдельными цветовыми версиями для светлой и тёмной тем
-   *    и мягкой виньеткой по центру, чтобы текст на странице читался безупречно;
-   * 2) Тончайшая 3px расписная кайма у верхнего края экрана + мягкое зимнее свечение;
-   * 3) Двухслойный плавный снегопад / золотые искры (100% GPU transform, отключается при reducedMotion).
-   */
-  import { activeWinter, isDark, motionOK } from '$lib/core/settings.svelte';
-  import {
-    GZHEL_BG,
-    GZHEL_DARK_BG,
-    KHOKHLOMA_BG,
-    KHOKHLOMA_LIGHT_BG,
-  } from '$lib/design/winter/patterns';
+  import { activeWinter, motionOK } from '$lib/core/settings.svelte';
+  import { GZHEL_ORNAMENT, KHOKHLOMA_ORNAMENT } from '$lib/design/winter/patterns';
 
   interface Flake {
     x: number;
@@ -38,27 +26,18 @@
   ];
 
   const winter = $derived(activeWinter());
-  const dark = $derived(isDark());
-  const bgUrl = $derived(
-    winter === 'khokhloma'
-      ? (dark ? KHOKHLOMA_BG : KHOKHLOMA_LIGHT_BG)
-      : (dark ? GZHEL_DARK_BG : GZHEL_BG),
-  );
 </script>
 
 {#if winter !== 'off'}
-  <!-- Расписной бесшовный узор с мягким затуханием в центре для идеальной читаемости -->
-  <div
-    class="wallpaper {winter}"
-    style:background-image={bgUrl}
-    aria-hidden="true"
-  ></div>
-
-  <!-- Деликатное атмосферное свечение вверху и по углам -->
   <div class="aura {winter}" aria-hidden="true"></div>
-
-  <!-- Тонкая ювелирная расписная полоска-кант у самого верхнего края -->
-  <div class="top-trim {winter}" aria-hidden="true"></div>
+  <div class="ornament-field" aria-hidden="true">
+    <img
+      class="ornament {winter}"
+      src={winter === 'khokhloma' ? KHOKHLOMA_ORNAMENT : GZHEL_ORNAMENT}
+      alt=""
+      decoding="async"
+    />
+  </div>
 
   {#if motionOK()}
     <div class="snow {winter}" aria-hidden="true">
@@ -97,31 +76,29 @@
 {/if}
 
 <style>
-  .wallpaper {
+  .ornament-field {
     position: fixed;
     inset: 0;
+    overflow: hidden;
     pointer-events: none;
     z-index: 0;
-    background-repeat: repeat;
-    /* Центр чуть спокойнее для чтения текста, а края и поля сохраняют богатую роспись */
-    -webkit-mask-image: radial-gradient(ellipse 88% 72% at 50% 42%, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.92) 72%, #000 100%);
-    mask-image: radial-gradient(ellipse 88% 72% at 50% 42%, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.92) 72%, #000 100%);
   }
-  /* Гжель: деликатный фарфоровый орнамент без визуального шума */
-  .wallpaper.gzhel {
-    background-size: 268px 268px;
-    opacity: 0.11;
+  .ornament {
+    position: absolute;
+    top: calc(var(--safe-top) + 60px);
+    right: 7px;
+    width: clamp(126px, 36vw, 232px);
+    max-width: none;
+    opacity: 0.10;
+    transform: rotate(8deg);
   }
-  :global([data-theme='dark']) .wallpaper.gzhel {
-    opacity: 0.13;
-  }
-  /* Хохлома: благородная филигрань на бересте и на чёрном лаке */
-  .wallpaper.khokhloma {
-    background-size: 280px 280px;
-    opacity: 0.11;
-  }
-  :global([data-theme='dark']) .wallpaper.khokhloma {
-    opacity: 0.17;
+  .ornament.gzhel { transform: scaleX(-1) rotate(-8deg); }
+  :global([data-theme='dark']) .ornament.gzhel { filter: brightness(1.55) saturate(0.82); }
+  :global([data-theme='light']) .ornament.khokhloma { filter: brightness(0.84) saturate(1.12); }
+  /* Один живописный фрагмент на заставке; за текстом он не повышает визуальный шум. */
+  :global(#app:has(.setup .hero)) .ornament {
+    top: calc(var(--safe-top) + 28px);
+    opacity: 0.72;
   }
 
   .aura {
@@ -149,24 +126,6 @@
     background:
       radial-gradient(ellipse 95% 38% at 50% -8%, rgba(232, 174, 52, 0.16), transparent 70%),
       radial-gradient(circle at 88% 92%, rgba(208, 42, 28, 0.12), transparent 46%);
-  }
-
-  .top-trim {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    pointer-events: none;
-    z-index: 60;
-  }
-  .top-trim.gzhel {
-    background: linear-gradient(90deg, #1b469e 0%, #5b9cf2 30%, #e4f0ff 50%, #5b9cf2 70%, #1b469e 100%);
-    opacity: 0.85;
-  }
-  .top-trim.khokhloma {
-    background: linear-gradient(90deg, #b8241c 0%, #e6b338 28%, #f8df8c 50%, #68a63c 72%, #b8241c 100%);
-    opacity: 0.9;
   }
 
   .snow {

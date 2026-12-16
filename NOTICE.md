@@ -35,4 +35,5 @@ These parts keep their own licenses:
 
 - images from Wikimedia Commons — the author and license of each are in `imageInfo` and under the picture in the app;
 - texts of historical documents and olympiad tasks — they belong to their authors and organizers;
+- winter theme ornament “Гжель” (CC0 1.0); see [winter ornament sources](src/design/winter/SOURCES.md);
 - fonts (SIL Open Font License) and third-party libraries, including `src/vendor/foliate-js` (MIT).

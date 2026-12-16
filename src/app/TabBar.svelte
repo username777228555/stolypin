@@ -53,7 +53,7 @@
     margin: 0 auto;
     height: var(--tabbar-h);
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     padding: 6px;
     border-radius: 24px;
     background: var(--glass);
@@ -91,6 +91,7 @@
     position: relative;
     z-index: 1;
     border: 0;
+    padding-inline: 0;
     background: none;
     display: flex;
     flex-direction: column;
@@ -103,6 +104,10 @@
     font-weight: 600;
     letter-spacing: 0.01em;
     transition: color var(--dur-2), transform var(--dur-1);
+  }
+  @media (max-width: 350px) {
+    .tabbar { padding-inline: var(--sp-1); }
+    button { font-size: 10px; letter-spacing: 0; }
   }
   button:active { transform: scale(0.92); }
   button.active { color: var(--accent); }

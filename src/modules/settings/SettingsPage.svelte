@@ -262,6 +262,7 @@
     position: relative;
     width: 100%;
     height: 44px;
+    background-repeat: no-repeat;
     border-radius: calc(var(--r-md) - 5px);
     overflow: hidden;
     border: 1px solid color-mix(in srgb, var(--line-strong) 55%, transparent);
@@ -269,21 +270,21 @@
   }
   .wprev.gzhel {
     background-color: #f4f8fe;
-    background-size: 82px 82px;
+    background-size: 80% auto;
     background-position: center;
     box-shadow: inset 0 0 0 1px rgba(27, 70, 158, 0.22);
   }
   .wprev.khokhloma {
     background-color: #0e0906;
-    background-size: 86px 86px;
+    background-size: 80% auto;
     background-position: center;
     box-shadow: inset 0 0 0 1px rgba(236, 184, 61, 0.45);
   }
   .wprev.off { background: linear-gradient(135deg, #f3ecdf 50%, #1c1610 50%); }
   .wprev.auto { display: grid; grid-template-columns: 1fr 1fr; }
-  .wprev.auto .half { display: block; height: 100%; }
-  .wprev.auto .g { background-color: #f4f8fe; background-size: 68px 68px; background-position: center; border-right: 1px solid rgba(236, 184, 61, 0.5); }
-  .wprev.auto .k { background-color: #0e0906; background-size: 70px 70px; background-position: center; }
+  .wprev.auto .half { display: block; height: 100%; background-repeat: no-repeat; }
+  .wprev.auto .g { background-color: #f4f8fe; background-size: 86% auto; background-position: center; border-right: 1px solid rgba(236, 184, 61, 0.5); }
+  .wprev.auto .k { background-color: #0e0906; background-size: 86% auto; background-position: center; }
   .swatches.dim { opacity: 0.62; }
   .line { display: flex; align-items: center; gap: var(--sp-3); cursor: pointer; }
   .line small { display: block; font-weight: 400; color: var(--ink-3); font-size: var(--text-xs); }

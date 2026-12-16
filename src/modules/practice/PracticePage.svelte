@@ -81,7 +81,7 @@
         <div class="fc" aria-label="Прогноз повторений на неделю">
           {#each fc as n, i (i)}
             <div class="col">
-              <span class="bar" style:height="{(n / maxFc) * 100}%"></span>
+              <span class="bar" class:empty={n === 0} style:height="{(n / maxFc) * 100}%"></span>
               <b class="num">{n}</b>
               <small>{days[i]}</small>
             </div>
@@ -209,7 +209,13 @@
     height: 86px;
     padding-top: 4px;
   }
-  .col { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 2px; }
+  .col {
+    display: grid;
+    /* Scale each bar within the plot only, keeping both label rows out of its height. */
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    place-items: end center;
+    gap: 2px;
+  }
   .bar {
     width: 68%;
     min-height: 3px;
@@ -217,6 +223,7 @@
     background: linear-gradient(var(--accent), color-mix(in srgb, var(--accent) 48%, transparent));
     transition: height var(--dur-4) var(--ease-out);
   }
+  .bar.empty { min-height: 1px; background: var(--line-strong); }
   .col b { font-size: var(--text-xs); }
   .col small { font-size: 10px; color: var(--ink-3); }
 

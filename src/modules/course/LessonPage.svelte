@@ -10,10 +10,11 @@
    * leaving for «Даты урока» or a card and coming back restores the answers, the sections opened and the step.
    */
   import { onMount, tick } from 'svelte';
-  import { fly } from 'svelte/transition';
+  import { fade, fly } from 'svelte/transition';
   import { Clock, Target, ArrowDown, ArrowLeft, ArrowRight, ListChecks, RotateCcw, CircleCheck, Lightbulb, Brain, CalendarClock, Check, CircleHelp as HelpCircle, BookOpen, ListTree, ChevronDown, ScrollText, Scale, Quote, Layers, Award, Compass, Swords, Crosshair, UserSearch, Crown, Library, GitFork } from '@lucide/svelte';
   import PageHeader from '$lib/design/components/PageHeader.svelte';
   import Card from '$lib/design/components/Card.svelte';
+  import IconButton from '$lib/design/components/IconButton.svelte';
   import Button from '$lib/design/components/Button.svelte';
   import Badge from '$lib/design/components/Badge.svelte';
   import ProgressBar from '$lib/design/components/ProgressBar.svelte';
@@ -26,6 +27,7 @@
   import { db, type BookMeta } from '$lib/core/db';
   import { coreBooksFor, guideFor } from '$lib/core/guides';
   import { router, navigate } from '$lib/core/router.svelte';
+  import { motionOK } from '$lib/core/settings.svelte';
   import { leaveFrom } from '$lib/core/return-point.svelte';
   import { openSheet } from '$lib/core/ui.svelte';
   import { logAnswer, skillOf } from '$lib/core/mastery';
@@ -118,6 +120,7 @@
     /* private mode */
   }
   const textScale = $derived(SCALES[scaleIdx] ?? 1);
+  let toolbarHeight = $state(0);
   function bumpScale(delta: number) {
     const nextIdx = Math.max(0, Math.min(SCALES.length - 1, scaleIdx + delta));
     if (nextIdx === scaleIdx) return;
@@ -169,12 +172,12 @@
     // Back where the student was: requested section, saved scroll, last section opened, or final steps.
     await tick();
     if (Number.isInteger(reqSec) && reqSec >= 0 && reqSec < total) {
-      document.getElementById(`sec-${reqSec}`)?.scrollIntoView({ block: 'start' });
+      scrollToSection(`sec-${reqSec}`);
       return;
     }
     if (backTo !== null) return void requestAnimationFrame(() => window.scrollTo(0, backTo));
-    const target = phase === 'final' ? document.getElementById('final') : phase === 'read' && shown > 0 ? document.getElementById(`sec-${shown - 1}`) : null;
-    target?.scrollIntoView({ block: 'start' });
+    if (phase === 'final') scrollToSection('final');
+    else if (phase === 'read' && shown > 0) scrollToSection(`sec-${shown - 1}`);
   });
 
   // Every change of the pass is saved, so a visit elsewhere does not wipe the answers.
@@ -211,12 +214,22 @@
     logAnswer({ period: lesson.period, skill: skillOf(q), type: q.type, score, src: `lesson:${lesson.id}` });
   }
 
+  // Keep the new heading visible and focusable beneath the reading controls.
+  function scrollToSection(id: string, interactive = false) {
+    const target = document.getElementById(id);
+    if (!target) return;
+    if (interactive) target.querySelector('h2')?.focus({ preventScroll: true });
+    // Distant jumps should not pan through unread sections and their lazy illustrations.
+    const nearby = Math.abs(target.getBoundingClientRect().top) <= window.innerHeight;
+    target.scrollIntoView({ behavior: interactive && nearby && motionOK() ? 'smooth' : 'auto', block: 'start' });
+  }
+
   async function next() {
     if (!lesson) return;
     shown++;
     void lessonAt(lesson.id, shown);
     await tick();
-    document.getElementById(`sec-${shown - 1}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    scrollToSection(`sec-${shown - 1}`, true);
   }
 
   function openEntity(id: string) {
@@ -237,7 +250,7 @@
     }
     tocOpen = false;
     await tick();
-    document.getElementById(`sec-${i}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    scrollToSection(`sec-${i}`, true);
   }
 
   async function jumpToLiterature() {
@@ -246,7 +259,7 @@
     phase = 'final';
     tocOpen = false;
     await tick();
-    document.getElementById('sec-lit')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    scrollToSection('sec-lit', true);
   }
 
   const check = () => lesson && navigate(`/quiz/run?src=lesson&id=${lesson.id}`);
@@ -281,20 +294,35 @@
   </div>
 {/snippet}
 
-<div class="page lesson" style:--c={period?.color ?? 'var(--accent)'} style:--lesson-scale={textScale}>
+<div
+  class="page lesson"
+  style:--c={period?.color ?? 'var(--accent)'}
+  style:--lesson-scale={textScale}
+  style:--reader-bar-height={toolbarHeight ? `${toolbarHeight}px` : undefined}
+>
   {#if !lesson}
     <PageHeader title="Урок" back="/course" />
     <EmptyState title="Урок не найден" text="Возможно, он был в пакете, который сейчас выключен."><Button href="/course">К курсу</Button></EmptyState>
   {:else}
-    <PageHeader title={lesson.title} eyebrow="{period?.short ?? ''}{track !== 'core' ? ` · ${trackMeta.title}` : ''} · урок {lesson.order}" back="/course">
-      {#snippet actions()}
-        <div class="font-ctl" role="group" aria-label="Размер шрифта">
-          <button type="button" class="fbtn" aria-label="Уменьшить шрифт" disabled={scaleIdx === 0} onclick={() => bumpScale(-1)}>А−</button>
-          <button type="button" class="fbtn" aria-label="Увеличить шрифт" disabled={scaleIdx === SCALES.length - 1} onclick={() => bumpScale(1)}>А+</button>
+    <div class="reader-toolbar" role="group" aria-label="Панель урока" bind:offsetHeight={toolbarHeight}>
+      <IconButton icon={ArrowLeft} label="Назад" variant="surface" size={44} onclick={() => router.back('/course')} />
+      <div class="reading-progress">
+        <div class="reading-caption" aria-hidden="true">
+          <span>Разделы</span>
+          <strong class="num">{shown} из {total}</strong>
         </div>
-      {/snippet}
-    </PageHeader>
-    <div class="bar"><ProgressBar value={total ? shown / total : 0} color={period?.color ?? 'var(--accent)'} /></div>
+        <ProgressBar value={total ? shown / total : 0} height={5} label={`Открыто разделов: ${shown} из ${total}`} />
+      </div>
+      <div class="font-ctl" role="group" aria-label="Размер текста урока">
+        <button type="button" class="fbtn" aria-label="Уменьшить шрифт" disabled={scaleIdx === 0} onclick={() => bumpScale(-1)}>А−</button>
+        <button type="button" class="fbtn" aria-label="Увеличить шрифт" disabled={scaleIdx === SCALES.length - 1} onclick={() => bumpScale(1)}>А+</button>
+      </div>
+    </div>
+
+    <header class="lesson-masthead" class:long={lesson.title.length > 58}>
+      <p class="eyebrow">{period?.short ?? 'Курс'} · Урок {lesson.order}</p>
+      <h1>{lesson.title}</h1>
+    </header>
 
     {#if loaded}
       <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
@@ -420,8 +448,9 @@
         {/if}
 
         {#each lesson.sections.slice(0, shown) as sec, i (i)}
-          <section class="sec" id="sec-{i}" in:fly={{ y: 14, duration: 260 }}>
-            <h2 class="h"><span class="num n">{i + 1}</span>{sec.title}</h2>
+          <!-- Fade in without moving the heading that the reading toolbar scrolls to. -->
+          <section class="sec" id="sec-{i}" in:fade={{ duration: motionOK() ? 220 : 0 }}>
+            <h2 class="h" tabindex="-1"><span class="num n">{i + 1}</span>{sec.title}</h2>
             {@render body(sec, i)}
             {#each sec.check ?? [] as q, k (k)}
               <div class="check">
@@ -464,7 +493,7 @@
           </section>
           {#if lesson.literature?.length}
             <section class="sec" id="sec-lit">
-              <h2 class="h"><BookOpen size={18} /> Литература для эссе</h2>
+              <h2 class="h" tabindex="-1"><BookOpen size={18} /> Литература для эссе</h2>
               <p class="muted small">На эти работы можно ссылаться в эссе: фамилия с инициалами и название — как здесь.</p>
               <ul class="lit">
                 {#each lesson.literature as w (w.who + w.work)}
@@ -657,30 +686,79 @@
 </div>
 
 <style>
-  .font-ctl { display: inline-flex; align-items: center; border-radius: var(--r-full); background: var(--surface); border: 1px solid var(--line); overflow: hidden; }
-  .fbtn { border: 0; background: none; padding: 6px 9px; font-family: var(--font-read); font-size: var(--text-xs); font-weight: 700; color: var(--ink-2); cursor: pointer; line-height: 1; }
-  .fbtn:first-child { border-right: 1px solid var(--line); }
-  .fbtn:disabled { opacity: 0.35; cursor: default; }
-  .bar {
+  .lesson {
+    --reader-top-pad: calc(var(--safe-top) + var(--sp-2) + var(--winter-top-pad, 0px));
+    --reader-hit: 44px;
+    --reader-offset: calc(var(--reader-bar-height, var(--reader-top-pad) + var(--sp-2) + var(--reader-hit) + 2px) + var(--sp-3));
+  }
+  .reader-toolbar {
     position: sticky;
-    top: calc(var(--safe-top) + var(--header-h) + var(--sp-4) + var(--winter-top-pad, 0px));
-    z-index: 15;
+    top: 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--sp-3);
     margin: 0 calc(-1 * var(--page-x));
-    padding: 5px var(--page-x) 7px;
-    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    padding: var(--reader-top-pad) var(--page-x) var(--sp-2);
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
     backdrop-filter: blur(18px) saturate(1.3);
     -webkit-backdrop-filter: blur(18px) saturate(1.3);
-    border-bottom: 1px solid color-mix(in srgb, var(--line) 42%, transparent);
+    border-bottom: 1px solid var(--line);
   }
-  .body { display: flex; flex-direction: column; gap: var(--sp-4); padding-bottom: var(--sp-6); }
+  .reading-progress { display: grid; gap: var(--sp-1); }
+  .reading-caption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0 var(--sp-1);
+    color: var(--ink-2);
+    font-size: var(--text-xs);
+  }
+  .reading-caption strong { color: var(--ink); }
+  .font-ctl { display: inline-flex; border-radius: var(--r-full); background: var(--surface); border: 1px solid var(--line); overflow: hidden; }
+  .fbtn {
+    min-width: var(--reader-hit);
+    min-height: var(--reader-hit);
+    padding: 0 var(--sp-2);
+    border: 0;
+    background: transparent;
+    font-weight: 700;
+    font-size: var(--text-sm);
+    color: var(--ink-2);
+    cursor: pointer;
+    line-height: 1;
+  }
+  .fbtn:first-child { border-right: 1px solid var(--line); }
+  .fbtn:focus-visible { outline-offset: -3px; }
+  .fbtn:hover:not(:disabled) { background: var(--accent-soft); color: var(--accent); }
+  .fbtn:disabled { opacity: 0.4; cursor: default; }
+  .lesson-masthead {
+    display: grid;
+    gap: var(--sp-2);
+    padding: var(--sp-5) 0 var(--sp-4);
+    overflow-wrap: anywhere;
+  }
+  .lesson-masthead h1 {
+    max-width: 32ch;
+    font-size: clamp(var(--text-xl), 7.4vw, var(--text-3xl));
+    text-wrap: balance;
+  }
+  .lesson-masthead.long h1 {
+    font-size: clamp(var(--text-lg), 6.3vw, var(--text-2xl));
+    text-wrap: pretty;
+  }
+  .body { display: flex; flex-direction: column; gap: var(--sp-4); padding-bottom: var(--sp-6); overflow-wrap: anywhere; }
   .read { display: flex; flex-direction: column; gap: var(--sp-4); }
   .read[hidden] { display: none; }
-  .final { scroll-margin-top: 96px; }
+  .final, .sec { scroll-margin-top: var(--reader-offset); }
   .was { margin: 0 0 var(--sp-2); font-size: var(--text-sm); font-weight: 650; color: var(--danger); }
   .was.ok { color: var(--success); }
   .meta { gap: var(--sp-3); flex-wrap: wrap; font-size: var(--text-xs); }
   .meta .row { gap: 4px; }
   .goals-t { display: flex; align-items: center; gap: 6px; font-weight: 700; margin: var(--sp-3) 0 var(--sp-1); color: var(--c); }
+  .goals { font-size: calc(var(--text-md) * var(--lesson-scale)); }
   .goals, .sum { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; line-height: 1.48; }
   .small { font-size: var(--text-sm); line-height: 1.48; }
   .acts { gap: var(--sp-2); flex-wrap: wrap; margin-top: var(--sp-2); }
@@ -707,7 +785,6 @@
     font-feature-settings: normal;
     contain: layout paint;
   }
-  .sec { scroll-margin-top: 96px; }
   .text { font-family: var(--font-read); font-size: calc(var(--text-md, 1.05rem) * var(--lesson-scale, 1)); line-height: 1.68; color: var(--ink); }
   .text :global(p) { margin: 0 0 0.9em; }
   .lesson :global(.ref) { display: inline; padding: 0 2px; margin: 0; border: 0; background: none; font: inherit; color: var(--c); text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; cursor: pointer; }
@@ -718,7 +795,7 @@
   blockquote { margin: 0 0 var(--sp-2); padding: 12px 14px; border-radius: var(--r-md); border: 1px solid color-mix(in srgb, var(--c) 20%, var(--line)); background: var(--surface-2); font-family: var(--font-read); font-size: var(--text-sm); color: var(--ink-2); }
   .cq { margin: var(--sp-3) 0 0; padding: 13px 15px; border-radius: var(--r-md); border: 1px solid color-mix(in srgb, var(--c) 24%, var(--line)); background: color-mix(in srgb, var(--c) 6%, var(--surface)); }
   .cq .eyebrow { display: inline-flex; align-items: center; gap: 5px; color: var(--c); }
-  .cq p { margin: 5px 0 0; font-family: var(--font-read); font-size: var(--text-md, 1.05rem); font-weight: 600; line-height: 1.44; }
+  .cq p { margin: 5px 0 0; font-family: var(--font-read); font-size: calc(var(--text-md) * var(--lesson-scale)); font-weight: 600; line-height: 1.44; }
   .lit { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; font-size: var(--text-sm); line-height: 1.48; }
   .views { --gap: var(--sp-2); }
   .view { display: flex; flex-direction: column; gap: 4px; padding: var(--sp-3); border-radius: var(--r-md); font-size: var(--text-sm); line-height: 1.5; }

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount, onDestroy } from 'svelte';
-  import { fly, fade, scale } from 'svelte/transition';
-  import { X, Check, ArrowRight, Timer, RotateCcw, CircleCheck, CircleX, CircleDot } from '@lucide/svelte';
+  import { fly, scale } from 'svelte/transition';
+  import { X, Check, ArrowRight, Timer, RotateCcw } from '@lucide/svelte';
   import IconButton from '$lib/design/components/IconButton.svelte';
   import Button from '$lib/design/components/Button.svelte';
   import ProgressRing from '$lib/design/components/ProgressRing.svelte';
@@ -13,6 +13,7 @@
   import QuestionImage from '$lib/components/questions/QuestionImage.svelte';
   import { buildQuiz, type QuizSpec } from './sources';
   import { noteAnswer } from './mistakes';
+  import QuizReview from './QuizReview.svelte';
   import { lessonFinished } from '$lib/modules/course/progress';
   import { kb } from '$lib/core/content/kb.svelte';
   import { logAnswer, skillOf } from '$lib/core/mastery';
@@ -34,7 +35,9 @@
   let elapsed = $state(0);
   let timeLimit = $state(0);
   let tick: ReturnType<typeof setInterval> | undefined;
-  let open = $state<number | null>(null);
+  // Only for the current attempt: answers are not written to the progress log or the mistakes queue.
+  let given = $state<(string | undefined)[]>([]);
+  let guesses = $state<boolean[]>([]);
 
   onMount(async () => {
     spec = await buildQuiz(router.query);
@@ -61,14 +64,15 @@
 
   /** A right answer marked «Угадал»: half a point in the quiz, a mistake for the schedule and the knowledge map. */
   const GUESS = 0.5;
-  let guessed = $state(false);
+  const guessed = $derived(guesses[index]);
   // The answer waits here until «Далее» (or leaving the quiz), so «Угадал» can still change it.
   let pending: { q: GeneratedQuestion; score: number } | null = null;
 
-  function submit(score: number) {
+  function submit(score: number, answer?: string) {
     scores[index] = score;
     revealed = true;
-    guessed = false;
+    guesses[index] = false;
+    given[index] = answer;
     if (current) pending = { q: current as GeneratedQuestion, score };
     haptic(score >= 0.999 ? 'success' : score > 0 ? 'tap' : 'error');
   }
@@ -76,7 +80,7 @@
   function guess() {
     if (!pending) return;
     pending.score = scores[index] = GUESS;
-    guessed = true;
+    guesses[index] = true;
   }
 
   /** Every answer goes to the log («Карта знаний») and to the mistakes schedule. */
@@ -104,6 +108,8 @@
     if (!spec || finished) return;
     commit();
     finished = true;
+    // Long sources and on-screen keyboards can leave the result header above the viewport.
+    window.scrollTo(0, 0);
     clearInterval(tick);
     const n = spec.questions.length;
     const answered = scores.length;
@@ -169,27 +175,18 @@
   {:else if finished}
     <div class="results" in:scale={{ start: 0.92, duration: 380 }}>
       <span class="eyebrow">{spec.title}</span>
-      <ProgressRing value={correctCount / spec.questions.length} size={150} stroke={12} color={correctCount / spec.questions.length >= 0.7 ? 'var(--success)' : 'var(--accent)'}>
-        <div class="score"><strong class="num">{Math.round((points / spec.questions.length) * 100)}%</strong><span>{correctCount} из {spec.questions.length}</span></div>
+      <ProgressRing value={points / spec.questions.length} size={150} stroke={12} color={correctCount / spec.questions.length >= 0.7 ? 'var(--success)' : 'var(--accent)'}>
+        <div class="score"><strong class="num">{Math.round((points / spec.questions.length) * 100)}%</strong><span>от максимума</span></div>
       </ProgressRing>
       <h1>{correctCount === spec.questions.length ? 'Безупречно!' : correctCount / spec.questions.length >= 0.7 ? 'Отличный результат' : correctCount / spec.questions.length >= 0.4 ? 'Неплохо, есть над чем поработать' : 'Стоит повторить тему'}</h1>
       <Ornament />
-      <p class="muted">Время: {formatDuration(elapsed)} · +{Math.round(points * 5) + (correctCount === spec.questions.length ? 10 : 0)} опыта</p>
+      <p class="summary"><span>Без ошибок: {correctCount} из {spec.questions.length}</span><span class="muted">Время: {formatDuration(elapsed)} · +{Math.round(points * 5) + (correctCount === spec.questions.length ? 10 : 0)} опыта</span></p>
       {#if lessonNext}<p class="lesson-next">{lessonNext.due ? `Урок вернётся на повторение ${new Date(lessonNext.due).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' })}` : 'Все повторения урока пройдены'}</p>{/if}
 
-      <div class="review stack">
-        {#each spec.questions as q, i (i)}
-          {@const s = scores[i]}
-          <button class="rv surface" onclick={() => (open = open === i ? null : i)}>
-            <span class="ico">{#if s === undefined}<CircleDot size={18} />{:else if s >= 0.999}<CircleCheck size={18} />{:else if s > 0}<CircleDot size={18} />{:else}<CircleX size={18} />{/if}</span>
-            <span class="grow txt"><small>{QUESTION_TYPE_LABELS[q.type]}</small>{q.prompt}{#if q.excerpt}: «{q.excerpt.slice(0, 60)}{q.excerpt.length > 60 ? '…' : ''}»{/if}</span>
-          </button>
-          {#if open === i && q.explain}<div class="explain rich" transition:fly={{ y: -6, duration: 180 }}>{@html richText(q.explain)}</div>{/if}
-        {/each}
-      </div>
+      <QuizReview questions={spec.questions} {scores} {guesses} {given} />
 
       <div class="stack actions">
-        {#if correctCount < spec.questions.length}<Button full icon={RotateCcw} onclick={() => (location.hash = '#/quiz/run?src=mistakes', location.reload())}>Работа над ошибками</Button>{/if}
+        {#if scores.some((s) => s < 0.999)}<Button full icon={RotateCcw} onclick={() => (location.hash = '#/quiz/run?src=mistakes', location.reload())}>Работа над ошибками</Button>{/if}
         <Button full variant="secondary" onclick={() => navigate('/quiz', { replace: true })}>К тестам</Button>
       </div>
     </div>
@@ -256,11 +253,6 @@
   .score { display: flex; flex-direction: column; }
   .score strong { font-family: var(--font-display); font-size: var(--text-3xl); }
   .score span { font-size: var(--text-xs); color: var(--ink-3); }
-  .review { width: 100%; --gap: var(--sp-2); text-align: left; margin-top: var(--sp-3); }
-  .rv { display: flex; gap: var(--sp-3); align-items: flex-start; padding: var(--sp-3); border-radius: var(--r-md); cursor: pointer; text-align: left; width: 100%; }
-  .rv .ico { color: var(--ink-3); display: grid; margin-top: 2px; }
-  .txt { font-size: var(--text-sm); line-height: 1.35; display: flex; flex-direction: column; }
-  .txt small { font-size: var(--text-2xs); color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 650; }
-  .explain { padding: var(--sp-3) var(--sp-4); background: var(--surface-2); border-radius: var(--r-md); font-size: var(--text-sm); color: var(--ink-2); }
+  .summary { display: grid; gap: var(--sp-1); font-size: var(--text-sm); }
   .actions { width: 100%; margin-top: var(--sp-4); }
 </style>

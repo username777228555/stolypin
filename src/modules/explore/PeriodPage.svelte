@@ -19,13 +19,46 @@
 
   type Tab = 'events' | 'persons' | 'culture' | 'terms';
   const period = $derived(kb.periodById.get(router.params.id ?? ''));
-  let tab = $state<Tab>((router.query.get('tab') as Tab) ?? 'events');
-  let tag = $state<string | null>(null);
-  let keyOnly = $state(false);
+  // The same epoch can be opened several times with different filters.
+  // Remember each visit in its own history entry, without extra Back steps.
+  type PeriodView = {
+    tab: Tab;
+    tag: string | null;
+    keyOnly: boolean;
+    showAllLessons: boolean;
+    open: { quizzes: boolean; docs: boolean; books: boolean; plan: boolean };
+  };
+  const saved: PeriodView | undefined = history.state?.periodView;
+  const requested = router.query.get('tab');
+  const initialTab = requested === 'persons' || requested === 'culture' || requested === 'terms' ? requested : 'events';
+  let tab = $state<Tab>(saved?.tab ?? initialTab);
+  let tag = $state<string | null>(saved?.tag ?? null);
+  let keyOnly = $state(saved?.keyOnly ?? false);
   let prog = $state<Record<string, LessonState>>({});
-  let showAllLessons = $state(false);
+  let showAllLessons = $state(saved?.showAllLessons ?? false);
+  let open = $state(saved?.open ?? { quizzes: false, docs: false, books: false, plan: false });
+
+  $effect(() => {
+    const periodView: PeriodView = { tab, tag, keyOnly, showAllLessons, open: { ...open } };
+    history.replaceState({ ...history.state, periodView }, '');
+  });
+
+  let catalog = $state<HTMLElement>();
+  let toolbar = $state<HTMLElement>();
+
+  // Switching tabs halfway down a long list should show the first matching row,
+  // not the middle of the new list. Don't move a toolbar that's already in view.
+  function showFirstRow() {
+    if (catalog && toolbar && catalog.getBoundingClientRect().top < toolbar.getBoundingClientRect().top) {
+      catalog.scrollIntoView({ block: 'start' });
+    }
+  }
 
   onMount(async () => {
+    // A selected tag may be beyond the right edge of a narrow screen.
+    const filters = toolbar?.querySelector('.filters');
+    const active = filters?.querySelector<HTMLElement>('[aria-pressed="true"]:not(:first-child)');
+    if (filters && active) filters.scrollLeft = active.offsetLeft - (filters.clientWidth - active.offsetWidth) / 2;
     prog = await courseState();
   });
 
@@ -71,11 +104,6 @@
     if (tab === 'persons') return persons.filter(imp).map((p) => ent(p.id));
     if (tab === 'culture') return culture.filter((c) => imp(c) && (!tag || c.kind === tag)).map((c) => ent(c.id));
     return terms.map((t) => ent(t.id));
-  });
-
-  $effect(() => {
-    void tab;
-    tag = null;
   });
 </script>
 
@@ -144,7 +172,7 @@
     {#if quizzes.length || docs.length || books.length || hasPlan}
       <div class="stack disclosures">
         {#if quizzes.length}
-          <details class="disc surface">
+          <details class="disc surface" bind:open={open.quizzes}>
             <summary>
               <span class="d-ico gold"><Sparkles size={17} /></span>
               <strong class="grow">Тесты эпохи</strong>
@@ -166,7 +194,7 @@
         {/if}
 
         {#if docs.length}
-          <details class="disc surface">
+          <details class="disc surface" bind:open={open.docs}>
             <summary>
               <span class="d-ico"><ScrollText size={17} /></span>
               <strong class="grow">Источники (хрестоматия)</strong>
@@ -183,7 +211,7 @@
         {/if}
 
         {#if books.length}
-          <details class="disc surface">
+          <details class="disc surface" bind:open={open.books}>
             <summary>
               <span class="d-ico"><LibraryBig size={17} /></span>
               <strong class="grow">Книги по эпохе</strong>
@@ -200,7 +228,7 @@
         {/if}
 
         {#if hasPlan && guide}
-          <details class="disc surface">
+          <details class="disc surface" bind:open={open.plan}>
             <summary>
               <span class="d-ico"><Compass size={17} /></span>
               <strong class="grow">План подготовки</strong>
@@ -243,36 +271,50 @@
       </div>
     {/if}
 
-    <div class="tabs">
-      <Segmented
-        bind:value={tab}
-        options={[
-          { value: 'events', label: 'События', count: events.length },
-          { value: 'persons', label: 'Люди', count: persons.length },
-          { value: 'culture', label: 'Культура', count: culture.length },
-          { value: 'terms', label: 'Термины', count: terms.length },
-        ]}
-      />
-    </div>
+    <section class="catalog" bind:this={catalog}>
+      <div class="catalog-nav" bind:this={toolbar}>
+        <Segmented
+          bind:value={tab}
+          onchange={() => {
+            tag = null;
+            toolbar?.querySelector('.filters')?.scrollTo({ left: 0 });
+            showFirstRow();
+          }}
+          options={[
+            { value: 'events', label: 'События', count: events.length },
+            { value: 'persons', label: 'Люди', count: persons.length },
+            { value: 'culture', label: 'Культура', count: culture.length },
+            { value: 'terms', label: 'Термины', count: terms.length },
+          ]}
+        />
 
-    {#if tab !== 'terms'}
-      <div class="hscroll filters">
-        <Chip selected={keyOnly} onclick={() => (keyOnly = !keyOnly)}><Star size={14} /> Главное</Chip>
-        {#each tags as t (t)}
-          <Chip selected={tag === t} color={period.color} onclick={() => (tag = tag === t ? null : t)}>{tagLabel(t)}</Chip>
-        {/each}
+        {#if tab !== 'terms'}
+          <div class="hscroll filters">
+            <Chip selected={keyOnly} onclick={() => { keyOnly = !keyOnly; showFirstRow(); }}><Star size={14} /> Главное</Chip>
+            {#if tab === 'persons' && keyOnly}
+              <span class="matches muted num" role="status">{items.length} из {persons.length}</span>
+            {/if}
+            {#each tags as t (t)}
+              <Chip selected={tag === t} color={period.color} onclick={() => { tag = tag === t ? null : t; showFirstRow(); }}>{tagLabel(t)}</Chip>
+            {/each}
+          </div>
+        {/if}
       </div>
-    {/if}
 
-    {#if items.length}
-      <Card padding="sm">
-        {#each items as e (e.item.id)}
-          <EntityRow entity={e} />
-        {/each}
-      </Card>
-    {:else}
-      <EmptyState title="Пока пусто" text="Материалы по этому разделу ещё не добавлены." />
-    {/if}
+      {#if items.length}
+        <Card padding="sm">
+          {#each items as e (e.item.id)}
+            <EntityRow entity={e} />
+          {/each}
+        </Card>
+      {:else if tab !== 'terms' && (tag || keyOnly)}
+        <EmptyState title="По этим фильтрам ничего нет">
+          <Button size="sm" variant="soft" onclick={() => { tag = null; keyOnly = false; }}>Сбросить фильтры</Button>
+        </EmptyState>
+      {:else}
+        <EmptyState title="Пока пусто" text="Материалы по этому разделу ещё не добавлены." />
+      {/if}
+    </section>
   </div>
 {:else}
   <div class="page"><PageHeader title="Период не найден" back="/explore" /></div>
@@ -353,6 +395,31 @@
   .quiz-row { color: var(--gold); gap: var(--sp-2); }
   .quiz-row :global(.q-ico) { flex: none; }
   .quiz-row strong { color: var(--ink); font-size: var(--text-sm); line-height: 1.3; }
-  .tabs { position: sticky; top: calc(var(--safe-top) + var(--header-h) + var(--sp-3)); z-index: 5; margin-bottom: var(--sp-3); }
-  .filters { margin-bottom: var(--sp-2); }
+  .catalog {
+    --header-offset: calc(var(--safe-top) + var(--header-h) + var(--sp-4) + var(--winter-top-pad, 0px));
+    scroll-margin-top: var(--header-offset);
+  }
+  .catalog-nav {
+    position: sticky;
+    top: var(--header-offset);
+    z-index: 5;
+    margin-inline: calc(-1 * var(--page-x));
+    padding: var(--sp-2) var(--page-x);
+    background: var(--bg);
+  }
+  .catalog-nav :global([role='tab']) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    height: 44px;
+    padding-inline: 0;
+    font-size: min(var(--text-sm), 3.75vw);
+    line-height: 1.15;
+  }
+  .catalog-nav :global(.count) { margin-left: 0; }
+  .filters { position: relative; align-items: center; padding-block: var(--sp-2) 0; scroll-padding-inline: var(--page-x); }
+  .matches { margin-inline-start: auto; font-size: var(--text-xs); font-weight: 600; }
+  @media (max-height: 500px) { .catalog-nav { position: static; } }
 </style>

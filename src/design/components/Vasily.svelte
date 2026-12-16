@@ -714,25 +714,32 @@
 
       {#if pose === 'book'}
         <g class="book">
-          <path d="M 512 700 C 462 672 392 664 322 676 L 326 704 L 698 704 L 702 676 C 632 664 562 672 512 700 Z" fill={WHITE} stroke={INK} stroke-width="7" />
-          <path d="M 340 684 C 400 676 462 680 508 700 M 684 684 C 624 676 562 680 516 700" fill="none" stroke="#d8c3a0" stroke-width="3" />
-          <path d="M 512 712 C 462 694 386 688 316 696 L 330 886 C 394 878 462 882 512 900 Z" fill="url(#{id}-cover)" stroke={INK} stroke-width="9" />
-          <path d="M 512 712 C 562 694 638 688 708 696 L 694 886 C 630 878 562 882 512 900 Z" fill="url(#{id}-cover)" stroke={INK} stroke-width="9" />
-          <path d="M 494 736 C 452 722 392 718 344 722 L 354 860 C 400 856 452 860 494 872 Z M 530 736 C 572 722 632 718 680 722 L 670 860 C 624 856 572 860 530 872 Z" fill="none" stroke="url(#{id}-gold)" stroke-width="5" />
-          {#each [420, 604] as cx (cx)}
-            <path d="M {cx} 772 L {cx + 12} 792 L {cx} 812 L {cx - 12} 792 Z" fill="url(#{id}-gold)" stroke="#5e1218" stroke-width="3" />
-            <circle {cx} cy="792" r="4" fill="#5e1218" />
+          <!-- Open leather binding: two page blocks, stamped corners and a woven bookmark. -->
+          {#each [1, -1] as side (side)}
+            <g transform="translate(512 0) scale({side} 1)">
+              <path d="M 0 684 Q -70 626 -195 650 L -195 695 L 0 712 Z" fill={WHITE} stroke={INK} stroke-width="7" />
+              <path d="M -178 664 Q -76 648 -7 689" fill="none" stroke="#cda57a" stroke-width="5" />
+              <path d="M 0 696 Q -83 657 -209 674 L -194 880 Q -96 865 0 899 Z" fill="url(#{id}-cover)" stroke={INK} stroke-width="9" />
+              <path d="M -22 714 Q -95 684 -187 696 L -175 857 Q -100 850 -22 874 Z" fill="none" stroke="#eac36f" stroke-width="5" />
+              <path d="M -185 694 L -149 692 Q -150 716 -184 725 Z M -176 858 L -179 828 Q -146 828 -145 855 Z" fill="#eac36f" />
+              <path d="M -98 726 Q -88 760 -61 779 Q -86 797 -98 833 Q -112 795 -136 779 Q -110 762 -98 726 Z" fill="#eac36f" />
+              <circle cx="-98" cy="779" r="11" fill="#8f2630" />
+            </g>
           {/each}
-          <path d="M 494 704 Q 512 712 530 704 L 532 896 Q 512 906 492 896 Z" fill="#561419" stroke={INK} stroke-width="7" />
-          {#each [740, 790, 840, 878] as y (y)}
-            <path d="M 496 {y} Q 512 {y + 6} 528 {y}" fill="none" stroke="url(#{id}-gold)" stroke-width="6" />
+          <path d="M 493 690 Q 512 698 531 690 L 531 893 Q 512 903 493 893 Z" fill="#561419" stroke={INK} stroke-width="7" />
+          {#each [728, 782, 836, 874] as y (y)}
+            <path d="M 496 {y} Q 512 {y + 6} 528 {y}" fill="none" stroke="#eac36f" stroke-width="7" />
           {/each}
+          <path d="M 638 656 L 666 655 L 661 730 L 649 716 L 631 729 Z" fill="#39736a" stroke={INK} stroke-width="5" />
         </g>
 
         <g class="mitts">
-          {#each [[318, 12], [706, -12]] as [cx, rot] (cx)}
-            <ellipse {cx} cy="772" rx="42" ry="54" transform="rotate({rot} {cx} 772)" fill={WHITE} stroke={INK} stroke-width="9" />
-            <path d="M {cx! - 14} 760 Q {cx! - 2} 764 {cx! + 12} 758 M {cx! - 16} 784 Q {cx! - 2} 788 {cx! + 14} 782" fill="none" stroke={INK} stroke-width="5" />
+          {#each [1, -1] as side (side)}
+            <g transform="translate(512 0) scale({side} 1)">
+              <path d="M -241 757 C -236 720 -199 703 -169 719 Q -145 733 -156 752 Q -135 769 -151 790 C -143 817 -176 838 -207 824 Q -248 807 -241 757 Z"
+                fill={WHITE} stroke={INK} stroke-width="9" />
+              <path d="M -156 752 Q -177 748 -191 758 M -151 790 Q -176 783 -190 794" fill="none" stroke={INK} stroke-width="6" />
+            </g>
           {/each}
         </g>
       {/if}

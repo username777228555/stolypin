@@ -1,6 +1,7 @@
 /** Spaced repetition on top of ts-fsrs (FSRS-6), persisted in IndexedDB. */
 import { createEmptyCard, fsrs, Rating, State, type Card, type Grade } from 'ts-fsrs';
 import { db, type SrsRecord } from './db';
+import { cardForecast } from './card-forecast';
 import { formatInterval, todayKey } from './utils/format';
 
 export { Rating, State };
@@ -117,12 +118,5 @@ export async function deckProgress(deck?: string): Promise<DeckProgress> {
 /** Due counts for the next `days` days (forecast chart). */
 export async function forecast(days = 7): Promise<number[]> {
   const rows = await db.srs.where('state').notEqual(State.New).toArray();
-  const start = new Date();
-  start.setHours(0, 0, 0, 0);
-  const out = Array.from({ length: days }, () => 0);
-  for (const r of rows) {
-    const d = Math.floor((r.due - start.getTime()) / 86400000);
-    out[Math.max(0, Math.min(days - 1, d))]! += d < days ? 1 : 0;
-  }
-  return out;
+  return cardForecast(rows, new Date().setHours(0, 0, 0, 0), days, 'daily');
 }

@@ -44,23 +44,24 @@
   // Learning before testing: lesson reviews due today and the next lesson of the course.
   let lessonsDue = $state<LessonItem[]>([]);
   let nextLesson = $state<LessonItem | undefined>();
-  let nextStarted = $state(false);
+  let planReady = $state(false);
   let courseProg = $state<Record<string, LessonState>>({});
   let epochExams = $state<EpochExamMap>({});
 
   onMount(async () => {
-    const q = await buildQueue({ newLimit: settings.newPerDay });
+    const [plan, ex, q] = await Promise.all([
+      duePlan(), epochExamState(), buildQueue({ newLimit: settings.newPerDay }),
+    ]);
     due = q.due.length;
     fresh = q.fresh.length;
+    lessonsDue = plan.due;
+    nextLesson = plan.next;
+    courseProg = plan.state;
+    epochExams = ex;
+    planReady = true;
     lastBook = (await db.books.orderBy('openedAt').reverse().first()) ?? null;
     mist = await mistakesStats();
     weak = weakest(await masteryMap(), kb.periods.map((p) => p.id));
-    const [plan, ex] = await Promise.all([duePlan(), epochExamState()]);
-    lessonsDue = plan.due;
-    nextLesson = plan.next;
-    nextStarted = !!plan.next && plan.state[plan.next.id]?.at !== undefined;
-    courseProg = plan.state;
-    epochExams = ex;
   });
 
   const olymp = $derived(
@@ -94,11 +95,51 @@
     });
     return dailyPick(now.getDate() % 2 && art.length ? art : events.length ? events : art, 'art');
   });
-  const heroCover = $derived(dailyPick(kb.periods.map((p) => kb.periodCover(p)).filter((x): x is string => !!x), 'hero'));
+
+  const nextStarted = $derived(nextLesson && courseProg[nextLesson.id]?.at !== undefined);
+  const nextNote = $derived(nextLesson ? [
+    kb.periodById.get(nextLesson.period)?.short,
+    nextLesson.minutes ? `${nextLesson.minutes}\u00a0мин чтения и\u00a0вопросы` : '',
+  ].filter(Boolean) : []);
+  const cards = $derived(due + fresh);
+  const cardsHref = $derived(cards ? '/cards/session' : '/cards');
+  const cardsLabel = $derived(cards ? `Повторить ${pluralN(cards, ['карточку', 'карточки', 'карточек'])}` : 'Выбрать колоду');
+
+  // Выносим первый шаг плана на обложку, не меняя очерёдность или режим перед туром.
+  const focus = $derived.by(() => {
+    const review = lessonsDue[0];
+    const exam = olymp.activeEpoch;
+    if (!review && exam?.examStatus === 'ready') {
+      return {
+        kind: 'exam', icon: Award, label: 'Рубежный зачёт', title: exam.short,
+        note: 'Все основные уроки эпохи пройдены', action: 'К зачёту',
+        href: `/course/exam/${exam.periodId}`, period: exam.periodId,
+      };
+    }
+    const lesson = review ?? (olymp.phase !== 'sprint' ? nextLesson : undefined);
+    if (lesson) {
+      return {
+        kind: review ? 'review' : 'lesson', icon: BookOpen,
+        label: review ? 'На повторение' : nextStarted ? 'Урок начат' : 'Новый урок',
+        title: lesson.title, period: lesson.period, href: `/lesson/${lesson.id}`,
+        note: review
+          ? `Вспомните урок и проверьте себя${lessonsDue.length > 1 ? ` · Ещё ${pluralN(lessonsDue.length - 1, WORDS.lesson)}` : ''}`
+          : nextNote.join('\n'),
+        action: review ? 'Повторить урок' : nextStarted ? 'Продолжить' : 'Начать урок',
+      };
+    }
+    // Перед туром и после курса не предлагаем новый урок: оставляем быстрый вход в карточки.
+    return {
+      kind: 'cards', icon: Layers, label: 'Практика', title: 'Карточки',
+      note: 'Интервальное повторение', action: cardsLabel, href: cardsHref, period: undefined,
+    };
+  });
+  const heroCover = $derived.by(() => {
+    const period = focus.period && kb.periodById.get(focus.period);
+    return (period && kb.periodCover(period)) || dailyPick(kb.periods.map((p) => kb.periodCover(p)).filter((x): x is string => !!x), 'hero');
+  });
   const winter = $derived(activeWinter());
   const toNy = daysUntilNewYear();
-  const ringColor = $derived(winter === 'gzhel' ? '#f5de96' : winter === 'khokhloma' ? '#f4ca58' : '#f0cf82');
-  const ringTrack = $derived(winter === 'gzhel' ? 'rgba(212,233,255,.22)' : winter === 'khokhloma' ? 'rgba(236,184,61,.2)' : 'rgba(255,255,255,.16)');
   const goal = $derived(progress.today.xp / Math.max(1, settings.dailyGoal));
   const onThisDay = $derived.by(() => {
     void kb.version;
@@ -137,8 +178,6 @@
     </div>
   </section>
 
-  <VasilyCard due={due + fresh} />
-
   {#if update.available}
     <div class="update" role="status">
       <Download size={20} />
@@ -150,38 +189,48 @@
     </div>
   {/if}
 
-  <section class="hero">
+  <section class="hero" class:long={focus.title.length > 50} aria-busy={!planReady} aria-label="С чего начать">
     {#if winter !== 'off'}
-      <WinterHeroArt {winter} />
+      <div class="season-art"><WinterHeroArt {winter} /></div>
     {:else if heroCover}
       <img class="hero-art" class:drift={motionOK()} src={heroCover} alt="" aria-hidden="true" />
       <div class="hero-bg" aria-hidden="true"></div>
-    {:else}
-      <div class="hero-bg" aria-hidden="true"></div>
     {/if}
-    <div class="hero-row">
-      <ProgressRing value={goal} size={96} stroke={9} color={ringColor} track={ringTrack}>
-        <div class="ring-txt">
-          <strong class="num">{progress.today.xp}</strong>
-          <span>из {settings.dailyGoal}</span>
-        </div>
-      </ProgressRing>
+    {#if planReady}
       <div class="hero-info">
-        <span class="eyebrow light">Чин</span>
-        <strong class="rank">{currentRank().title}</strong>
-        <span class="streak"><Flame size={16} /> {pluralN(progress.streak, ['день', 'дня', 'дней'])} подряд</span>
+        <span class="eyebrow light"><focus.icon size={16} aria-hidden="true" />{focus.label}</span>
+        <h2>{focus.title}</h2>
+        <p>{focus.note}</p>
       </div>
-    </div>
-    <div class="hero-actions">
-      {#if due + fresh > 0}
-        <Button variant="gold" full icon={Layers} href="/cards/session">
-          Повторить {pluralN(due + fresh, ['карточку', 'карточки', 'карточек'])}
-        </Button>
-      {:else}
-        <Button variant="gold" full icon={Sparkles} href="/cards">Выбрать колоду и начать</Button>
-      {/if}
-    </div>
+      <div class="hero-actions">
+        <Button variant="gold" iconRight={ArrowRight} href={focus.href}>{focus.action}</Button>
+      </div>
+    {:else}
+      <span class="eyebrow light">План на сегодня</span>
+    {/if}
   </section>
+
+  <div class="day-summary">
+    <ProgressRing value={goal} size={60} stroke={5} track="var(--line-strong)">
+      <div class="ring-txt">
+        <span class="sr-only">Цель дня: </span>
+        <strong class="num">{progress.today.xp}</strong>
+        <span>из {settings.dailyGoal}</span>
+        <span class="sr-only"> очков опыта</span>
+      </div>
+    </ProgressRing>
+    <div class="day-info">
+      <strong class="rank"><span class="sr-only">Чин: </span>{currentRank().title}</strong>
+      <span class="streak"><Flame size={15} />{pluralN(progress.streak, WORDS.day)} подряд</span>
+    </div>
+    {#if planReady && focus.kind !== 'cards'}
+      <Button class="cards-shortcut" variant="secondary" icon={Layers} href={cardsHref} label={cards ? cardsLabel : 'Выбрать колоду карточек'}>
+        {cards ? pluralN(cards, WORDS.card) : 'Карточки'}
+      </Button>
+    {/if}
+  </div>
+
+  <VasilyCard due={cards} />
 
   <section class="section plan">
     <div class="section-title">
@@ -204,19 +253,14 @@
       </button>
     {/if}
     <div class="stack plan-list">
-      {#if lessonsDue.length}
-        <Card href="/lesson/{lessonsDue[0]!.id}" padding="sm">
-          <div class="row pl"><BookOpen size={20} /><span class="grow"><strong>Повторить урок: {lessonsDue[0]!.title}</strong><small>{lessonsDue.length > 1 ? `и ещё ${lessonsDue.length - 1} — ` : ''}вспомнить урок по памяти, потом проверка</small></span><span class="num cnt">{lessonsDue.length}</span></div>
-        </Card>
-      {/if}
-      {#if olymp.activeEpoch?.examStatus === 'ready'}
+      {#if focus.kind !== 'exam' && olymp.activeEpoch?.examStatus === 'ready'}
         <Card href="/course/exam/{olymp.activeEpoch.periodId}" padding="sm" tone="gold">
           <div class="row pl"><Award size={20} /><span class="grow"><strong>Рубежный зачёт: {olymp.activeEpoch.short}</strong><small>Все основные уроки эпохи пройдены — проверьте себя перед переходом дальше</small></span><ArrowRight size={16} /></div>
         </Card>
       {/if}
-      {#if nextLesson && olymp.phase !== 'sprint'}
+      {#if focus.kind !== 'lesson' && nextLesson && olymp.phase !== 'sprint'}
         <Card href="/lesson/{nextLesson.id}" padding="sm">
-          <div class="row pl"><BookOpen size={20} /><span class="grow"><strong>{nextStarted ? 'Дочитать урок' : 'Новый урок'}: {nextLesson.title}</strong><small>{kb.periodById.get(nextLesson.period)?.short}{nextLesson.minutes ? ` · ${nextLesson.minutes} мин чтения и вопросы` : ''}</small></span><ArrowRight size={16} /></div>
+          <div class="row pl"><BookOpen size={20} /><span class="grow"><strong>{nextStarted ? 'Дочитать урок' : 'Новый урок'}: {nextLesson.title}</strong><small>{nextNote.join(' · ')}</small></span><ArrowRight size={16} /></div>
         </Card>
       {/if}
       {#if mist.due}
@@ -407,8 +451,8 @@
   .top { display: flex; align-items: center; justify-content: space-between; padding: calc(var(--safe-top) + var(--sp-4) + var(--winter-top-pad, 0px)) 0 var(--sp-2); }
   .brand { display: flex; align-items: center; gap: var(--sp-3); }
   .brand strong { display: block; font-size: var(--text-lg); letter-spacing: 0.14em; line-height: 1.1; }
-  .greet { margin: var(--sp-4) 0 var(--sp-5); }
-  .greet h1 { font-size: var(--text-3xl); }
+  .greet { margin: var(--sp-2) 0 var(--sp-4); }
+  .greet h1 { font-size: clamp(var(--text-xl), 8vw, var(--text-3xl)); overflow-wrap: anywhere; }
   .greet-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 2px; }
   .greet p::first-letter { text-transform: uppercase; }
   .ny-pill {
@@ -429,10 +473,12 @@
     position: relative;
     overflow: hidden;
     border-radius: var(--r-xl);
-    padding: var(--sp-5);
+    padding: var(--sp-6);
+    min-height: 214px;
     color: #fff8ea;
-    background: linear-gradient(150deg, #8f2233 0%, #6a1623 55%, #3f0c15 100%);
-    box-shadow: 0 18px 40px rgba(94, 19, 32, 0.35);
+    --hero-shade: #3f0c15;
+    background: linear-gradient(150deg, #8f2233 0%, #6a1623 55%, var(--hero-shade));
+    box-shadow: var(--shadow-2);
   }
   .hero-art {
     position: absolute;
@@ -440,10 +486,8 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0.26;
-    /* A grey picture on its own layer: the slow drift runs on the GPU. A blend mode here made Android redraw it
-       every frame, and it stuttered. */
-    filter: grayscale(1);
+    /* Keep this separate layer: Android can animate the slow drift without repainting. */
+    opacity: 0.85;
     transform: scale(1.08);
     pointer-events: none;
   }
@@ -455,9 +499,8 @@
   .hero-bg {
     position: absolute;
     inset: 0;
-    background:
-      radial-gradient(circle at 90% 0%, rgba(240, 207, 130, 0.25), transparent 45%),
-      repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 14px);
+    background: linear-gradient(95deg, var(--hero-shade), color-mix(in srgb, var(--hero-shade) 85%, transparent) 45%,
+      color-mix(in srgb, var(--hero-shade) 62%, transparent) 70%, transparent);
     pointer-events: none;
   }
   .hero::after {
@@ -509,18 +552,103 @@
     border-color: rgba(253, 232, 160, 0.65);
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 248, 214, 0.65);
   }
-  :global([data-winter]) .hero-row {
-    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.42);
+  /* Anchor the illustration at the right edge, even when a long title makes the hero taller. */
+  .season-art {
+    position: absolute;
+    inset: auto 0 0 auto;
+    width: min(100%, 360px);
+    aspect-ratio: 360 / 216;
+    mask-image: linear-gradient(to right, transparent 56%, currentColor 78%);
+    pointer-events: none;
   }
-  .hero-row { position: relative; display: flex; align-items: center; gap: var(--sp-5); }
-  .ring-txt { display: flex; flex-direction: column; line-height: 1.05; }
-  .ring-txt strong { font-family: var(--font-display); font-size: var(--text-2xl); }
-  .ring-txt span { font-size: var(--text-2xs); opacity: 0.75; }
-  .hero-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-  .eyebrow.light { color: rgba(255, 240, 210, 0.78); }
-  .rank { font-family: var(--font-display); font-size: var(--text-xl); line-height: 1.15; }
-  .streak { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-sm); color: #f6be3c; font-weight: 600; }
-  .hero-actions { position: relative; margin-top: var(--sp-5); }
+  .hero-info {
+    position: relative;
+    display: grid;
+    gap: var(--sp-2);
+    width: 74%;
+    overflow-wrap: anywhere;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, .35);
+  }
+  .eyebrow.light {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    color: inherit;
+  }
+  .hero-info h2 {
+    font-size: clamp(var(--text-xl), 6.15vw, var(--text-2xl));
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  .hero-info p { font-size: var(--text-sm); line-height: 1.4; text-wrap: balance; white-space: pre-line; }
+  /* Long lesson names stay fully readable. Move the artwork below the title, beside the caption. */
+  .hero.long .hero-info { width: 100%; }
+  .hero.long h2 { font-size: var(--text-lg); line-height: 1.18; text-wrap: pretty; }
+  .hero.long p { width: 74%; }
+  .hero.long .season-art { width: min(100%, 228px); }
+  .hero.long .hero-bg {
+    background: linear-gradient(140deg, var(--hero-shade), color-mix(in srgb, var(--hero-shade) 75%, transparent) 72%, transparent);
+  }
+  .hero-actions { position: relative; margin-top: var(--sp-3); }
+  .hero-actions :global(.btn) {
+    max-width: 100%;
+    white-space: normal;
+    height: auto;
+    min-height: var(--h);
+    padding-block: var(--sp-2);
+  }
+  .hero-actions :global(.btn:focus-visible) { outline-color: inherit; }
+  .day-summary {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    margin: var(--sp-4) 0 var(--sp-6);
+    padding: 0 var(--sp-1);
+  }
+  .ring-txt { display: grid; line-height: 1.05; }
+  .ring-txt strong { font-family: var(--font-display); font-size: var(--text-lg); }
+  .ring-txt span { font-size: var(--text-2xs); color: var(--ink-2); }
+  .day-info { display: flex; flex-direction: column; gap: var(--sp-1); min-width: 0; }
+  .rank { font-size: var(--text-sm); line-height: 1.3; overflow-wrap: anywhere; }
+  .streak { display: inline-flex; align-items: center; gap: var(--sp-1); font-size: var(--text-xs); color: var(--ink-2); }
+  .streak :global(svg) { flex-shrink: 0; color: var(--accent); }
+  .day-summary :global(.cards-shortcut) {
+    flex-shrink: 0;
+    display: grid;
+    height: auto;
+    justify-items: center;
+    gap: var(--sp-1);
+    margin-left: auto;
+    color: var(--accent);
+    border-color: var(--line);
+    border-radius: var(--r-md);
+    padding: var(--sp-2) var(--sp-3);
+    font-size: var(--text-xs);
+    font-weight: 650;
+    box-shadow: var(--shadow-1);
+  }
+  .plan { margin-top: var(--sp-5); }
+  .plan .section-title { flex-wrap: wrap; gap: var(--sp-1) var(--sp-2); }
+  @media (max-width: 360px) {
+    .hero { padding: var(--sp-5); }
+    .day-summary { flex-wrap: wrap; gap: var(--sp-2); }
+    .day-info { flex: 1; }
+    .day-summary :global(.cards-shortcut) {
+      display: flex;
+      width: 100%;
+      gap: var(--sp-2);
+      min-height: 44px;
+      font-size: var(--text-sm);
+    }
+  }
+  @media (max-width: 340px) {
+    .greet h1 { font-size: var(--text-lg); }
+    .greet p { font-size: var(--text-sm); }
+    .hero-info { gap: var(--sp-1); }
+    .hero-actions { margin-top: var(--sp-2); }
+    .hero-info p { line-height: 1.25; }
+  }
   :global(.continue) { margin-top: var(--sp-4); }
   .book-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); flex: 0 0 auto; }
   .pct { font-family: var(--font-display); font-weight: 700; color: var(--accent); }

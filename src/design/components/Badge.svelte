@@ -26,7 +26,7 @@
     color: var(--ink-2);
   }
   .accent { background: var(--accent-soft); color: var(--accent); }
-  .gold { background: var(--gold-soft); color: var(--gold); }
+  .gold { background: var(--gold-soft); color: var(--gold-ink); }
   .success { background: var(--success-soft); color: var(--success); }
   .danger { background: var(--danger-soft); color: var(--danger); }
   .warning { background: var(--warning-soft); color: var(--warning); }

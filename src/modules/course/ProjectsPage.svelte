@@ -13,7 +13,7 @@
    *  2) «Каталог» — searchable archive of all 259 sources (supports `?theme=<id>` & `?period=<id>`).
    *  3) «Критерии ВсОШ» — complete 50-point rubric, 11 HSE/Danilevsky genres, 7 genre traps & anti-patterns.
    */
-  import { onMount } from 'svelte';
+  import { onMount, tick } from 'svelte';
   import {
     Search,
     X,
@@ -28,6 +28,7 @@
     RotateCcw,
     SlidersHorizontal,
     Highlighter,
+    NotebookPen,
     Lightbulb,
     ThumbsUp,
     ThumbsDown,
@@ -44,8 +45,8 @@
   import { logAnswer } from '$lib/core/mastery';
   import { record, saveResult } from '$lib/core/progress.svelte';
   import { haptic } from '$lib/core/platform';
-  import { router } from '$lib/core/router.svelte';
-  import { openSheet } from '$lib/core/ui.svelte';
+  import { navigate, router } from '$lib/core/router.svelte';
+  import { confirmDialog, openSheet, toast } from '$lib/core/ui.svelte';
   import { pluralN, WORDS } from '$lib/core/utils/format';
   import { GENRES, type SourceGenre } from './blocks/genres';
   import { lessonInline } from './text';
@@ -72,11 +73,21 @@
     type DocumentProject,
     type ProjectProgressMap,
   } from './projects';
+  import {
+    canResumeProjectDraft,
+    hasProjectWork,
+    newProjectAttempt,
+    parseProjectDraft,
+    PROJECT_DRAFT_KEY,
+    projectDocumentVersion,
+    projectYear,
+    type ProjectDraft,
+    type ProjectStep as Step,
+  } from './project-draft';
   import { findThemeById, themeLessonIdSet } from './themes';
 
   const KV_KEY = 'projects-done-v1';
   type Mode = 'train' | 'catalog' | 'guide';
-  type Step = 1 | 2 | 3 | 4;
 
   const allProjects = $derived.by(() => {
     void kb.version;
@@ -138,61 +149,49 @@
 
   const hasFilters = $derived(Boolean(selectedPeriod || selectedGenre || onlyUnsolved || query.trim() || activeLesson));
 
-  // ——— Active 4-step WSOSh trainer state ———
   let current = $state<DocumentProject | undefined>();
-  let step = $state<Step>(1);
-
-  // Step 1: Genre (5 options) + Dating (period + exact year)
-  let genreOptions = $state<SourceGenre[]>([]);
-  let pickedGenre = $state<SourceGenre | null>(null);
-  let pickedPeriod = $state<string>('');
-  let yearInput = $state<string>('');
-  let hintLevel = $state(0);
-  let dateSubmitted = $state(false);
-  let showMarkers = $state(true);
-
-  // Step 2: Historical moment + external/internal criticism
-  let momentDraft = $state('');
-  let criticismRevealed = $state(false);
-  let momentChecks = $state<boolean[]>([false, false]);
-  let sourceChecks = $state<boolean[]>([false, false, false]);
-
-  // Step 3: Analytical tasks grounded in the text
-  let shownAnswers = $state<Record<number, boolean>>({});
-  let taskGrades = $state<Record<number, boolean>>({});
-
-  // Step 4: Conclusion & 50-point scorecard
-  let conclusionDraft = $state('');
-  let conclusionChecks = $state<boolean[]>([false, false]);
+  let attempt = $state(newProjectAttempt());
   let finished = $state(false);
+  let finishing = $state(false);
+  let ready = $state(false);
+  let mounted = false;
+  let workbench: HTMLElement | undefined = $state();
 
-  /** True when active pool filters lock the user into a single epoch (so period guess shouldn't give free points). */
-  const periodPreFiltered = $derived(Boolean(selectedPeriod));
+  // The pending choice is separate from the editing state. Starting the route (or using filters)
+  // must not replace the previous draft behind the learner's back.
+  let pendingDraft = $state.raw<ProjectDraft | null>(null);
+  let invalidDraft = $state(false);
+  let draftStatus = $state<'idle' | 'saved' | 'unavailable'>('idle');
+  let lastSaved: string | null = null;
+  const hasPendingDraft = $derived(Boolean(pendingDraft) || invalidDraft);
+  const draftProject = $derived.by(() => {
+    const draft = pendingDraft;
+    if (!draft) return undefined;
+    const doc = allProjects.find((p) => p.id === draft.projectId);
+    return doc && canResumeProjectDraft(draft, doc) ? doc : undefined;
+  });
+  const requestedId = $derived(router.query.get('id'));
+  const draftFitsScope = $derived(
+    !!draftProject &&
+      (!requestedId || requestedId === draftProject.id) &&
+      (!selectedPeriod || selectedPeriod === draftProject.period) &&
+      (!selectedGenre || selectedGenre === draftProject.genre) &&
+      (!scopedLessonIds || scopedLessonIds.has(draftProject.lessonId)),
+  );
+  const currentVersion = $derived(current ? projectDocumentVersion(current) : '');
+  const periodPreFiltered = $derived(attempt.givenPeriod !== null);
 
   function loadProject(proj: DocumentProject | undefined) {
     current = proj;
-    step = 1;
-    genreOptions = proj ? buildGenreOptions(proj.genre) : [];
-    pickedGenre = null;
-    pickedPeriod = selectedPeriod && proj && proj.period === selectedPeriod ? selectedPeriod : '';
-    yearInput = '';
-    hintLevel = 0;
-    dateSubmitted = false;
-    showMarkers = true;
-    momentDraft = '';
-    criticismRevealed = false;
-    momentChecks = [false, false];
-    sourceChecks = [false, false, false];
-    shownAnswers = {};
-    taskGrades = {};
-    conclusionDraft = '';
-    conclusionChecks = [false, false];
+    attempt = newProjectAttempt(
+      proj ? buildGenreOptions(proj.genre) : [],
+      proj && selectedPeriod === proj.period ? selectedPeriod : null,
+    );
     finished = false;
   }
 
   function loadNext() {
-    const pool = scopedProjects.length ? scopedProjects : allProjects;
-    loadProject(pickNextProject(pool, doneMap, { currentId: current?.id }));
+    loadProject(pickNextProject(scopedProjects, doneMap, { currentId: current?.id }));
   }
 
   function clearFilters() {
@@ -203,75 +202,184 @@
     lessonFilterCleared = true;
   }
 
-  onMount(async () => {
-    doneMap = await kvGet<ProjectProgressMap>(KV_KEY, {});
-    const requestedId = router.query.get('id');
-    if (requestedId) {
-      const found = allProjects.find((p) => p.id === requestedId);
-      if (found) {
-        loadProject(found);
-        return;
+  function clearStoredDraft(): boolean {
+    if (lastSaved === null) return true;
+    try {
+      localStorage.removeItem(PROJECT_DRAFT_KEY);
+      lastSaved = null;
+      draftStatus = 'idle';
+      return true;
+    } catch {
+      draftStatus = 'unavailable';
+      return false;
+    }
+  }
+
+  function persistDraft() {
+    if (!ready || hasPendingDraft || !current || finished) return;
+    if (!hasProjectWork(attempt)) {
+      clearStoredDraft();
+      return;
+    }
+    const raw = JSON.stringify({ projectId: current.id, documentVersion: currentVersion, attempt });
+    if (raw === lastSaved) return;
+    try {
+      localStorage.setItem(PROJECT_DRAFT_KEY, raw);
+      lastSaved = raw;
+      draftStatus = 'saved';
+    } catch {
+      draftStatus = 'unavailable';
+    }
+  }
+
+  onMount(() => {
+    mounted = true;
+    try {
+      lastSaved = localStorage.getItem(PROJECT_DRAFT_KEY);
+      if (lastSaved !== null) {
+        pendingDraft = parseProjectDraft(lastSaved);
+        invalidDraft = !pendingDraft;
+        if (pendingDraft) draftStatus = 'saved';
       }
+    } catch {
+      draftStatus = 'unavailable';
     }
-    loadNext();
+    void (async () => {
+      const completed = await kvGet<ProjectProgressMap>(KV_KEY, {}).catch(() => ({}));
+      if (!mounted) return;
+      doneMap = completed;
+      const requested = allProjects.find((p) => p.id === requestedId);
+      if (requested) loadProject(requested);
+      else loadNext();
+      ready = true;
+      if (mode === 'train' && router.query.get('resume') === '1' && draftFitsScope) resumeDraft();
+    })();
+
+    // Writes are synchronous on changes, plus a flush when the WebView goes into the background.
+    const saveWhenHidden = () => { if (document.hidden) persistDraft(); };
+    document.addEventListener('visibilitychange', saveWhenHidden);
+    window.addEventListener('pagehide', persistDraft);
+    return () => {
+      mounted = false;
+      document.removeEventListener('visibilitychange', saveWhenHidden);
+      window.removeEventListener('pagehide', persistDraft);
+    };
   });
 
-  $effect(() => {
-    void scopedLessonIds;
-    if (!current && scopedProjects.length) {
-      loadNext();
-    } else if (current && scopedLessonIds && !scopedLessonIds.has(current.lessonId)) {
-      loadNext();
-    }
-  });
+  $effect(() => persistDraft());
 
-  $effect(() => {
-    if (selectedPeriod && current && !dateSubmitted && current.period === selectedPeriod) {
-      pickedPeriod = selectedPeriod;
-    }
-  });
+  function focusWorkbench() {
+    void tick().then(() => {
+      if (!mounted) return;
+      workbench?.focus({ preventScroll: true });
+      workbench?.scrollIntoView({ block: 'start' });
+    });
+  }
 
-  const hints = $derived(current ? buildSoftHint(current, hintLevel) : []);
-  const genreCorrect = $derived(Boolean(current && pickedGenre === current.genre));
+  function resumeDraft() {
+    if (!pendingDraft || !draftProject) return;
+    if (!draftFitsScope) {
+      // An explicit deep link can point at a different source. Resuming must leave that scope.
+      navigate('/course/projects?resume=1', { replace: true });
+      return;
+    }
+    current = draftProject;
+    attempt = pendingDraft.attempt;
+    pendingDraft = null;
+    mode = 'train';
+    focusWorkbench();
+  }
+
+  async function confirmNewAttempt(title: string, ok: string): Promise<boolean> {
+    if (finishing) return false;
+    if (!hasPendingDraft && (finished || !hasProjectWork(attempt))) return true;
+    const confirmed = await confirmDialog(title, {
+      message: 'Незавершённый разбор и заметки будут удалены. Завершённые работы останутся.',
+      ok,
+      danger: true,
+    });
+    if (!mounted || !confirmed) return false;
+    if (!clearStoredDraft()) {
+      toast('Не удалось удалить черновик с устройства.', 'error');
+      return false;
+    }
+    pendingDraft = null;
+    invalidDraft = false;
+    return true;
+  }
+
+  async function restartDraft() {
+    const sameDocument = draftFitsScope ? draftProject : undefined;
+    if (!(await confirmNewAttempt('Удалить черновик и начать новый разбор?', 'Начать заново'))) return;
+    if (sameDocument) loadProject(sameDocument);
+    else if (!current) loadNext();
+  }
+
+  async function resetAttempt() {
+    if (await confirmNewAttempt('Очистить этот разбор?', 'Очистить разбор')) loadProject(current);
+  }
+
+  async function otherProject() {
+    if (await confirmNewAttempt('Открыть другой источник?', 'Открыть другой')) loadNext();
+  }
+
+  async function changeTrainerFilter(update: () => void): Promise<boolean> {
+    // When the draft choice is still on screen, filters only change the candidate for a fresh attempt.
+    if (!ready || finishing) return false;
+    if (mode === 'train' && !hasPendingDraft && !(await confirmNewAttempt('Изменить фильтр и сменить источник?', 'Сменить источник'))) return false;
+    update();
+    if (mode === 'train') loadNext();
+    return true;
+  }
+
+  async function openCatalogProject(doc: DocumentProject) {
+    if (doc.id === draftProject?.id) {
+      resumeDraft();
+      return;
+    }
+    if (!hasPendingDraft && doc.id === current?.id && !finished && hasProjectWork(attempt)) {
+      mode = 'train';
+      return;
+    }
+    if (!(await confirmNewAttempt('Открыть выбранный источник?', 'Открыть источник'))) return;
+    loadProject(doc);
+    mode = 'train';
+  }
+
+  const hints = $derived(current ? buildSoftHint(current, attempt.hintLevel) : []);
+  const genreCorrect = $derived(Boolean(current && attempt.pickedGenre === current.genre));
   const trapExplanation = $derived(
-    current && pickedGenre ? explainGenreTrap(pickedGenre, current.genre) : undefined,
+    current && attempt.pickedGenre ? explainGenreTrap(attempt.pickedGenre, current.genre) : undefined,
   );
 
-  const parsedYear = $derived.by(() => {
-    const t = yearInput.trim();
-    if (!/^\d{3,4}$/.test(t)) return null;
-    const n = Number(t);
-    return n >= 800 && n <= 2030 ? n : null;
-  });
+  const parsedYear = $derived(projectYear(attempt.yearInput));
 
   const yearEval = $derived.by(() => {
-    if (!current || !dateSubmitted || parsedYear === null) return null;
+    if (!current || !attempt.dateSubmitted || parsedYear === null) return null;
     return evaluateYearGuess(parsedYear, current.years);
   });
 
   const periodCorrect = $derived(
-    Boolean(current && dateSubmitted && (periodPreFiltered || pickedPeriod === current.period)),
+    Boolean(current && attempt.dateSubmitted && (periodPreFiltered || attempt.pickedPeriod === current.period)),
   );
 
-  const step1Done = $derived(pickedGenre !== null && dateSubmitted);
+  const step1Done = $derived(attempt.pickedGenre !== null && attempt.dateSubmitted);
 
   const displayExcerpt = $derived.by(() => {
     if (!current) return '';
-    return dateSubmitted ? current.excerpt : blindExcerpt(current.excerpt, current.years);
+    return attempt.dateSubmitted ? current.excerpt : blindExcerpt(current.excerpt, current.years);
   });
 
-  const excerptSegments = $derived.by(() => {
-    if (!current) return [];
-    if (!dateSubmitted || !showMarkers) return [{ text: displayExcerpt, marker: false }];
-    return buildMarkerSegments(displayExcerpt, current.clues);
-  });
-
-  const hasMarkers = $derived(excerptSegments.some((s) => s.marker));
+  const markedExcerpt = $derived(current && attempt.dateSubmitted ? buildMarkerSegments(displayExcerpt, current.clues) : []);
+  const excerptSegments = $derived(
+    attempt.showMarkers && markedExcerpt.length ? markedExcerpt : [{ text: displayExcerpt, marker: false }],
+  );
+  const hasMarkers = $derived(markedExcerpt.some((s) => s.marker));
   const activeTasks = $derived(current ? resolveProjectTasks(current) : []);
 
   const allTasksGraded = $derived.by(() => {
     if (!current || !activeTasks.length) return true;
-    return activeTasks.every((_, i) => taskGrades[i] !== undefined);
+    return activeTasks.every((_, i) => attempt.taskGrades[i] !== undefined);
   });
 
   const wsoshResult = $derived.by(() => {
@@ -281,96 +389,107 @@
       periodCorrect,
       periodPreFiltered,
       yearScore: yearEval?.score ?? 0,
-      usedHint: hintLevel > 0,
-      momentChecks: momentChecks.filter(Boolean).length,
-      sourceChecks: sourceChecks.filter(Boolean).length,
-      tasksHit: Object.values(taskGrades).filter(Boolean).length,
+      usedHint: attempt.hintLevel > 0,
+      momentChecks: attempt.momentChecks.filter(Boolean).length,
+      sourceChecks: attempt.sourceChecks.filter(Boolean).length,
+      tasksHit: Object.values(attempt.taskGrades).filter(Boolean).length,
       tasksTotal: activeTasks.length,
-      conclusionChecks: conclusionChecks.filter(Boolean).length,
+      conclusionChecks: attempt.conclusionChecks.filter(Boolean).length,
     });
   });
 
   function chooseGenre(g: SourceGenre) {
-    if (!current || pickedGenre !== null) return;
-    pickedGenre = g;
+    if (!current || attempt.pickedGenre !== null) return;
+    attempt.pickedGenre = g;
     haptic(g === current.genre ? 'success' : 'error');
   }
 
   function submitDating(e?: Event) {
     e?.preventDefault();
-    if (!current || dateSubmitted || parsedYear === null) return;
-    if (!periodPreFiltered && !pickedPeriod) return;
-    dateSubmitted = true;
+    if (!current || attempt.dateSubmitted || parsedYear === null) return;
+    if (!periodPreFiltered && !attempt.pickedPeriod) return;
+    attempt.dateSubmitted = true;
     const ev = evaluateYearGuess(parsedYear, current.years);
-    const ok = (periodPreFiltered || pickedPeriod === current.period) && ev.score >= 0.75;
+    const ok = (periodPreFiltered || attempt.pickedPeriod === current.period) && ev.score >= 0.75;
     haptic(ok ? 'success' : 'error');
   }
 
   function toggleMomentCheck(idx: number) {
     if (finished) return;
-    momentChecks = momentChecks.map((v, i) => (i === idx ? !v : v));
+    attempt.momentChecks = attempt.momentChecks.map((v, i) => (i === idx ? !v : v));
   }
 
   function toggleSourceCheck(idx: number) {
     if (finished) return;
-    sourceChecks = sourceChecks.map((v, i) => (i === idx ? !v : v));
+    attempt.sourceChecks = attempt.sourceChecks.map((v, i) => (i === idx ? !v : v));
   }
 
   function toggleConclusionCheck(idx: number) {
     if (finished) return;
-    conclusionChecks = conclusionChecks.map((v, i) => (i === idx ? !v : v));
+    attempt.conclusionChecks = attempt.conclusionChecks.map((v, i) => (i === idx ? !v : v));
   }
 
   async function finishProject() {
-    if (!current || !wsoshResult || finished) return;
+    const doc = current;
+    const result = wsoshResult;
+    if (!doc || !result || finished || finishing) return;
+    finishing = true;
+    const genreOk = genreCorrect;
+    const periodOk = periodCorrect;
+    const qCount = 2 + activeTasks.length;
+    const hitsCount = (genreOk ? 1 : 0) +
+      ((yearEval?.score ?? 0) >= 0.75 ? 1 : 0) +
+      Object.values(attempt.taskGrades).filter(Boolean).length;
+    const nextMap: ProjectProgressMap = {
+      ...doneMap,
+      [doc.id]: mergeProjectRecord(doneMap[doc.id], {
+        score: result.score,
+        points: result.points,
+        genreCorrect: genreOk,
+        periodCorrect: periodOk,
+      }),
+    };
+
+    try {
+      await kvSet(KV_KEY, nextMap);
+    } catch {
+      finishing = false;
+      toast('Не удалось записать результат. Попробуйте ещё раз.', 'error');
+      return;
+    }
+
+    // Only discard the draft once the completed record exists, and never delete another attempt.
     finished = true;
-    step = 4;
-    haptic(wsoshResult.points >= 34 ? 'success' : 'tap');
+    attempt.step = 4;
+    doneMap = nextMap;
+    if (lastSaved !== null) {
+      try {
+        if (localStorage.getItem(PROJECT_DRAFT_KEY) === lastSaved && !clearStoredDraft()) {
+          toast('Результат сохранён, но не удалось удалить черновик.', 'error');
+        }
+      } catch {
+        toast('Результат сохранён, но не удалось удалить черновик.', 'error');
+      }
+    }
+    haptic(result.points >= 34 ? 'success' : 'tap');
+    finishing = false;
 
+    const analysisScore = (result.breakdown.moment + result.breakdown.tasks + result.breakdown.conclusion) / 35;
+    logAnswer({ period: doc.period, skill: 'sources', entity: doc.source, type: 'open', score: result.score, src: 'project' });
     logAnswer({
-      period: current.period,
-      skill: 'sources',
-      entity: current.source,
-      type: 'open',
-      score: wsoshResult.score,
-      src: 'project',
-    });
-
-    const analysisScore =
-      (wsoshResult.breakdown.moment + wsoshResult.breakdown.tasks + wsoshResult.breakdown.conclusion) /
-      35;
-    logAnswer({
-      period: current.period,
+      period: doc.period,
       skill: 'analysis',
       type: 'open',
       score: Math.max(0, Math.min(1, Math.round(analysisScore * 100) / 100)),
       src: 'project',
     });
 
-    const nextMap: ProjectProgressMap = {
-      ...doneMap,
-      [current.id]: mergeProjectRecord(doneMap[current.id], {
-        score: wsoshResult.score,
-        points: wsoshResult.points,
-        genreCorrect,
-        periodCorrect,
-      }),
-    };
-    doneMap = nextMap;
-    await kvSet(KV_KEY, nextMap);
-
-    const qCount = 2 + activeTasks.length;
-    const hitsCount =
-      (genreCorrect ? 1 : 0) +
-      ((yearEval?.score ?? 0) >= 0.75 ? 1 : 0) +
-      Object.values(taskGrades).filter(Boolean).length;
-    await record({ xp: wsoshResult.xp, questions: qCount, correct: hitsCount, quizzes: 1 });
-    await saveResult({
-      kind: 'quiz',
-      ref: `project:${current.id}`,
-      score: wsoshResult.points,
-      total: wsoshResult.maxPoints,
-    });
+    try {
+      await record({ xp: result.xp, questions: qCount, correct: hitsCount, quizzes: 1 });
+      await saveResult({ kind: 'quiz', ref: `project:${doc.id}`, score: result.points, total: result.maxPoints });
+    } catch {
+      toast('Балл проекта сохранён, но не удалось обновить общую статистику.', 'error');
+    }
   }
 
   function openRef(ev: MouseEvent) {
@@ -397,14 +516,18 @@
     { n: 1, label: 'Атрибуция' },
     { n: 2, label: 'Критика' },
     { n: 3, label: 'Задачи' },
-    { n: 4, label: 'Итог · 50 б.' },
+    { n: 4, label: 'Итог' },
   ];
+
+  const DRAFT_STEP_LABELS: Record<Step, string> = {
+    1: 'Атрибуция', 2: 'Критика источника', 3: 'Задачи по тексту', 4: 'Заключение',
+  };
 
   function canJumpTo(target: Step): boolean {
     if (target === 1) return true;
     if (target === 2) return step1Done;
-    if (target === 3) return step1Done && criticismRevealed;
-    return step1Done && criticismRevealed && allTasksGraded;
+    if (target === 3) return step1Done && attempt.criticismRevealed;
+    return step1Done && attempt.criticismRevealed && allTasksGraded;
   }
 </script>
 
@@ -469,9 +592,12 @@
           <select
             class="f-select"
             value={selectedPeriod ?? ''}
-            onchange={(e) => {
-              selectedPeriod = (e.currentTarget as HTMLSelectElement).value || null;
-              if (mode === 'train') loadNext();
+            onchange={async (e) => {
+              const select = e.currentTarget;
+              const period = select.value || null;
+              if (!(await changeTrainerFilter(() => { selectedPeriod = period; }))) {
+                select.value = selectedPeriod ?? '';
+              }
             }}
           >
             <option value="">Все эпохи ({allProjects.length})</option>
@@ -486,9 +612,12 @@
           <select
             class="f-select"
             value={selectedGenre ?? ''}
-            onchange={(e) => {
-              selectedGenre = ((e.currentTarget as HTMLSelectElement).value || null) as SourceGenre | null;
-              if (mode === 'train') loadNext();
+            onchange={async (e) => {
+              const select = e.currentTarget;
+              const genre = (select.value || null) as SourceGenre | null;
+              if (!(await changeTrainerFilter(() => { selectedGenre = genre; }))) {
+                select.value = selectedGenre ?? '';
+              }
             }}
           >
             <option value="">Все виды</option>
@@ -504,9 +633,10 @@
           <input
             type="checkbox"
             checked={onlyUnsolved}
-            onchange={(e) => {
-              onlyUnsolved = (e.currentTarget as HTMLInputElement).checked;
-              if (mode === 'train') loadNext();
+            onchange={async (e) => {
+              const input = e.currentTarget;
+              const checked = input.checked;
+              if (!(await changeTrainerFilter(() => { onlyUnsolved = checked; }))) input.checked = onlyUnsolved;
             }}
           />
           <span>Только неосвоенные (&lt; 35/50 б.)</span>
@@ -515,10 +645,7 @@
           <button
             type="button"
             class="f-reset"
-            onclick={() => {
-              clearFilters();
-              if (mode === 'train') loadNext();
-            }}
+            onclick={() => void changeTrainerFilter(clearFilters)}
           >
             Сбросить фильтры
           </button>
@@ -527,13 +654,61 @@
     </Card>
   {/if}
 
-  {#if mode === 'train'}
-    {#if !current}
+  {#if !ready}
+    <p class="muted small" role="status">Загружаем тренажёр…</p>
+  {:else if mode === 'train'}
+    {#if hasPendingDraft}
+      <section aria-labelledby="project-draft-title">
+        <Card padding="md">
+          <div class="draft-choice">
+            <div class="draft-copy">
+              <span class="draft-icon"><NotebookPen size={22} aria-hidden="true" /></span>
+              <div>
+                <span class="eyebrow">Черновик · на этом устройстве</span>
+                {#if pendingDraft && draftProject}
+                  <h2 id="project-draft-title">Продолжить разбор</h2>
+                  <p class="muted">Шаг {pendingDraft.attempt.step} из 4 · {DRAFT_STEP_LABELS[pendingDraft.attempt.step]}</p>
+                  {#if !draftFitsScope}
+                    <p class="muted small">Этот черновик относится к другому источнику. Можно вернуться к нему или начать новый разбор.</p>
+                  {/if}
+                {:else}
+                  <h2 id="project-draft-title">Этот черновик нельзя открыть</h2>
+                  <p class="muted small">Источник изменился или больше недоступен. Черновик не подставится к другому документу.</p>
+                {/if}
+              </div>
+            </div>
+
+            {#if pendingDraft && !draftProject && (pendingDraft.attempt.momentDraft.trim() || pendingDraft.attempt.conclusionDraft.trim())}
+              <details class="orphan-notes">
+                <summary>Посмотреть свои заметки</summary>
+                {#if pendingDraft.attempt.momentDraft.trim()}
+                  <strong>Исторический момент и критика</strong>
+                  <p>{pendingDraft.attempt.momentDraft}</p>
+                {/if}
+                {#if pendingDraft.attempt.conclusionDraft.trim()}
+                  <strong>Заключение</strong>
+                  <p>{pendingDraft.attempt.conclusionDraft}</p>
+                {/if}
+              </details>
+            {/if}
+
+            <div class="draft-actions">
+              {#if draftProject}
+                <Button iconRight={ArrowRight} onclick={resumeDraft}>Продолжить</Button>
+              {/if}
+              <Button variant="secondary" onclick={restartDraft}>
+                {draftFitsScope ? 'Начать заново' : requestedId ? 'Открыть выбранный' : 'Новый разбор'}
+              </Button>
+            </div>
+          </div>
+        </Card>
+      </section>
+    {:else if !current}
       <EmptyState
         title="По выбранному фильтру документов нет"
         text="Сбросьте фильтр эпохи или вида источника, чтобы продолжить разбор."
       >
-        <Button size="sm" onclick={() => { clearFilters(); loadNext(); }}>Показать все источники</Button>
+        <Button size="sm" onclick={() => void changeTrainerFilter(clearFilters)}>Сбросить фильтры</Button>
       </EmptyState>
     {:else}
       <div class="workspace">
@@ -542,7 +717,7 @@
           <article class="paper-card">
             <header class="paper-head">
               <div class="paper-meta">
-                {#if dateSubmitted}
+                {#if attempt.dateSubmitted}
                   <span class="paper-tag">{GENRES[current.genre].label}</span>
                   <h2 class="paper-title">{current.title}</h2>
                   <p class="paper-sub">
@@ -560,27 +735,27 @@
               </div>
 
               <div class="paper-tools">
-                {#if dateSubmitted && hasMarkers}
+                {#if attempt.dateSubmitted && hasMarkers}
                   <button
                     type="button"
                     class="tool-btn"
-                    class:on={showMarkers}
-                    onclick={() => (showMarkers = !showMarkers)}
+                    class:on={attempt.showMarkers}
+                    onclick={() => (attempt.showMarkers = !attempt.showMarkers)}
                   >
                     <Highlighter size={14} />
-                    <span>{showMarkers ? 'Скрыть улики' : 'Подсветить улики'}</span>
+                    <span>{attempt.showMarkers ? 'Скрыть улики' : 'Подсветить улики'}</span>
                   </button>
-                {:else if !dateSubmitted && hintLevel < 2 && current.clues.length > 0}
+                {:else if !attempt.dateSubmitted && attempt.hintLevel < 2 && current.clues.length > 0}
                   <button
                     type="button"
                     class="tool-btn"
-                    onclick={() => (hintLevel = Math.min(2, hintLevel + 1))}
+                    onclick={() => (attempt.hintLevel = Math.min(2, attempt.hintLevel + 1))}
                   >
                     <Lightbulb size={14} />
                     <span>Улика (−1 б.)</span>
                   </button>
                 {/if}
-                <button type="button" class="tool-btn" onclick={loadNext} title="Загрузить другой источник">
+                <button type="button" class="tool-btn" onclick={otherProject} disabled={finishing} title="Загрузить другой источник">
                   <Shuffle size={14} />
                   <span>Другой</span>
                 </button>
@@ -593,7 +768,7 @@
               {/each}
             </blockquote>
 
-            {#if !dateSubmitted && hints.length > 0}
+            {#if !attempt.dateSubmitted && hints.length > 0}
               <div class="hints-box">
                 {#each hints as h, i (i)}
                   <p>{h}</p>
@@ -601,7 +776,7 @@
               </div>
             {/if}
 
-            {#if dateSubmitted && current.clues.length > 0}
+            {#if attempt.dateSubmitted && current.clues.length > 0}
               <div class="clues-strip" use:refClicks>
                 <span class="lbl">Слова-улики для атрибуции и датировки</span>
                 <ul class="clues-list">
@@ -615,18 +790,36 @@
         </section>
 
         <!-- Right column: 4-step WSOSh workbench -->
-        <section class="work-col" aria-label="Этапы разбора исторического проекта">
+        <section
+          class="work-col"
+          aria-label="Этапы разбора исторического проекта"
+          tabindex="-1"
+          bind:this={workbench}
+          inert={finishing}
+        >
+          {#if !finished && (draftStatus === 'unavailable' || hasProjectWork(attempt))}
+            <div class="draft-bar">
+              <p role="status" class:draft-warning={draftStatus === 'unavailable'}>
+                <NotebookPen size={15} aria-hidden="true" />
+                <span>{draftStatus === 'unavailable' ? 'Не удалось сохранить черновик' : 'Черновик сохранён на устройстве'}</span>
+              </p>
+              {#if hasProjectWork(attempt)}
+                <button type="button" class="draft-reset" onclick={resetAttempt}>Сбросить черновик</button>
+              {/if}
+            </div>
+          {/if}
           <nav class="stepper" aria-label="Шаги проекта">
             {#each STEP_LABELS as s (s.n)}
               {@const unlocked = canJumpTo(s.n)}
               <button
                 type="button"
                 class="step-btn"
-                class:active={step === s.n}
-                class:done={s.n < step || (finished && s.n === 4)}
+                class:active={attempt.step === s.n}
+                class:done={s.n < attempt.step || (finished && s.n === 4)}
                 disabled={!unlocked}
+                aria-current={attempt.step === s.n ? 'step' : undefined}
                 onclick={() => {
-                  if (unlocked) step = s.n;
+                  if (unlocked) attempt.step = s.n;
                 }}
               >
                 <span class="sn num"><span class="cn-t">{s.n}</span></span>
@@ -635,7 +828,7 @@
             {/each}
           </nav>
 
-          {#if step === 1}
+          {#if attempt.step === 1}
             <Card padding="md" class="step-card">
               <div class="block-head">
                 <span class="eyebrow">Шаг 1а · Вид источника по цели создания (ВШЭ · до 6 б.)</span>
@@ -646,26 +839,26 @@
               </div>
 
               <div class="genre-list">
-                {#each genreOptions as g (g)}
-                  {@const picked = pickedGenre === g}
+                {#each attempt.genreOptions as g (g)}
+                  {@const picked = attempt.pickedGenre === g}
                   {@const isRight = current.genre === g}
                   <button
                     type="button"
                     class="genre-opt"
-                    class:correct={pickedGenre !== null && isRight}
+                    class:correct={attempt.pickedGenre !== null && isRight}
                     class:wrong={picked && !isRight}
-                    disabled={pickedGenre !== null}
+                    disabled={attempt.pickedGenre !== null}
                     onclick={() => chooseGenre(g)}
                   >
                     <span class="go-label">{GENRES[g].label}</span>
-                    {#if pickedGenre !== null && isRight}
+                    {#if attempt.pickedGenre !== null && isRight}
                       <Check size={16} />
                     {/if}
                   </button>
                 {/each}
               </div>
 
-              {#if pickedGenre !== null}
+              {#if attempt.pickedGenre !== null}
                 <div class="feedback" class:ok={genreCorrect} class:bad={!genreCorrect}>
                   <strong>
                     {genreCorrect
@@ -689,15 +882,15 @@
               <form class="dating-form" onsubmit={submitDating}>
                 {#if periodPreFiltered}
                   <p class="prefilter-note">
-                    Эпоха уже задана фильтром ({kb.periodById.get(selectedPeriod!)?.short}) — в зачёт идёт точность указанного года.
+                    Эпоха уже задана фильтром ({kb.periodById.get(attempt.givenPeriod!)?.short}) — в зачёт идёт точность указанного года.
                   </p>
                 {:else}
                   <label class="f-field">
                     <span class="f-lbl">Историческая эпоха</span>
                     <select
                       class="f-select"
-                      bind:value={pickedPeriod}
-                      disabled={dateSubmitted}
+                      bind:value={attempt.pickedPeriod}
+                      disabled={attempt.dateSubmitted}
                     >
                       <option value="">Выберите эпоху…</option>
                       {#each kb.periods as p (p.id)}
@@ -716,15 +909,15 @@
                       pattern={'[0-9]{3,4}'}
                       class="f-input num"
                       placeholder="Введите год…"
-                      bind:value={yearInput}
-                      disabled={dateSubmitted}
+                      bind:value={attempt.yearInput}
+                      disabled={attempt.dateSubmitted}
                     />
                   </label>
-                  {#if !dateSubmitted}
+                  {#if !attempt.dateSubmitted}
                     <Button
                       type="submit"
                       size="sm"
-                      disabled={parsedYear === null || (!periodPreFiltered && !pickedPeriod)}
+                      disabled={parsedYear === null || (!periodPreFiltered && !attempt.pickedPeriod)}
                     >
                       Проверить
                     </Button>
@@ -732,7 +925,7 @@
                 </div>
               </form>
 
-              {#if dateSubmitted && yearEval}
+              {#if attempt.dateSubmitted && yearEval}
                 <div
                   class="feedback"
                   class:ok={periodCorrect && yearEval.score >= 0.75}
@@ -744,7 +937,7 @@
                     {#if !periodPreFiltered}
                       ({periodCorrect ? 'угадана верно' : 'выбрана другая эпоха'})
                     {/if}
-                    {#if hintLevel > 0}
+                    {#if attempt.hintLevel > 0}
                       · использована подсказка (−1 б.)
                     {/if}
                   </p>
@@ -753,13 +946,13 @@
 
               {#if step1Done}
                 <div class="step-foot">
-                  <Button full icon={ArrowRight} onclick={() => (step = 2)}>
+                  <Button full icon={ArrowRight} onclick={() => (attempt.step = 2)}>
                     Шаг 2: Момент и критика источника
                   </Button>
                 </div>
               {/if}
             </Card>
-          {:else if step === 2}
+          {:else if attempt.step === 2}
             <Card padding="md" class="step-card">
               <div class="block-head">
                 <span class="eyebrow">Шаг 2 · Исторический момент и критика (до 14 б.)</span>
@@ -773,13 +966,13 @@
               <textarea
                 class="draft-area"
                 rows="4"
-                bind:value={momentDraft}
+                bind:value={attempt.momentDraft}
                 disabled={finished}
                 placeholder="Краткий черновик (необязательно): что происходило в стране в этот момент? Кто автор и для кого он писал? О чём источник может умалчивать?"
               ></textarea>
 
-              {#if !criticismRevealed}
-                <Button full icon={Eye} onclick={() => (criticismRevealed = true)}>
+              {#if !attempt.criticismRevealed}
+                <Button full icon={Eye} onclick={() => (attempt.criticismRevealed = true)}>
                   Сверить с эталоном ВсОШ
                 </Button>
               {:else}
@@ -801,10 +994,10 @@
                 <div class="check-block">
                   <span class="lbl">Самопроверка · Исторический момент (до 5 б.)</span>
                   {#each MOMENT_CRITERIA as label, i (i)}
-                    <label class="chk-row" class:checked={momentChecks[i]}>
+                    <label class="chk-row" class:checked={attempt.momentChecks[i]}>
                       <input
                         type="checkbox"
-                        checked={momentChecks[i]}
+                        checked={attempt.momentChecks[i]}
                         disabled={finished}
                         onchange={() => toggleMomentCheck(i)}
                       />
@@ -816,10 +1009,10 @@
                 <div class="check-block">
                   <span class="lbl">Самопроверка · Внешняя и внутренняя критика (до 9 б.)</span>
                   {#each SOURCE_CRITERIA as label, i (i)}
-                    <label class="chk-row" class:checked={sourceChecks[i]}>
+                    <label class="chk-row" class:checked={attempt.sourceChecks[i]}>
                       <input
                         type="checkbox"
-                        checked={sourceChecks[i]}
+                        checked={attempt.sourceChecks[i]}
                         disabled={finished}
                         onchange={() => toggleSourceCheck(i)}
                       />
@@ -829,16 +1022,16 @@
                 </div>
 
                 <div class="step-foot row-between">
-                  <Button size="sm" variant="secondary" icon={ArrowLeft} onclick={() => (step = 1)}>
+                  <Button size="sm" variant="secondary" icon={ArrowLeft} onclick={() => (attempt.step = 1)}>
                     Назад
                   </Button>
-                  <Button size="sm" icon={ArrowRight} onclick={() => (step = 3)}>
+                  <Button size="sm" icon={ArrowRight} onclick={() => (attempt.step = 3)}>
                     Шаг 3: Задачи ({activeTasks.length})
                   </Button>
                 </div>
               {/if}
             </Card>
-          {:else if step === 3}
+          {:else if attempt.step === 3}
             <Card padding="md" class="step-card">
               <div class="block-head">
                 <span class="eyebrow">Шаг 3 · Основная часть — задачи проекта (до 18 б.)</span>
@@ -856,7 +1049,7 @@
                 {#each activeTasks as task, i (i)}
                   <li class="task-item">
                     <p class="task-q"><strong>Задача {i + 1}.</strong> {@html lessonInline(task.q)}</p>
-                    {#if shownAnswers[i]}
+                    {#if attempt.shownAnswers[i]}
                       <div class="task-a">
                         <span class="lbl">Эталон ответа</span>
                         <p>{@html lessonInline(task.a)}</p>
@@ -867,18 +1060,18 @@
                           <button
                             type="button"
                             class="g-btn ok"
-                            class:picked={taskGrades[i] === true}
+                            class:picked={attempt.taskGrades[i] === true}
                             disabled={finished}
-                            onclick={() => (taskGrades = { ...taskGrades, [i]: true })}
+                            onclick={() => (attempt.taskGrades = { ...attempt.taskGrades, [i]: true })}
                           >
                             <Check size={14} /> Зачтено
                           </button>
                           <button
                             type="button"
                             class="g-btn no"
-                            class:picked={taskGrades[i] === false}
+                            class:picked={attempt.taskGrades[i] === false}
                             disabled={finished}
-                            onclick={() => (taskGrades = { ...taskGrades, [i]: false })}
+                            onclick={() => (attempt.taskGrades = { ...attempt.taskGrades, [i]: false })}
                           >
                             <X size={14} /> Не дотянул(а)
                           </button>
@@ -888,7 +1081,7 @@
                       <button
                         type="button"
                         class="reveal-btn"
-                        onclick={() => (shownAnswers = { ...shownAnswers, [i]: true })}
+                        onclick={() => (attempt.shownAnswers = { ...attempt.shownAnswers, [i]: true })}
                       >
                         <Eye size={14} /> Показать эталон ответа
                       </button>
@@ -898,14 +1091,14 @@
               </ol>
 
               <div class="step-foot row-between">
-                <Button size="sm" variant="secondary" icon={ArrowLeft} onclick={() => (step = 2)}>
+                <Button size="sm" variant="secondary" icon={ArrowLeft} onclick={() => (attempt.step = 2)}>
                   Назад
                 </Button>
                 <Button
                   size="sm"
                   icon={ArrowRight}
                   disabled={!allTasksGraded}
-                  onclick={() => (step = 4)}
+                  onclick={() => (attempt.step = 4)}
                 >
                   Шаг 4: Итоговый вывод
                 </Button>
@@ -925,17 +1118,17 @@
                 <textarea
                   class="draft-area"
                   rows="3"
-                  bind:value={conclusionDraft}
+                  bind:value={attempt.conclusionDraft}
                   placeholder="Краткий вывод: что этот документ позволяет понять об эпохе, и с какими источниками его нужно сопоставлять?"
                 ></textarea>
 
                 <div class="check-block">
                   <span class="lbl">Самопроверка заключения (4 б. + 3 б. = 7 б.)</span>
                   {#each CONCLUSION_CRITERIA as label, i (i)}
-                    <label class="chk-row" class:checked={conclusionChecks[i]}>
+                    <label class="chk-row" class:checked={attempt.conclusionChecks[i]}>
                       <input
                         type="checkbox"
-                        checked={conclusionChecks[i]}
+                        checked={attempt.conclusionChecks[i]}
                         onchange={() => toggleConclusionCheck(i)}
                       />
                       <span>{label}</span>
@@ -944,10 +1137,10 @@
                 </div>
 
                 <div class="step-foot row-between">
-                  <Button size="sm" variant="secondary" icon={ArrowLeft} onclick={() => (step = 3)}>
+                  <Button size="sm" variant="secondary" icon={ArrowLeft} onclick={() => (attempt.step = 3)}>
                     Назад
                   </Button>
-                  <Button size="sm" icon={CircleCheck} onclick={finishProject}>
+                  <Button size="sm" icon={CircleCheck} loading={finishing} onclick={finishProject}>
                     Подвести итог (50 баллов)
                   </Button>
                 </div>
@@ -1062,12 +1255,9 @@
               <Button
                 size="sm"
                 variant={rec ? 'secondary' : 'primary'}
-                onclick={() => {
-                  loadProject(doc);
-                  mode = 'train';
-                }}
+                onclick={() => openCatalogProject(doc)}
               >
-                {rec ? 'Повторить' : 'Разобрать'}
+                {doc.id === draftProject?.id ? 'Продолжить' : rec ? 'Повторить' : 'Разобрать'}
               </Button>
             </div>
           </div>
@@ -1185,6 +1375,63 @@
   }
 
   .mode-bar { margin-bottom: var(--sp-3); }
+
+  .draft-choice { display: grid; gap: var(--sp-4); }
+  .draft-copy { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--sp-3); }
+  .draft-icon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: var(--r-md);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .draft-copy h2 { margin: 3px 0 0; font-size: var(--text-xl); }
+  .draft-copy p { margin: 5px 0 0; }
+  .draft-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  @media (max-width: 470px) {
+    .draft-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .draft-actions :global(.btn) { width: 100%; }
+  }
+  .orphan-notes {
+    padding: var(--sp-3);
+    background: var(--bg);
+    border-radius: var(--r-md);
+    border: 1px solid var(--line);
+    font-size: var(--text-sm);
+  }
+  .orphan-notes summary { cursor: pointer; min-height: 28px; }
+  .orphan-notes strong { display: block; margin-top: var(--sp-2); }
+  .orphan-notes p { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .work-col {
+    scroll-margin-block-start: calc(var(--header-h) + var(--safe-top) + var(--winter-top-pad, 0px) + 2 * var(--sp-2) + var(--sp-3));
+  }
+  .work-col:focus { outline: none; }
+  .draft-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: var(--sp-2);
+    margin-bottom: var(--sp-2);
+    color: var(--ink-2);
+    font-size: var(--text-xs);
+  }
+  .draft-bar p { display: inline-flex; align-items: center; gap: 5px; margin: 0; }
+  .draft-warning { color: var(--danger); }
+  .draft-reset {
+    border: 0;
+    padding: 0;
+    min-height: 44px;
+    background: none;
+    color: var(--ink-2);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
 
   :global(.filters-card) { margin-bottom: var(--sp-4); display: flex; flex-direction: column; gap: var(--sp-3); }
   .f-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
@@ -1389,6 +1636,10 @@
   }
   .step-btn.active .sn { background: var(--accent); color: var(--on-accent); }
   .sl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  @media (max-width: 470px), (min-width: 940px) and (max-width: 1120px) {
+    .step-btn { flex-direction: column; min-height: 58px; padding: 6px 3px; }
+    .sl { white-space: normal; hyphens: auto; overflow-wrap: anywhere; line-height: 1.15; }
+  }
 
   :global(.step-card) { display: flex; flex-direction: column; gap: var(--sp-3); }
   .block-head { display: flex; flex-direction: column; gap: 4px; }
@@ -1559,7 +1810,8 @@
   .g-btn.no.picked { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
 
   .step-foot { padding-top: 4px; }
-  .row-between { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+  .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+  .step-foot :global(.btn) { max-width: 100%; }
 
   /* ——— Step 4 WSOSh 50-point scorecard ——— */
   .scorecard { display: flex; flex-direction: column; gap: var(--sp-3); }

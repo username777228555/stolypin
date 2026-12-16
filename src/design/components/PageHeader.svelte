@@ -40,7 +40,7 @@
     z-index: 20;
     margin: 0 calc(-1 * var(--page-x));
     padding: calc(var(--safe-top) + var(--sp-2) + var(--winter-top-pad, 0px)) var(--page-x) var(--sp-2);
-    background: color-mix(in srgb, var(--bg) 84%, transparent);
+    background: var(--header-glass);
     backdrop-filter: blur(20px) saturate(1.35);
     -webkit-backdrop-filter: blur(20px) saturate(1.35);
     border-bottom: 1px solid color-mix(in srgb, var(--line) 48%, transparent);

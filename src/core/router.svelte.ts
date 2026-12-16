@@ -28,6 +28,7 @@ class Router {
 
   private compiled: Compiled[] = [];
   private index = 0;
+  private lastHash = '';
   private guards = new Set<() => boolean>();
   private scroll = new Map<number, number>();
 
@@ -49,8 +50,13 @@ class Router {
   }
 
   start(): void {
-    window.addEventListener('popstate', () => this.sync());
-    window.addEventListener('hashchange', () => this.sync());
+    // A single Back can fire both popstate and hashchange. A second sync would
+    // remount the screen and overwrite its scroll position with the outgoing one.
+    const followHistory = () => {
+      if (history.state?.idx !== this.index || location.hash !== this.lastHash) this.sync();
+    };
+    window.addEventListener('popstate', followHistory);
+    window.addEventListener('hashchange', followHistory);
     if (!location.hash) history.replaceState({ idx: 0 }, '', '#/');
     else if (!history.state) history.replaceState({ idx: 0 }, '', location.hash);
     this.sync();
@@ -66,6 +72,7 @@ class Router {
   }
 
   private sync(): void {
+    this.lastHash = location.hash;
     const raw = decodeURI(location.hash.slice(1) || '/');
     const [p = '/', q = ''] = raw.split('?');
     const idx: number = history.state?.idx ?? this.index + 1;

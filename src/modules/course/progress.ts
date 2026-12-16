@@ -8,7 +8,7 @@
  *   duePlan()                   // { due: lessons to review today, next: the first lesson not done yet }
  *   lessonSession(id)           // the open pass of a lesson (answers, step reached), until its quiz is finished
  */
-import { kvGet, kvSet } from '$lib/core/db';
+import { db, kvGet, kvSet } from '$lib/core/db';
 import { kb } from '$lib/core/content/kb.svelte';
 import type { LessonItem } from '$lib/core/content/schema';
 import type { RecallAttempt } from './recall';
@@ -39,22 +39,28 @@ export interface LessonState {
 
 export const courseState = () => kvGet<Record<string, LessonState>>(KEY, {});
 
-export async function lessonFinished(id: string, share: number): Promise<LessonState> {
-  const all = await courseState();
-  const prev = all[id];
-  const now = Date.now();
-  let next: LessonState;
-  if (!prev?.done) next = { done: now, step: 0, due: now + STEPS[0]! * DAY, last: share };
-  else if (share < PASS) next = { ...prev, due: now + STEPS[0]! * DAY, last: share };
-  else {
-    const step = prev.step + 1;
-    next = { ...prev, step, due: step < STEPS.length ? now + STEPS[step]! * DAY : undefined, last: share };
-  }
-  delete next.at;
-  all[id] = next;
-  await kvSet(KEY, all);
-  await clearLessonSession(id);
-  return next;
+// Both maps are stored as single IndexedDB rows; hold the write transaction from read to commit.
+const writeProgress = <T>(update: () => Promise<T>): Promise<T> => db.transaction('rw', db.kv, update);
+
+export function lessonFinished(id: string, share: number): Promise<LessonState> {
+  return writeProgress(async () => {
+    const all = await courseState();
+    const prev = all[id];
+    const now = Date.now();
+    let next: LessonState;
+    if (!prev?.done) next = { ...prev, done: now, step: 0, due: now + STEPS[0]! * DAY, last: share };
+    else if (share < PASS) next = { ...prev, due: now + STEPS[0]! * DAY, last: share };
+    else {
+      const step = prev.step + 1;
+      next = { ...prev, step, due: step < STEPS.length ? now + STEPS[step]! * DAY : undefined, last: share };
+    }
+    delete next.at;
+    all[id] = next;
+    await kvSet(KEY, all);
+    // Either complete the lesson and remove its draft together, or keep both unchanged.
+    await removeLessonSession(id);
+    return next;
+  });
 }
 
 /**
@@ -72,41 +78,51 @@ export interface LessonSession {
   ts: number;
 }
 
-export const lessonSession = async (id: string) => (await kvGet<Record<string, LessonSession>>(SESSION, {}))[id];
+const lessonSessions = () => kvGet<Record<string, LessonSession>>(SESSION, {});
+export const lessonSession = async (id: string) => (await lessonSessions())[id];
 
-export async function saveLessonSession(id: string, s: LessonSession) {
-  const all = await kvGet<Record<string, LessonSession>>(SESSION, {});
-  all[id] = s;
-  // Keep the recent passes only: an abandoned lesson should not live here forever.
-  const keep = Object.entries(all).sort((a, b) => b[1].ts - a[1].ts).slice(0, 30);
-  await kvSet(SESSION, Object.fromEntries(keep));
+export function saveLessonSession(id: string, s: LessonSession): Promise<void> {
+  return writeProgress(async () => {
+    const all = await lessonSessions();
+    all[id] = s;
+    // Keep the recent passes only: an abandoned lesson should not live here forever.
+    const keep = Object.entries(all).sort((a, b) => b[1].ts - a[1].ts).slice(0, 30);
+    await kvSet(SESSION, Object.fromEntries(keep));
+  });
 }
 
-export async function clearLessonSession(id: string) {
-  const all = await kvGet<Record<string, LessonSession>>(SESSION, {});
+/** Only call this from an open progress transaction. */
+async function removeLessonSession(id: string): Promise<void> {
+  const all = await lessonSessions();
   if (!(id in all)) return;
   delete all[id];
   await kvSet(SESSION, all);
 }
 
-export async function lessonDatesDone(id: string) {
-  const all = await courseState();
-  all[id] = { ...(all[id] ?? { step: 0 }), dates: Date.now() };
-  await kvSet(KEY, all);
+export const clearLessonSession = (id: string): Promise<void> =>
+  writeProgress(() => removeLessonSession(id));
+
+function updateLesson(id: string, change: (prev: LessonState | undefined) => LessonState | undefined): Promise<void> {
+  return writeProgress(async () => {
+    const all = await courseState();
+    const next = change(all[id]);
+    if (!next) return;
+    all[id] = next;
+    await kvSet(KEY, all);
+  });
 }
 
-export async function lessonRecalled(id: string, share: number) {
-  const all = await courseState();
-  all[id] = { ...(all[id] ?? { step: 0 }), recall: { share, ts: Date.now() } };
-  await kvSet(KEY, all);
+export function lessonDatesDone(id: string): Promise<void> {
+  return updateLesson(id, (prev) => ({ ...(prev ?? { step: 0 }), dates: Date.now() }));
+}
+
+export function lessonRecalled(id: string, share: number): Promise<void> {
+  return updateLesson(id, (prev) => ({ ...(prev ?? { step: 0 }), recall: { share, ts: Date.now() } }));
 }
 
 /** Remembers the section being read, so the lesson opens where it was left. */
-export async function lessonAt(id: string, at: number) {
-  const all = await courseState();
-  if (all[id]?.done) return;
-  all[id] = { ...(all[id] ?? { step: 0 }), at };
-  await kvSet(KEY, all);
+export function lessonAt(id: string, at: number): Promise<void> {
+  return updateLesson(id, (prev) => prev?.done ? undefined : { ...(prev ?? { step: 0 }), at });
 }
 
 export async function duePlan(): Promise<{ due: LessonItem[]; next: LessonItem | undefined; state: Record<string, LessonState> }> {

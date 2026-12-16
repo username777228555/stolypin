@@ -74,21 +74,21 @@
       <span class="bar"><i style:width="{fed * 100}%"></i></span>
       <small class="num">{fed >= 1 ? 'сыт' : `${Math.round(fed * 100)}%`}</small>
     </div>
-    {#if offer}
-      <div class="offer">
-        <small>Напоминать вам о повторениях? Раз в день и по делу.</small>
-        <div class="row">
-          <Button size="sm" variant="soft" icon={BellRing} onclick={remind}>В 19:00</Button>
-          <Button size="sm" variant="ghost" onclick={() => (settings.remindAsked = true)}>Не надо</Button>
-        </div>
-      </div>
-    {/if}
   </div>
+  {#if offer}
+    <div class="offer">
+      <small>Напоминать вам о повторениях? Раз в день и по делу.</small>
+      <div class="row">
+        <Button size="sm" variant="soft" icon={BellRing} onclick={remind}>В 19:00</Button>
+        <Button size="sm" variant="ghost" onclick={() => (settings.remindAsked = true)}>Не надо</Button>
+      </div>
+    </div>
+  {/if}
 </section>
 
 <style>
-  .vcard { display: flex; align-items: flex-end; gap: var(--sp-2); margin: calc(-1 * var(--sp-2)) 0 var(--sp-4); }
-  .talk { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--sp-2); padding-bottom: var(--sp-2); }
+  .vcard { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: flex-end; gap: var(--sp-2); margin: calc(-1 * var(--sp-2)) 0 var(--sp-4); }
+  .talk { display: flex; flex-direction: column; gap: var(--sp-2); padding-bottom: var(--sp-2); }
   .bubble {
     position: relative;
     margin: 0;
@@ -124,10 +124,11 @@
     color: var(--ink-2);
     text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
   }
-  .offer { display: flex; flex-direction: column; gap: 6px; padding: var(--sp-2) var(--sp-3); border-radius: var(--r-md); background: var(--accent-soft); }
+  .offer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); border-radius: var(--r-md); background: var(--accent-soft); }
   :global([data-winter]) .offer {
     border: 1px solid var(--line);
   }
-  .offer small { font-size: var(--text-xs); color: var(--ink-2); }
-  .offer .row { display: flex; gap: 6px; }
+  .offer small { flex: 1 1 15rem; font-size: var(--text-sm); color: var(--ink-2); }
+  .offer .row { flex-wrap: wrap; gap: var(--sp-2); }
+  .offer :global(.btn) { min-height: 44px; }
 </style>
