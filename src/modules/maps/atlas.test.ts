@@ -191,6 +191,21 @@ test('the Nystad course map distinguishes civic treaty roles without adding atla
   assert.doesNotMatch(svg, /<(?:script|foreignObject|iframe|image)[\s>]|\bon[a-z]+\s*=|href="(?!#)/i);
 });
 
+test('the Novgorod trade diagram distinguishes an island from the two cities without routes', () => {
+  const map = findMapById('map-novgorod-baltic-trade');
+  assert.ok(map);
+  assert.equal(map.image, '/content/maps/novgorod-baltic-trade.svg');
+  assert.deepEqual(map.points.map(({ id, kind }) => [id, kind]), [
+    ['novgorod', 'city'], ['gotland', 'treaty'], ['lubeck', 'city'],
+  ]);
+  assert.match(map.imageAlt ?? '', /остров Готланд.*Маршруты и политические границы не показаны/);
+  assert.deepEqual(map.routes, []);
+  assert.ok(!HISTORICAL_MAPS.some((example) => example.id === map.id || example.image === map.image));
+  const svg = fs.readFileSync(path.resolve(process.cwd(), 'public', map.image.slice(1)), 'utf8');
+  assert.match(svg, /<title id="map-title">Новгород, Готланд и Любек/);
+  assert.doesNotMatch(svg, /<(?:script|foreignObject|iframe|image)[\s>]|\bon[a-z]+\s*=|href="(?!#)/i);
+});
+
 test('filterMaps (period, scope, query), buildLocateQueue, buildBlindCampaignRound, and scoring work reliably', () => {
   const c18 = filterMaps(HISTORICAL_MAPS, { period: 'c18' });
   assert.ok(c18.length >= 10);
