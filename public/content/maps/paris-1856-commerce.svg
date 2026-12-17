@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="840" viewBox="0 0 760 840" role="img" aria-labelledby="map-title map-desc">
+<title id="map-title">Чёрное море и устья Дуная по Парижскому договору 1856 года</title>
+<desc id="map-desc">Устья Дуная отмечены у западного берега, Чёрное море — восточнее. Это два района, а не путь между ними. Границы и сведения о торговом обороте не показаны.</desc>
+<metadata>Generalized coastline from Natural Earth Public Domain 1:50m Land v5.1.2. Art and educational labels: Stolypin contributors, CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. No borders or navigation routes.</metadata>
+<defs><clipPath id="coast-frame"><rect x="36" y="183" width="688" height="448" rx="14"/></clipPath></defs>
+<rect width="760" height="840" fill="#f3ede0"/>
+<rect x="12" y="12" width="736" height="816" rx="26" fill="#f8f4e8" stroke="#c6b998" stroke-width="2"/>
+<g font-family="system-ui, sans-serif" fill="#253b3a">
+<text x="36" y="66" font-size="52" font-weight="800" letter-spacing="-0.6">Парижский мир</text>
+<text x="38" y="116" font-size="34" font-weight="620" fill="#42635a">Торговое судоходство</text>
+<rect x="584" y="37" width="138" height="57" rx="18" fill="#e8dcc5"/>
+<text x="653" y="77" text-anchor="middle" font-size="37" font-weight="780">1856</text>
+<path d="M36 148H724" stroke="#c6b998" stroke-width="2"/>
+<g clip-path="url(#coast-frame)">
+<rect x="36" y="183" width="688" height="448" fill="#cadee1"/>
+<path d="M93.5 611.9L90.7 620.6L80.3 618.4L80.2 611.1Z" fill="#eee9d6" stroke="#63817b" stroke-width="2.8" stroke-linejoin="round"/><path d="M724.0 183.0L724.0 631.0L117.4 631.0L119.6 611.6L139.1 591.2L173.9 594.7L179.0 585.6L182.1 592.7L218.8 591.7L211.1 584.5L217.1 579.7L248.2 574.3L222.5 564.4L223.7 550.3L297.7 556.0L334.6 525.0L372.3 510.7L420.4 513.7L429.4 508.4L439.6 525.0L466.1 527.3L478.5 547.6L491.5 543.2L547.8 565.1L584.5 556.0L614.0 563.2L654.3 540.2L666.5 513.0L654.5 474.8L600.2 438.2L559.6 397.6L486.3 354.7L497.3 347.8L489.5 343.7L494.6 340.9L506.8 348.6L522.1 343.4L532.1 312.3L551.7 307.9L526.3 280.8L552.0 279.4L549.8 271.9L579.1 260.4L570.4 249.1L518.4 258.9L492.1 276.9L458.2 281.3L429.7 307.1L439.0 298.5L437.2 290.5L423.9 303.0L429.9 327.3L445.2 346.5L484.4 342.6L478.1 358.9L445.7 357.3L432.2 372.0L410.5 376.1L390.9 392.7L374.8 384.4L378.4 357.3L341.7 342.1L382.3 315.1L379.8 307.6L340.6 308.3L317.9 298.4L324.1 291.0L308.2 284.8L336.5 288.8L344.1 281.8L325.4 280.4L315.4 252.0L319.4 280.1L307.4 279.3L308.5 273.7L281.6 284.9L261.3 319.1L240.6 326.2L238.1 370.0L220.2 374.3L221.9 363.4L216.1 363.9L203.1 436.8L188.1 442.1L179.5 474.2L165.3 488.2L182.8 509.2L190.4 533.7L220.5 549.9L217.0 560.9L165.9 562.6L120.3 607.3L122.1 595.4L141.0 579.9L116.9 580.7L108.2 569.1L81.8 561.6L70.9 568.4L59.8 563.9L45.9 575.0L36.0 573.9L38.3 590.3L55.1 603.7L36.0 593.2L43.0 609.9L36.0 607.9L36.0 631.0L36.0 183.0Z" fill="#eee9d6" stroke="#63817b" stroke-width="2.8" stroke-linejoin="round"/>
+<rect x="49" y="234" width="260" height="95" rx="12" fill="#faf6e9" stroke="#cabf9e" stroke-width="1.5"/>
+<text x="65" y="275" font-size="36" font-weight="760">Устья Дуная</text>
+<text x="65" y="309" font-size="28" font-weight="650" fill="#694d37">Ст. XV–XVI</text>
+<rect x="328" y="333" width="270" height="92" rx="12" fill="#e6eff0" stroke="#80a1a0" stroke-width="1.5"/>
+<text x="343" y="373" font-size="36" font-weight="760" fill="#214d5a">Чёрное море</text>
+<text x="343" y="408" font-size="28" font-weight="650" fill="#345862">Ст. XI–XII</text>
+<path d="M232.6 338.8L243.6 349.8 232.6 360.8 221.6 349.8Z" fill="#94613b" stroke="#fff9ee" stroke-width="4"/>
+<path d="M469.5 440.8L480.5 451.8 469.5 462.8 458.5 451.8Z" fill="#94613b" stroke="#fff9ee" stroke-width="4"/>
+</g>
+<rect x="36" y="183" width="688" height="448" rx="14" fill="none" stroke="#a3a28b" stroke-width="2"/>
+<path d="M53 678l9 9-9 9-9-9z" fill="#94613b"/>
+<text x="78" y="696" font-size="33" font-weight="740">Районы, названные в договоре</text>
+<path d="M38 728H722" stroke="#c6b998" stroke-width="1.5"/>
+<text x="39" y="770" font-size="29" fill="#465a54">Берег условный. Границы не нанесены.</text>
+<text x="39" y="807" font-size="29" fill="#465a54">Схема не показывает объём торговли.</text>
+</g>
+</svg>

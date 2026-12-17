@@ -1,5 +1,8 @@
 import type { HistoricalMap } from './atlas';
 import { VIENNA_ACT_MAP } from './atlas-vienna';
+import { PARIS_COMMERCE_MAP } from './atlas-paris-commerce';
+import { PORTSMOUTH_LEGAL_MAP } from './atlas-portsmouth';
+import { VOLGA_CUSTOMS_CIVIL_MAP } from './atlas-volga-customs';
 
 // Course views reuse the existing artwork without inheriting the atlas exercise's overlays.
 // They can be opened by ID but are not additional entries in the general atlas catalogue.
@@ -336,6 +339,9 @@ const COURSE_MAPS: readonly HistoricalMap[] = [
       { text: 'По круглой метке можно очертить точную границу слободы.', correct: false, explain: 'Межа и отдельные дворы не показаны; точка обозначает только приблизительное положение.' },
     ],
   },
+  PARIS_COMMERCE_MAP,
+  PORTSMOUTH_LEGAL_MAP,
+  VOLGA_CUSTOMS_CIVIL_MAP,
 ];
 
 export function findCourseMapById(id: string): HistoricalMap | undefined {
