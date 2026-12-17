@@ -12,8 +12,10 @@
   import { QUESTION_TYPE_LABELS, type Question } from '$lib/core/content/schema';
   import QuestionImage from '$lib/components/questions/QuestionImage.svelte';
   import { buildQuiz, type QuizSpec } from './sources';
+  import { countdown, estimateTiming, paperResultMeta, startQuizClock, type PaperTiming } from './paper-timing';
   import { noteAnswer } from './mistakes';
   import QuizReview from './QuizReview.svelte';
+  import QuizSkillLoss from './QuizSkillLoss.svelte';
   import { courseState, lessonFinished } from '$lib/modules/course/progress';
   import LessonCompletionSummary, { type LessonCheckCompletion } from '$lib/modules/course/LessonCompletionSummary.svelte';
   import { kb } from '$lib/core/content/kb.svelte';
@@ -32,29 +34,54 @@
   let revealed = $state(false);
   let scores = $state<number[]>([]);
   let finished = $state(false);
-  let startedAt = Date.now();
   let elapsed = $state(0);
   let timeLimit = $state(0);
+  let actualTiming = $state<PaperTiming | undefined>();
+  let timedOut = $state(false);
+  let clock: ReturnType<typeof startQuizClock> | undefined;
   let tick: ReturnType<typeof setInterval> | undefined;
+  let disposed = false;
   // Only for the current attempt: answers are not written to the progress log or the mistakes queue.
   let given = $state<(string | undefined)[]>([]);
   let guesses = $state<boolean[]>([]);
 
   onMount(async () => {
-    spec = await buildQuiz(router.query);
+    const nextSpec = await buildQuiz(router.query);
+    if (disposed) return;
+    spec = nextSpec;
     loading = false;
-    // Развёрнутый ответ needs minutes, not seconds.
-    if (spec?.exam) timeLimit = spec.questions.reduce((t, q) => t + (q.type === 'open' ? 300_000 : 45_000), 0);
-    startedAt = Date.now();
-    tick = setInterval(() => {
-      elapsed = Date.now() - startedAt;
-      if (timeLimit && elapsed >= timeLimit && !finished) void finish();
-    }, 250);
+    if (!spec?.questions.length) return;
+    actualTiming = spec.exam ? (spec.timing ?? estimateTiming(spec.questions)) : undefined;
+    timeLimit = actualTiming?.limitMs ?? 0;
+    clock = startQuizClock(timeLimit);
+    tick = setInterval(refreshClock, 250);
+    document.addEventListener('visibilitychange', refreshClock);
+    window.addEventListener('focus', refreshClock);
+    window.addEventListener('pageshow', refreshClock);
   });
   onDestroy(() => {
+    disposed = true;
     clearInterval(tick);
+    document.removeEventListener('visibilitychange', refreshClock);
+    window.removeEventListener('focus', refreshClock);
+    window.removeEventListener('pageshow', refreshClock);
     commit();
   });
+
+  // Background intervals may be throttled; actions check the same absolute deadline too.
+  function refreshClock(): boolean {
+    const now = clock?.read();
+    if (disposed || finished || !now) return false;
+    elapsed = now.elapsed;
+    if (!now.expired) return true;
+    void finish(true);
+    return false;
+  }
+
+  function close() {
+    if (clock && !finished && !refreshClock()) return;
+    router.back('/quiz');
+  }
 
   const current = $derived(spec?.questions[index]);
   const currentImage = $derived(current ? kb.questionImage(current) : undefined);
@@ -70,6 +97,7 @@
   let pending: { q: GeneratedQuestion; score: number } | null = null;
 
   function submit(score: number, answer?: string) {
+    if (revealed || !refreshClock()) return;
     scores[index] = score;
     revealed = true;
     guesses[index] = false;
@@ -79,7 +107,7 @@
   }
 
   function guess() {
-    if (!pending) return;
+    if (!pending || !refreshClock()) return;
     pending.score = scores[index] = GUESS;
     guesses[index] = true;
   }
@@ -98,15 +126,18 @@
   }
 
   async function next() {
-    if (!spec) return;
+    if (!spec || !revealed || !refreshClock()) return;
     commit();
     if (index + 1 >= spec.questions.length) return finish();
     index++;
     revealed = false;
   }
 
-  async function finish() {
-    if (!spec || finished) return;
+  async function finish(expired = false) {
+    if (!spec || disposed || finished) return;
+    const final = clock?.read();
+    if (final) elapsed = final.elapsed;
+    timedOut = expired || !!final?.expired;
     commit();
     finished = true;
     // Long sources and on-screen keyboards can leave the result header above the viewport.
@@ -117,7 +148,10 @@
     const perfect = correctCount === n;
     const xp = Math.round(points * 5) + (perfect ? 10 : 0);
     await record({ quizzes: 1, questions: answered, xp });
-    await saveResult({ kind: 'quiz', ref: spec.ref, score: correctCount, total: n, ms: Date.now() - startedAt });
+    await saveResult({
+      kind: 'quiz', ref: spec.ref, score: correctCount, total: n, ms: elapsed,
+      ...(spec.paper && spec.questionSet ? { meta: paperResultMeta(actualTiming, timedOut, spec.questionSet) } : {}),
+    });
     // A lesson's check schedules its next review (course/progress.ts); unanswered questions count as wrong.
     if (spec.ref.startsWith('lesson:')) {
       const id = spec.ref.slice(7);
@@ -131,13 +165,13 @@
   let whyAdded = $state(new Set<number>());
   let lessonCompletion = $state<LessonCheckCompletion | null>(null);
   const why = $derived.by(() => {
-    if (!revealed || lastScore < 0.999 || !current) return null;
+    if (spec?.paper || spec?.exam || !revealed || lastScore < 0.999 || !current) return null;
     const q = current as GeneratedQuestion;
     if (q.type === 'open' || !q.entity || kb.get(q.entity)?.kind !== 'event') return null;
     return whyQuestion(q.entity);
   });
   function addWhy() {
-    if (!spec || !why) return;
+    if (!spec || !why || !refreshClock()) return;
     spec.questions.splice(index + 1, 0, why);
     whyAdded = new Set([...whyAdded, index]);
   }
@@ -154,16 +188,20 @@
 
 <div class="page immersive run">
   <header class="bar">
-    <IconButton icon={X} label="Закрыть" onclick={() => router.back('/quiz')} />
+    <IconButton icon={X} label="Закрыть" onclick={close} />
     {#if spec && !finished}
-      <div class="dots grow" aria-label="Прогресс">
-        {#each spec.questions as _, i (i)}
-          <span class="d" class:cur={i === index} class:ok={(scores[i] ?? -1) >= 0.999} class:part={scores[i] !== undefined && scores[i]! > 0 && scores[i]! < 0.999} class:bad={scores[i] === 0}></span>
-        {/each}
-      </div>
-      {#if timeLimit}
-        <span class="timer num" class:low={timeLimit - elapsed < 30000}><Timer size={15} /> {formatDuration(Math.max(0, timeLimit - elapsed))}</span>
+      {#if spec.questions.length <= 24}
+        <div class="dots grow" aria-label="Прогресс">
+          {#each spec.questions as _, i (i)}
+            <span class="d" class:cur={i === index} class:ok={(scores[i] ?? -1) >= 0.999} class:part={scores[i] !== undefined && scores[i]! > 0 && scores[i]! < 0.999} class:bad={scores[i] === 0}></span>
+          {/each}
+        </div>
       {:else}
+        <span class="count grow num" aria-label="Прогресс">{index + 1}/{spec.questions.length}</span>
+      {/if}
+      {#if timeLimit}
+        <span class="timer num" role="timer" aria-label="Осталось времени" class:low={timeLimit - elapsed < 30000}><Timer size={15} /> {countdown(timeLimit - elapsed)}</span>
+      {:else if spec.questions.length <= 24}
         <span class="count num">{index + 1}/{spec.questions.length}</span>
       {/if}
     {:else}
@@ -174,9 +212,15 @@
   {#if loading}
     <div class="center muted">Составляю вопросы…</div>
   {:else if !spec || spec.questions.length === 0}
-    <EmptyState title="Вопросов не нашлось" text={spec?.fromMistakes ? 'Ошибок пока нет — так держать!' : 'Для этого теста не хватает материалов.'}>
-      <Button href="/quiz">К тестам</Button>
-    </EmptyState>
+    {#if router.query.has('stamp')}
+      <EmptyState title="Вариант недоступен" text="Состав материалов изменился или задания недоступны. Выберите вариант снова.">
+        <Button href="/quiz/probes">К пробникам</Button>
+      </EmptyState>
+    {:else}
+      <EmptyState title="Вопросов не нашлось" text={spec?.fromMistakes ? 'Ошибок пока нет — так держать!' : 'Для этого теста не хватает материалов.'}>
+        <Button href="/quiz">К тестам</Button>
+      </EmptyState>
+    {/if}
   {:else if finished}
     <div class="results" in:scale={{ start: 0.92, duration: 380 }}>
       {#if spec.ref.startsWith('lesson:')}
@@ -185,6 +229,10 @@
           xp={Math.round(points * 5) + (correctCount === spec.questions.length ? 10 : 0)} />
       {:else}
         <span class="eyebrow">{spec.title}</span>
+        {#if timedOut}<p class="timeout" role="status">Время вышло. Неотвеченные задания не засчитаны.</p>{/if}
+        {#if spec.paper}
+          <p class="muted small">{actualTiming ? (actualTiming.basis === 'organizer' ? 'С таймером организатора' : 'С расчётным таймером') : 'Без таймера'}</p>
+        {/if}
         <ProgressRing value={points / spec.questions.length} size={150} stroke={12} color={correctCount / spec.questions.length >= 0.7 ? 'var(--success)' : 'var(--accent)'}>
           <div class="score"><strong class="num">{Math.round((points / spec.questions.length) * 100)}%</strong><span>от максимума</span></div>
         </ProgressRing>
@@ -193,6 +241,7 @@
         <p class="summary"><span>Без ошибок: {correctCount} из {spec.questions.length}</span><span class="muted">Время: {formatDuration(elapsed)} · +{Math.round(points * 5) + (correctCount === spec.questions.length ? 10 : 0)} опыта</span></p>
       {/if}
 
+      <QuizSkillLoss questions={spec.questions} {scores} />
       <QuizReview questions={spec.questions} {scores} {guesses} {given} />
 
       <div class="stack actions">
@@ -242,7 +291,8 @@
   .d.part { background: var(--warning); }
   .d.bad { background: var(--danger); }
   .count, .timer { font-weight: 700; color: var(--ink-3); display: inline-flex; align-items: center; gap: 4px; }
-  .timer.low { color: var(--danger); }
+  .timer.low, .timeout { color: var(--danger); }
+  .small, .timeout { font-size: var(--text-sm); margin: 0; }
   .center { flex: 1; display: grid; place-items: center; }
   .q { display: flex; flex-direction: column; gap: var(--sp-3); padding-top: var(--sp-2); }
   .meta { gap: var(--sp-2); }

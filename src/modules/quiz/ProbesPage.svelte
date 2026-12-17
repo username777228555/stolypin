@@ -8,7 +8,7 @@
    * «готовность», not experience points.
    */
   import { onMount } from 'svelte';
-  import { CloudDownload, RefreshCw, Check, Play, ScrollText, Timer } from '@lucide/svelte';
+  import { CloudDownload, RefreshCw, Check, ScrollText, Timer } from '@lucide/svelte';
   import PageHeader from '$lib/design/components/PageHeader.svelte';
   import IconButton from '$lib/design/components/IconButton.svelte';
   import Button from '$lib/design/components/Button.svelte';
@@ -23,15 +23,26 @@
   import { pluralN, WORDS } from '$lib/core/utils/format';
   import { db, type ResultRow } from '$lib/core/db';
   import { downloadRemote, listRemote, loadSource, type GithubSource, type RemoteFile } from '$lib/modules/library/github';
+  import { countdown, organizerPaperTiming, paperCounts, paperMode, questionSetId, randomVariantSeed, variantPlan, type PaperTiming } from './paper-timing';
 
   const FOLDER = 'olympiads';
   let periods = $state<string[]>([]);
   const toggle = (id: string) => (periods = periods.includes(id) ? periods.filter((x) => x !== id) : [...periods, id]);
-  function variant() {
-    const p = new URLSearchParams({ src: 'variant' });
+  const seed = randomVariantSeed();
+  const plan = $derived.by(() => { void kb.version; return variantPlan(kb.quizzes, periods, seed); });
+  const variantRef = $derived(`variant:${periods.length ? periods.join(',') : 'all'}`);
+  function variant(exam: boolean) {
+    if (!plan.questions.length) return;
+    const p = new URLSearchParams({ src: 'variant', exam: exam ? '1' : '0', seed: String(seed), stamp: plan.stamp });
     if (periods.length) p.set('periods', periods.join(','));
     navigate(`/quiz/run?${p}`);
   }
+  function startPaper(id: string, stamp: string, exam: boolean) {
+    const p = new URLSearchParams({ src: 'pack', id, exam: exam ? '1' : '0', stamp });
+    navigate(`/quiz/run?${p}`);
+  }
+  const shortLabel = (n: number) => pluralN(n, ['короткое задание', 'коротких задания', 'коротких заданий']);
+  const openLabel = (n: number) => pluralN(n, ['задание', 'задания', 'заданий']) + ' с развёрнутым ответом';
   let source = $state<GithubSource | null>(null);
   let files = $state<RemoteFile[]>([]);
   let loading = $state(false);
@@ -68,7 +79,12 @@
   /** Attempts per quiz ref, oldest first. */
   let results = $state<Map<string, ResultRow[]>>(new Map());
   const pct = (r: ResultRow) => Math.round((r.score / Math.max(1, r.total)) * 100);
-  const variants = $derived([...results].filter(([ref]) => ref.startsWith('variant:')).flatMap(([, rs]) => rs).sort((a, b) => a.ts - b.ts).slice(-8));
+  const currentAttempts = $derived(results.get(variantRef) ?? []);
+  const timedVariants = $derived(currentAttempts
+    .filter((r) => paperMode(r.meta) === 'timed' && r.total === plan.questions.length && r.meta?.timeLimitMs === plan.timing.limitMs)
+    .slice(-8));
+  const untimedVariants = $derived(currentAttempts.filter((r) => paperMode(r.meta) === 'untimed'));
+  const legacyVariants = $derived(currentAttempts.filter((r) => paperMode(r.meta) === 'legacy'));
   const attempts = (id: string) => results.get(`pack:${id}`) ?? [];
 
   onMount(async () => {
@@ -96,6 +112,18 @@
   }
 </script>
 
+{#snippet time(t: PaperTiming)}
+  <p class="paper-time">
+    <strong class="num">{countdown(t.limitMs)}</strong> · {t.basis === 'organizer' ? 'лимит организатора' : 'оценка приложения'}
+  </p>
+  {#if t.original}
+    <p class="muted small">
+      {#if !t.original.complete}В оригинале {countdown(t.original.minutes * 60_000)}; здесь перенесена только часть. {/if}
+      <a href={t.original.sourceUrl} target="_blank" rel="noopener noreferrer">{t.original.sourceLabel}</a>
+    </p>
+  {/if}
+{/snippet}
+
 <div class="page">
   <PageHeader title="Пробники" eyebrow="Олимпиадные задания" back="/quiz">
     {#snippet actions()}<IconButton icon={RefreshCw} label="Обновить список" onclick={load} />{/snippet}
@@ -104,20 +132,35 @@
   <Card tone="gold" padding="lg">
     <div class="stack variant">
       <strong class="display">Олимпиадный вариант</strong>
-      <p class="secondary small">12 тестовых заданий и 4 с развёрнутым ответом из материалов приложения, с таймером, как на олимпиаде.</p>
+      <p class="secondary small">Выберите эпохи или оставьте все. Состав и время рассчитаны по доступным материалам.</p>
       <div class="chips">
         {#each kb.periods as p (p.id)}
           <Chip size="sm" color={p.color} selected={periods.includes(p.id)} onclick={() => toggle(p.id)}>{p.short}</Chip>
         {/each}
       </div>
-      <Button full icon={Timer} onclick={variant}>{periods.length ? 'Собрать по выбранным эпохам' : 'Собрать по всем эпохам'}</Button>
-      {#if variants.length}
-        <div class="trend" aria-label="Последние варианты">
-          {#each variants as r (r.id)}
+      <div class="stack paper-preview" aria-live="polite">
+        {#if plan.questions.length}
+          <p>{shortLabel(plan.short)} · {openLabel(plan.open)}</p>
+          {@render time(plan.timing)}
+          <p class="muted small">45 секунд на короткое, 5 минут на развёрнутое. Сворачивание не остановит таймер.</p>
+        {:else}
+          <p>Заданий для этих эпох нет. Выберите другие.</p>
+        {/if}
+      </div>
+      <div class="start-options">
+        <Button full icon={Timer} disabled={!plan.questions.length} onclick={() => variant(true)}>Начать с таймером</Button>
+        <Button full variant="secondary" disabled={!plan.questions.length} onclick={() => variant(false)}>Без таймера</Button>
+      </div>
+      {#if timedVariants.length}
+        <div class="trend" aria-label="Последние варианты с таймером">
+          {#each timedVariants as r (r.id)}
             <span class="col" title="{new Date(r.ts).toLocaleDateString('ru-RU')}: {r.score} из {r.total}"><i style:height="{Math.max(6, pct(r))}%"></i><small class="num">{pct(r)}</small></span>
           {/each}
         </div>
-        <p class="muted small">Последние варианты, доля верных ответов (развёрнутые — по вашей самопроверке)</p>
+        <p class="muted small">Доля ответов без ошибок при том же лимите и объёме. Наборы заданий могут отличаться.</p>
+      {/if}
+      {#if untimedVariants.length || legacyVariants.length}
+        <p class="muted small">Вне графика: {untimedVariants.length} без таймера, {legacyVariants.length} без сведений о режиме.</p>
       {/if}
     </div>
   </Card>
@@ -128,11 +171,31 @@
       {#if p.pack.description}<p class="muted small">{p.pack.description}</p>{/if}
       <div class="stack">
         {#each p.quizzes as q (q.id)}
-          <Card href="/quiz/run?src=pack&id={q.id}" padding="sm">
-            {@const tries = attempts(q.id)}
-            <div class="row q">
-              <ScrollText size={18} class="acc" /><strong class="grow">{q.title}</strong>
-              <span class="muted">{tries.length ? `${pct(tries.at(-1)!)}% · лучший ${Math.max(...tries.map(pct))}% · ${pluralN(tries.length, WORDS.attempt)}` : pluralN(q.questions.length, WORDS.question)}</span><Play size={16} />
+          {@const timing = organizerPaperTiming(q, p.pack.version)}
+          {@const stamp = questionSetId(q.questions)}
+          {@const counts = paperCounts(q.questions)}
+          {@const tries = attempts(q.id)}
+          {@const comparable = tries.filter((r) => r.meta?.questionSet === stamp && r.total === q.questions.length)}
+          {@const timed = comparable.filter((r) => paperMode(r.meta) === 'timed' && r.meta?.timeLimitMs === timing.limitMs)}
+          {@const untimed = comparable.filter((r) => paperMode(r.meta) === 'untimed')}
+          <Card padding="md">
+            <div class="stack paper-preview">
+              <div class="row q"><ScrollText size={18} class="acc" /><strong class="grow">{q.title}</strong></div>
+              <p class="muted small">{shortLabel(counts.short)} · {openLabel(counts.open)}</p>
+              {@render time(timing)}
+              {#if timed.length || untimed.length}
+                <p class="muted small">
+                  {#if timed.length}С таймером: {pct(timed.at(-1)!)}% без ошибок. {/if}
+                  {#if untimed.length}Без таймера: {pct(untimed.at(-1)!)}% без ошибок. {/if}
+                </p>
+              {/if}
+              {#if tries.length > timed.length + untimed.length}
+                <p class="muted small">Есть прошлые попытки с другим составом, лимитом или неизвестным режимом; оценки не смешиваются.</p>
+              {/if}
+              <div class="start-options">
+                <Button full icon={Timer} onclick={() => startPaper(q.id, stamp, true)}>Начать с таймером</Button>
+                <Button full variant="secondary" onclick={() => startPaper(q.id, stamp, false)}>Без таймера</Button>
+              </div>
             </div>
           </Card>
         {/each}
@@ -172,7 +235,14 @@
 <style>
   .small { font-size: var(--text-sm); }
   .variant { --gap: var(--sp-3); }
-  .variant strong { font-size: var(--text-xl); }
+  .variant > strong { font-size: var(--text-xl); }
+  .paper-preview { --gap: var(--sp-2); }
+  .paper-preview p { margin: 0; }
+  .paper-time strong { color: var(--ink); }
+  .paper-preview a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .start-options { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .start-options :global(.btn) { width: auto; flex: 1 0 124px; }
+  .trend + p { margin-top: 0; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .q { gap: var(--sp-3); }
   .q .muted { font-size: var(--text-xs); }

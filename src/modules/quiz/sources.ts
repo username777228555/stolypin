@@ -10,12 +10,17 @@ import { formatEventDate, todayKey } from '$lib/core/utils/format';
 import { QUESTION_TYPE_INFO } from '$lib/components/questions/registry';
 import { getDueMistakes } from './mistakes';
 import { SKILLS, skillOf, type Skill } from '$lib/core/mastery';
+import { organizerPaperTiming, questionSetId, randomVariantSeed, seedFromQuery, variantPlan, type PaperKind, type PaperTiming } from './paper-timing';
 
 export interface QuizSpec {
   title: string;
   ref: string;
   questions: (Question | GeneratedQuestion)[];
   exam: boolean;
+  paper?: PaperKind;
+  timing?: PaperTiming;
+  /** Fixed identity of the previewed/verified question order; not persisted answer content. */
+  questionSet?: string;
   fromMistakes?: boolean;
   /** Period of a pack quiz: answers to its questions count for this period on the «Карта знаний». */
   period?: string;
@@ -86,7 +91,13 @@ export async function buildQuiz(p: URLSearchParams): Promise<QuizSpec | null> {
     case 'pack': {
       const quiz = kb.quizzes.find((q) => q.id === p.get('id'));
       if (!quiz) return null;
-      return { title: quiz.title, ref: `pack:${quiz.id}`, questions: p.get('shuffle') === '1' ? shuffle(quiz.questions) : quiz.questions, exam, period: quiz.period };
+      const paper = quiz.pack.startsWith('olymp-') ? 'organizer' : undefined;
+      // Do not hand out the live pack's array; normal practice may insert a follow-up question.
+      const questions = p.get('shuffle') === '1' ? shuffle(quiz.questions) : [...quiz.questions];
+      const questionSet = paper ? questionSetId(questions) : undefined;
+      if (paper && p.has('stamp') && p.get('stamp') !== questionSet) return null;
+      const timing = paper && exam ? organizerPaperTiming(quiz, kb.packs.find((p) => p.manifest.id === quiz.pack)?.manifest.version) : undefined;
+      return { title: quiz.title, ref: `pack:${quiz.id}`, questions, exam, period: quiz.period, paper, timing, questionSet };
     }
     case 'deck': {
       const deck = findDeck(p.get('id') ?? '');
@@ -102,16 +113,19 @@ export async function buildQuiz(p: URLSearchParams): Promise<QuizSpec | null> {
     }
     case 'variant': {
       // «Олимпиадный вариант»: like a real paper — a test part and extended answers, from the packs' own quizzes.
-      const pool = kb.quizzes.filter((q) => !periods?.length || (q.period && periods.includes(q.period))).flatMap((q) => q.questions);
-      const short = sample(pool.filter((q) => q.type !== 'open'), 12);
-      const open = sample(pool.filter((q) => q.type === 'open'), 4);
-      if (!short.length && !open.length) return null;
+      const seed = seedFromQuery(p.get('seed'));
+      if (p.has('stamp') && seed === undefined) return null;
+      const plan = variantPlan(kb.quizzes, periods ?? [], seed ?? randomVariantSeed());
+      if (!plan.questions.length || (p.has('stamp') && p.get('stamp') !== plan.stamp)) return null;
       const names = periods?.map((id) => kb.periodById.get(id)?.short).filter(Boolean);
       return {
         title: names?.length ? `Олимпиадный вариант: ${names.join(', ')}` : 'Олимпиадный вариант',
         ref: `variant:${periods?.join(',') ?? 'all'}`,
-        questions: [...short, ...open],
+        questions: plan.questions,
         exam: p.get('exam') !== '0',
+        paper: 'variant',
+        timing: p.get('exam') !== '0' ? plan.timing : undefined,
+        questionSet: plan.stamp,
       };
     }
     case 'mistakes': {
