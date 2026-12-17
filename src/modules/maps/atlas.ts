@@ -290,8 +290,8 @@ const CORE_HISTORICAL_MAPS: readonly HistoricalMap[] = [
     image: '/content/maps/varangians.webp',
     width: 1180,
     height: 1280,
-    credit: 'Nikolay Omonov / Wikimedia Commons',
-    license: 'CC0',
+    credit: 'Nikolay Omonov; картографическая основа Hellerick / Wikimedia Commons',
+    license: 'CC BY-SA 3.0',
     routesDefaultOn: false,
     summary:
       'Складывание Древнерусского государства вдоль двух главных водных магистралей — пути «из варяг в греки» и Волжского пути, походы Олега на Киев и Царьград, разгром Святославом Хазарии и взятие Корсуни Владимиром.',

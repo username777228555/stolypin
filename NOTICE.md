@@ -37,3 +37,13 @@ These parts keep their own licenses:
 - texts of historical documents and olympiad tasks — they belong to their authors and organizers;
 - winter theme ornament “Гжель” (CC0 1.0); see [winter ornament sources](src/design/winter/SOURCES.md);
 - fonts (SIL Open Font License) and third-party libraries, including `src/vendor/foliate-js` (MIT).
+
+## Historical atlas images in lessons
+
+The unchanged assets below are smaller WebP renderings of their respective originals. The
+maps are distributed separately from the app's GPL-licensed code.
+
+- **varangians.webp:** Nikolay Omonov, [Kievan Rus and trade routes in 10th century (ru)](https://commons.wikimedia.org/wiki/File:Kievan_Rus_and_trade_routes_in_10th_century_(ru).svg), after Hellerick's [Kievan Rus in 1237 (ru)](https://commons.wikimedia.org/wiki/File:Kievan_Rus_in_1237_(ru).svg), Wikimedia Commons. Omonov labels his contribution [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/); this does not remove Hellerick's [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) terms on the underlying work. The bundled adaptation retains both credits and is distributed under CC BY-SA 3.0.
+- **moscow-rise.webp:** Yuri B. Koryakov, [Muscovy 1300–1462](https://commons.wikimedia.org/wiki/File:Muscovy_1300-1462.png), Wikimedia Commons, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+- **siberia.webp:** Nikolay N. Tornau, [Siberia, plate 26, *Учебный атлас по русской истории*](https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BB%D0%BE%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F_%D0%A1%D0%B8%D0%B1%D0%B8%D1%80%D0%B8.png), 1910; public-domain map. An [earlier edition](https://geoportal.rgo.ru/record/8351) is catalogued by the Russian Geographical Society.
+- **growth-russia.webp:** Yuri B. Koryakov, [Growth of Russia 1613–1914](https://commons.wikimedia.org/wiki/File:Growth_of_Russia_1613-1914.png), Wikimedia Commons, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).

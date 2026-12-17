@@ -324,7 +324,12 @@
   onMount(async () => {
     progress = await kvGet<MapProgressMap>(KV_KEY, {});
     if (mode === 'locate') startLocate(activeMap);
-    else if (mode === 'blind') startBlindExam();
+    else if (mode === 'blind') {
+      // A lesson's map link identifies the exercise, not a random atlas round.
+      const requested = findMapById(router.query.get('map') ?? '');
+      if (requested) startBlindForMap(requested);
+      else startBlindExam();
+    }
   });
 
   $effect(() => {
