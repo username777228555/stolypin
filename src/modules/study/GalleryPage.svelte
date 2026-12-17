@@ -10,7 +10,7 @@
    * QUIZ_KINDS of culture are asked, and any item can opt out with `imageQuiz: false`.
    * The same page under `/art-quiz` is «Практика → Искусство»: quizzes only, works of art by default.
    */
-  import { onMount } from 'svelte';
+  import { onMount, tick } from 'svelte';
   import { fade, fly, scale } from 'svelte/transition';
   import { X, ChevronLeft, ChevronRight, ArrowRight, Trophy, Images, Check } from '@lucide/svelte';
   import PageHeader from '$lib/design/components/PageHeader.svelte';
@@ -21,6 +21,7 @@
   import ZoomImage from '$lib/design/components/ZoomImage.svelte';
   import Ornament from '$lib/design/components/Ornament.svelte';
   import ImageCredit from '$lib/components/ImageCredit.svelte';
+  import MonumentsPractice from './MonumentsPractice.svelte';
   import { kb } from '$lib/core/content/kb.svelte';
   import type { ImageInfo } from '$lib/core/content/schema';
   import { router, navigate } from '$lib/core/router.svelte';
@@ -56,6 +57,28 @@
   let mode = $state<'look' | 'quiz' | 'author'>(practice ? 'author' : 'look');
   let what = $state<'all' | 'event' | 'culture'>(practice ? 'culture' : 'all');
   let period = $state<string | null>(null);
+  let practicingMonuments = $state(false);
+
+  async function openMonuments() {
+    practicingMonuments = true;
+    await tick();
+    document.getElementById('monuments-question')?.focus();
+  }
+
+  async function closeMonuments() {
+    practicingMonuments = false;
+    await tick();
+    document.getElementById('monuments-entry')?.querySelector('button')?.focus({ preventScroll: true });
+  }
+
+  $effect(() => {
+    if (!practicingMonuments) return;
+    return router.addBackGuard(() => {
+      if (!practicingMonuments) return false;
+      void closeMonuments();
+      return true;
+    });
+  });
 
   const all = $derived.by((): Pic[] => {
     void kb.version;
@@ -190,12 +213,18 @@
 
 <div class="page">
   {#if practice}
-    <PageHeader title="Искусство" eyebrow="Угадай картину и автора" back="/practice" />
-    <Segmented bind:value={mode} options={[{ value: 'author', label: 'Кто автор?' }, { value: 'quiz', label: 'Что изображено?' }]} />
+    <PageHeader title="Искусство" eyebrow={practicingMonuments ? 'Четыре памятника' : 'Угадай картину и автора'} back="/practice" onback={practicingMonuments ? closeMonuments : undefined} />
+    {#if !practicingMonuments}
+      <Segmented bind:value={mode} options={[{ value: 'author', label: 'Кто автор?' }, { value: 'quiz', label: 'Что изображено?' }]} />
+      <div id="monuments-entry" class="monuments-entry">
+        <Button variant="secondary" full iconRight={ArrowRight} onclick={openMonuments}>Четыре памятника</Button>
+      </div>
+    {/if}
   {:else}
     <PageHeader title="Галерея" eyebrow="История в картинах" back="/explore" />
     <Segmented bind:value={mode} options={[{ value: 'look', label: 'Смотреть', count: pics.length }, { value: 'quiz', label: 'Что это?' }, { value: 'author', label: 'Кто автор?' }]} />
   {/if}
+  {#if !practicingMonuments}
   <div class="filters">
     {#if mode !== 'author'}
       <div class="what">
@@ -211,8 +240,11 @@
       {/each}
     </div>
   </div>
+  {/if}
 
-  {#if mode === 'look'}
+  {#if practicingMonuments}
+    <MonumentsPractice />
+  {:else if mode === 'look'}
     <div class="grid">
       {#each pics.slice(0, limit) as p, i (p.id)}
         <div use:reveal={{ delay: (i % 6) * 40 }}>
@@ -297,6 +329,7 @@
   .cap-t { font-size: var(--text-xs); font-weight: 650; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .grid small { font-size: var(--text-2xs); font-weight: 700; filter: brightness(1.7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .empty { display: flex; gap: 8px; align-items: center; justify-content: center; margin-top: var(--sp-6); text-align: center; }
+  .monuments-entry { margin-top: var(--sp-2); }
   .quiz { display: flex; flex-direction: column; gap: var(--sp-3); margin-top: var(--sp-1); }
   .qhead { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-2); }
   .qscore { font-family: var(--font-display); font-size: var(--text-2xl); color: var(--accent); }

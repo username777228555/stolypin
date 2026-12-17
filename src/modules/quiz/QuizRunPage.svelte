@@ -9,7 +9,7 @@
   import EmptyState from '$lib/design/components/EmptyState.svelte';
   import Badge from '$lib/design/components/Badge.svelte';
   import { QUESTION_COMPONENTS } from '$lib/components/questions/registry';
-  import { QUESTION_TYPE_LABELS, type Question } from '$lib/core/content/schema';
+  import { QUESTION_TYPE_LABELS } from '$lib/core/content/schema';
   import QuestionImage from '$lib/components/questions/QuestionImage.svelte';
   import { buildQuiz, type QuizSpec } from './sources';
   import { countdown, estimateTiming, paperResultMeta, startQuizClock, type PaperTiming } from './paper-timing';
@@ -22,6 +22,7 @@
   import { logAnswer, skillOf } from '$lib/core/mastery';
   import { whyQuestion, type GeneratedQuestion } from '$lib/core/content/questions';
   import { router, navigate } from '$lib/core/router.svelte';
+  import { toast } from '$lib/core/ui.svelte';
   import { record, saveResult } from '$lib/core/progress.svelte';
   import { haptic } from '$lib/core/platform';
   import { burst } from '$lib/design/confetti';
@@ -95,6 +96,7 @@
   const guessed = $derived(guesses[index]);
   // The answer waits here until «Далее» (or leaving the quiz), so «Угадал» can still change it.
   let pending: { q: GeneratedQuestion; score: number } | null = null;
+  let warnedMistakeQueue = false;
 
   function submit(score: number, answer?: string) {
     if (revealed || !refreshClock()) return;
@@ -117,12 +119,19 @@
     if (!spec || !pending) return;
     const { q, score } = pending;
     pending = null;
+    if (spec.mistakeQuick) return;
     const pid = q.period ?? spec.period ?? (q.entity ? periodOfEntity(q.entity) : undefined);
     const src = spec.ref.split(':')[0];
     // A due delayed check is logged as 'check': those answers are the «удержание» of the knowledge map.
-    void noteAnswer(q as Question, score >= 0.999).then((was) =>
-      logAnswer({ period: pid, skill: skillOf(q), entity: q.entity, type: q.type, score, src: was === 'check' ? 'check' : src }),
-    );
+    const log = (asCheck: boolean) => logAnswer({ period: pid, skill: skillOf(q), entity: q.entity, type: q.type, score, src: asCheck ? 'check' : src });
+    void noteAnswer(q, score >= 0.999).then((was) => log(was === 'check'), (error) => {
+      console.warn('quiz mistake schedule:', error);
+      if (!warnedMistakeQueue) {
+        warnedMistakeQueue = true;
+        toast('Не удалось обновить очередь ошибок. Тест можно продолжить.', 'error');
+      }
+      log(false);
+    });
   }
 
   async function next() {
@@ -143,6 +152,7 @@
     // Long sources and on-screen keyboards can leave the result header above the viewport.
     window.scrollTo(0, 0);
     clearInterval(tick);
+    if (spec.mistakeQuick) return;
     const n = spec.questions.length;
     const answered = scores.length;
     const perfect = correctCount === n;
@@ -165,7 +175,7 @@
   let whyAdded = $state(new Set<number>());
   let lessonCompletion = $state<LessonCheckCompletion | null>(null);
   const why = $derived.by(() => {
-    if (spec?.paper || spec?.exam || !revealed || lastScore < 0.999 || !current) return null;
+    if (spec?.paper || spec?.exam || spec?.mistakeQuick || !revealed || lastScore < 0.999 || !current) return null;
     const q = current as GeneratedQuestion;
     if (q.type === 'open' || !q.entity || kb.get(q.entity)?.kind !== 'event') return null;
     return whyQuestion(q.entity);
@@ -189,7 +199,7 @@
 <div class="page immersive run">
   <header class="bar">
     <IconButton icon={X} label="Закрыть" onclick={close} />
-    {#if spec && !finished}
+    {#if spec && spec.questions.length > 0 && !finished}
       {#if spec.questions.length <= 24}
         <div class="dots grow" aria-label="Прогресс">
           {#each spec.questions as _, i (i)}
@@ -216,8 +226,16 @@
       <EmptyState title="Вариант недоступен" text="Состав материалов изменился или задания недоступны. Выберите вариант снова.">
         <Button href="/quiz/probes">К пробникам</Button>
       </EmptyState>
+    {:else if spec?.fromMistakes && spec.mistakePracticeAvailable}
+      <EmptyState
+        title={spec.mistakeQuick ? 'Нет ошибок по этому навыку' : 'По расписанию пока ничего нет'}
+        text={spec.mistakeQuick ? 'Можно взять быстрый набор из всех ошибок.' : 'Ошибки вернутся в свой день. Можно потренироваться сейчас без опыта и изменения сроков.'}
+      >
+        <Button href="/quiz/run?src=mistakes&practice=1">Потренироваться сейчас</Button>
+        <Button variant="secondary" href="/quiz">К тестам</Button>
+      </EmptyState>
     {:else}
-      <EmptyState title="Вопросов не нашлось" text={spec?.fromMistakes ? 'Ошибок пока нет — так держать!' : 'Для этого теста не хватает материалов.'}>
+      <EmptyState title={spec?.fromMistakes ? 'Ошибок пока нет' : 'Вопросов не нашлось'} text={spec?.fromMistakes ? 'Здесь появятся вопросы из ваших тестов.' : 'Для этого теста не хватает материалов.'}>
         <Button href="/quiz">К тестам</Button>
       </EmptyState>
     {/if}
@@ -238,18 +256,23 @@
         </ProgressRing>
         <h1>{correctCount === spec.questions.length ? 'Безупречно!' : correctCount / spec.questions.length >= 0.7 ? 'Отличный результат' : correctCount / spec.questions.length >= 0.4 ? 'Неплохо, есть над чем поработать' : 'Стоит повторить тему'}</h1>
         <Ornament />
-        <p class="summary"><span>Без ошибок: {correctCount} из {spec.questions.length}</span><span class="muted">Время: {formatDuration(elapsed)} · +{Math.round(points * 5) + (correctCount === spec.questions.length ? 10 : 0)} опыта</span></p>
+        {#if spec.mistakeQuick}
+          <p class="summary"><span>Без ошибок: {correctCount} из {spec.questions.length}</span><span class="muted">Без опыта и записи в историю. Сроки повторения не изменились.</span></p>
+        {:else}
+          <p class="summary"><span>Без ошибок: {correctCount} из {spec.questions.length}</span><span class="muted">Время: {formatDuration(elapsed)} · +{Math.round(points * 5) + (correctCount === spec.questions.length ? 10 : 0)} опыта</span></p>
+        {/if}
       {/if}
 
       <QuizSkillLoss questions={spec.questions} {scores} />
       <QuizReview questions={spec.questions} {scores} {guesses} {given} />
 
       <div class="stack actions">
-        {#if scores.some((s) => s < 0.999)}<Button full icon={RotateCcw} onclick={() => (location.hash = '#/quiz/run?src=mistakes', location.reload())}>Работа над ошибками</Button>{/if}
+        {#if !spec.mistakeQuick && scores.some((s) => s < 0.999)}<Button full icon={RotateCcw} onclick={() => (location.hash = '#/quiz/run?src=mistakes', location.reload())}>Работа над ошибками</Button>{/if}
         <Button full variant="secondary" onclick={() => navigate('/quiz', { replace: true })}>К тестам</Button>
       </div>
     </div>
   {:else if current && QC}
+    {#if spec.mistakeQuick}<p class="small muted">{spec.title} · без записи результата</p>{/if}
     {#key index}
       <article class="q" in:fly={{ x: 36, duration: 300 }}>
         <div class="row meta">
@@ -265,7 +288,7 @@
           <div class="feedback {verdict}" in:fly={{ y: 16, duration: 260 }}>
             <div class="row head">
               <span class="v grow">{#if guessed}Наугад — вопрос вернётся завтра{:else if verdict === 'ok'}<Check size={18} /> Верно{:else if verdict === 'part'}Частично верно · {Math.round(lastScore * 100)}%{:else}Неверно{/if}</span>
-              {#if verdict === 'ok' && current.type !== 'open'}
+              {#if verdict === 'ok' && current.type !== 'open' && !spec.mistakeQuick}
                 <button class="guess" onclick={guess} title="Угаданный ответ не засчитывается в карту знаний: вопрос вернётся завтра">Угадал</button>
               {/if}
             </div>

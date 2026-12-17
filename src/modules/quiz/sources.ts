@@ -8,7 +8,8 @@ import { QUESTION_TYPES, type Question, type QuestionType } from '$lib/core/cont
 import { hashString, mulberry32, sample, shuffle } from '$lib/core/utils/random';
 import { formatEventDate, todayKey } from '$lib/core/utils/format';
 import { QUESTION_TYPE_INFO } from '$lib/components/questions/registry';
-import { getDueMistakes } from './mistakes';
+import { mistakeRound } from './mistakes';
+import { MISTAKE_FOCUS, parseMistakeFocus } from './mistake-round';
 import { SKILLS, skillOf, type Skill } from '$lib/core/mastery';
 import { organizerPaperTiming, questionSetId, randomVariantSeed, seedFromQuery, variantPlan, type PaperKind, type PaperTiming } from './paper-timing';
 
@@ -22,6 +23,8 @@ export interface QuizSpec {
   /** Fixed identity of the previewed/verified question order; not persisted answer content. */
   questionSet?: string;
   fromMistakes?: boolean;
+  mistakeQuick?: boolean;
+  mistakePracticeAvailable?: boolean;
   /** Period of a pack quiz: answers to its questions count for this period on the «Карта знаний». */
   period?: string;
 }
@@ -129,8 +132,15 @@ export async function buildQuiz(p: URLSearchParams): Promise<QuizSpec | null> {
       };
     }
     case 'mistakes': {
-      const list = await getDueMistakes();
-      return { title: 'Работа над ошибками', ref: 'mistakes', questions: shuffle(list).slice(0, count), exam, fromMistakes: true };
+      const practice = p.get('practice') === '1';
+      const focus = practice ? parseMistakeFocus(p.get('focus')) : undefined;
+      const label = MISTAKE_FOCUS.find((x) => x.id === focus)?.label;
+      const { questions, canPractice } = await mistakeRound(practice, focus, practice ? Math.min(count, 6) : count);
+      return {
+        title: practice ? (label ? `Быстрая тренировка: ${label}` : 'Быстрая тренировка ошибок') : 'Работа над ошибками',
+        ref: 'mistakes', questions, exam: practice ? false : exam,
+        fromMistakes: true, mistakeQuick: practice, mistakePracticeAvailable: canPractice,
+      };
     }
     default:
       return null;

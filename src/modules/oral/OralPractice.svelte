@@ -1,28 +1,87 @@
 <script lang="ts">
-  import { tick, untrack } from 'svelte';
+  import { onMount, tick, untrack } from 'svelte';
   import { ArrowRight, RotateCcw } from '@lucide/svelte';
   import Button from '$lib/design/components/Button.svelte';
   import { confirmDialog } from '$lib/core/ui.svelte';
+  import { countdown, startQuizClock } from '$lib/modules/quiz/paper-timing';
+  import { readOralTiming } from './timing';
   import { ORAL_FORMAT, RUBRIC, type Criterion, type OralTopic } from './topics';
   import {
     emptyOralDraft, hasOralDraft, loadOralDraft, MAX_NOTES, parseMark, saveOralDraft, selfPoints,
     type OralField, type OralStep,
   } from './draft';
 
-  let { topic }: { topic: OralTopic } = $props();
-  let draft = $state(untrack(() => loadOralDraft(topic)));
+  let { topic, timed = false }: { topic: OralTopic; timed?: boolean } = $props();
+  // The route remounts on topic or mode changes. The other mode's notes stay untouched.
+  const key = untrack(() => ({ id: topic.id, revision: topic.revision, timed }));
+  let draft = $state(untrack(() => loadOralDraft(key)));
+  let now = $state(Date.now());
+  let readNow = Date.now;
   let saveUnavailable = $state(false);
   let heading: HTMLHeadingElement | undefined = $state();
   const names = ['Подготовьте тезисы', 'Выступите вслух', 'Ответьте на два вопроса', 'Задайте свой вопрос', 'Самопроверка'] as const;
   const actions = ['К выступлению', 'К вопросам', 'К своему вопросу', 'К самопроверке'] as const;
   const points = $derived(selfPoints(draft.marks));
+  const read = $derived(readOralTiming(draft.timing, now));
+  const preparationStarted = $derived(!timed || draft.timing !== undefined);
+  const speechStarted = $derived(!timed || draft.timing?.roundAt !== undefined);
+  const preparationClosed = $derived(timed && read.preparation === 0);
+  const answersClosed = $derived(timed && read.round === 0);
 
-  function save() {
-    saveUnavailable = !saveOralDraft(topic, draft);
+  function syncTime() {
+    now = Math.max(now, readNow());
   }
 
-  function write(field: OralField, value: string) {
+  onMount(() => {
+    if (!timed) return;
+    const origin = Date.now();
+    const clock = startQuizClock(0);
+    // The existing stopwatch already chooses wall time and monotonic time defensively.
+    // Saved phase starts are absolute timestamps, so re-opening is not a pause.
+    readNow = () => origin + clock.read().elapsed;
+    syncTime();
+    const ticker = window.setInterval(() => {
+      if (draft.timing && draft.step < 3) syncTime();
+    }, 250);
+    document.addEventListener('visibilitychange', syncTime);
+    window.addEventListener('focus', syncTime);
+    window.addEventListener('pageshow', syncTime);
+    return () => {
+      window.clearInterval(ticker);
+      document.removeEventListener('visibilitychange', syncTime);
+      window.removeEventListener('focus', syncTime);
+      window.removeEventListener('pageshow', syncTime);
+    };
+  });
+
+  function save() {
+    saveUnavailable = !saveOralDraft(key, draft);
+  }
+
+  function write(field: OralField, value: string): boolean {
+    if (timed) {
+      syncTime();
+      const limits = readOralTiming(draft.timing, now);
+      if (field === 'notes' && (!draft.timing || limits.preparation === 0)) return false;
+      if ((field === 'jury' || field === 'participant') && (draft.timing?.roundAt === undefined || limits.round === 0)) return false;
+    }
     draft.fields[field] = value.slice(0, MAX_NOTES);
+    save();
+    return true;
+  }
+
+  async function startPreparation() {
+    if (!timed || draft.timing) return;
+    syncTime();
+    draft.timing = { preparationAt: now };
+    save();
+    await focusStep();
+  }
+
+  function startSpeech() {
+    if (!timed || !draft.timing || draft.timing.roundAt !== undefined || draft.step !== 1) return;
+    syncTime();
+    draft.timing.roundAt = now;
     save();
   }
 
@@ -41,6 +100,10 @@
   }
 
   async function go(step: OralStep) {
+    if (timed) {
+      syncTime();
+      if (step <= draft.step || !draft.timing || (draft.step === 1 && draft.timing.roundAt === undefined)) return;
+    }
     draft.step = step;
     save();
     await focusStep();
@@ -59,7 +122,7 @@
   }
 </script>
 
-{#snippet field(key: OralField, label: string, placeholder: string, rows = 3)}
+{#snippet field(key: OralField, label: string, placeholder: string, rows = 3, locked = false)}
   <div class="field">
     <label for={'oral-' + key}>{label}</label>
     <textarea
@@ -68,7 +131,10 @@
       {placeholder}
       value={draft.fields[key]}
       maxlength={MAX_NOTES}
-      oninput={(event) => write(key, event.currentTarget.value)}
+      readonly={locked}
+      oninput={(event) => {
+        if (!write(key, event.currentTarget.value)) event.currentTarget.value = draft.fields[key];
+      }}
     ></textarea>
   </div>
 {/snippet}
@@ -89,6 +155,15 @@
   </label>
 {/snippet}
 
+{#if !preparationStarted}
+  <section class="topic panel" aria-labelledby="oral-clock-start">
+    <p class="eyebrow">По времени · финал {ORAL_FORMAT.season}</p>
+    <h2 id="oral-clock-start">{topic.title}</h2>
+    <p>Откройте источник и начните подготовку. На неё {ORAL_FORMAT.preparationMinutes} минут. Отдельно запустите доклад: до {ORAL_FORMAT.speechMinutes} минут на речь и до {ORAL_FORMAT.speechAndAnswersMinutes} минут на речь вместе с ответами.</p>
+    <p>Отсчёт не остановится при выходе. Это отдельная репетиция: записи звука и автоматической оценки нет.</p>
+    <Button full iconRight={ArrowRight} onclick={startPreparation}>Начать подготовку</Button>
+  </section>
+{:else}
 <article class="topic panel" aria-labelledby="oral-topic">
   <p class="eyebrow">{topic.era}</p>
   <h2 id="oral-topic">{topic.title}</h2>
@@ -117,11 +192,34 @@
   <p class="eyebrow step-label">Репетиция · шаг {draft.step + 1} из 5</p>
   <h2 id="oral-stage" bind:this={heading} tabindex="-1">{names[draft.step]}</h2>
 
+  {#if timed && draft.step === 0 && read.preparation !== undefined}
+    <div class="clocks">
+      <div role="timer" aria-label="Время подготовки"><span>Подготовка</span><strong class="num">{countdown(read.preparation)}</strong></div>
+    </div>
+    {#if preparationClosed}<p class="helper" role="status">Время подготовки вышло. Тезисы сохранены и доступны для чтения.</p>{/if}
+  {:else if timed && (draft.step === 1 || draft.step === 2) && read.round !== undefined}
+    <div class="clocks">
+      {#if draft.step === 1 && read.speech !== undefined}
+        <div role="timer" aria-label="Время доклада"><span>Доклад</span><strong class="num">{countdown(read.speech)}</strong></div>
+      {/if}
+      <div role="timer" aria-label="Общее время доклада и ответов"><span>Доклад и ответы</span><strong class="num">{countdown(read.round)}</strong></div>
+    </div>
+    {#if answersClosed}<p class="helper" role="status">Общее время доклада и ответов вышло. Записи доступны для чтения.</p>
+    {:else if draft.step === 1 && read.speech === 0}<p class="helper" role="status">Время доклада вышло. Перейдите к вопросам, пока есть общее время.</p>{/if}
+  {/if}
+
   {#if draft.step === 0}
-    <p class="helper">Наметьте ход доклада: эпоха, проблема, детали источника и вывод. Не переписывайте весь отрывок.</p>
-    {@render field('notes', 'Ваши тезисы', 'Какой вопрос ставит источник? Какие детали помогут ответить?', 4)}
+    <p class="helper">{preparationClosed ? 'Перейдите к выступлению. Следующий отсчёт начнётся по кнопке «Начать доклад».' : 'Наметьте ход доклада: эпоха, проблема, детали источника и вывод. Не переписывайте весь отрывок.'}</p>
+    {@render field('notes', 'Ваши тезисы', 'Какой вопрос ставит источник? Какие детали помогут ответить?', 4, preparationClosed)}
   {:else if draft.step === 1}
-    <p class="helper">Расскажите о проблеме и объясните свой вывод вслух. Попробуйте не читать тезисы дословно. Записи звука и таймера нет.</p>
+    {#if timed}
+      {#if read.speech !== 0}
+        <p class="helper">{speechStarted ? 'Расскажите о проблеме и объясните вывод вслух. На доклад и ответы действует общий отсчёт.' : 'Отсчёт начнётся по кнопке «Начать доклад». Звук не записывается.'}</p>
+      {/if}
+      {#if !speechStarted}<Button full variant="soft" onclick={startSpeech}>Начать доклад</Button>{/if}
+    {:else}
+      <p class="helper">Расскажите о проблеме и объясните свой вывод вслух. Попробуйте не читать тезисы дословно. Записи звука и таймера нет.</p>
+    {/if}
     {#if draft.fields.notes.trim()}
       <details open>
         <summary>Ваши тезисы</summary>
@@ -129,16 +227,18 @@
       </details>
     {/if}
   {:else if draft.step === 2}
-    <p class="helper">Ответьте вслух, затем при желании запишите главное или сравните со способом рассуждения.</p>
+    <p class="helper">{answersClosed ? 'Дальше задайте свой вопрос. Разбор этих ответов откроется в самопроверке.' : timed ? 'Ответьте вслух и при желании запишите главное. Возможные ответы можно открыть после обсуждения.' : 'Ответьте вслух, затем при желании запишите главное или сравните со способом рассуждения.'}</p>
     {#each topic.discussion as item, i (item.question)}
       <article class="discussion">
         <p class="eyebrow">{i === 0 ? 'Вопрос жюри' : 'Вопрос другого участника'}</p>
         <h3>{item.question}</h3>
-        {@render field(i === 0 ? 'jury' : 'participant', i === 0 ? 'Заметка к первому ответу' : 'Заметка ко второму ответу', 'На какую деталь вы опираетесь?')}
-        <details>
-          <summary>{i === 0 ? 'Возможный ход первого ответа' : 'Возможный ход второго ответа'}</summary>
-          <p>{item.hint}</p>
-        </details>
+        {@render field(i === 0 ? 'jury' : 'participant', i === 0 ? 'Заметка к первому ответу' : 'Заметка ко второму ответу', 'На какую деталь вы опираетесь?', 3, answersClosed)}
+        {#if !timed}
+          <details>
+            <summary>{i === 0 ? 'Возможный ход первого ответа' : 'Возможный ход второго ответа'}</summary>
+            <p>{item.hint}</p>
+          </details>
+        {/if}
       </article>
     {/each}
   {:else if draft.step === 3}
@@ -151,6 +251,15 @@
     </details>
   {:else}
     <p class="helper">Сначала оцените выступление и обсуждение сами или с наставником. Это личная отметка, а не оценка приложения или жюри.</p>
+    {#if timed}
+      <details>
+        <summary>Разобрать два ответа</summary>
+        {#each topic.discussion as item (item.question)}
+          <h3>{item.question}</h3>
+          <p>{item.hint}</p>
+        {/each}
+      </details>
+    {/if}
     <details>
       <summary>Сверить построение доклада</summary>
       <ol class="outline">
@@ -177,15 +286,16 @@
 
   <div class="actions">
     {#if draft.step !== 4}
-      <Button full iconRight={ArrowRight} onclick={() => go((draft.step + 1) as OralStep)}>{actions[draft.step]}</Button>
+      <Button full iconRight={ArrowRight} disabled={timed && draft.step === 1 && !speechStarted} onclick={() => go((draft.step + 1) as OralStep)}>{actions[draft.step]}</Button>
     {:else}
       <Button full variant="secondary" href="/practice/oral">К темам</Button>
     {/if}
-    {#if draft.step > 0}
+    {#if draft.step > 0 && !timed}
       <Button full variant="ghost" onclick={() => go((draft.step - 1) as OralStep)}>Предыдущий шаг</Button>
     {/if}
   </div>
 </section>
+{/if}
 {#if saveUnavailable}
   <p class="status" role="status">Не удалось сохранить репетицию. Записи доступны, пока эта страница открыта.</p>
 {:else if hasOralDraft(draft)}
@@ -237,4 +347,10 @@
   .rating-value small { text-align: center; }
   .actions { display: grid; gap: 4px; margin-top: 12px; }
   .status { margin: 9px 0 3px; font-size: var(--text-xs); }
+  .clocks { display: grid; gap: 6px; margin: 7px 0 10px; }
+  .clocks > div {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; padding: 6px 8px;
+    background: var(--accent-soft); color: var(--ink); border-radius: var(--r-md); font-size: var(--text-xs);
+  }
+  .clocks strong { font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
 </style>

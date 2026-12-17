@@ -6199,7 +6199,8 @@
         "date": "2015",
         "about": "Ботный дом (Петропавловская крепость) Петропавловский собор в Санкт-Петербурге",
         "license": "CC BY-SA 3.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Peters_Great_boathouse_Saint_Peter_and_Paul_Cathedral_in_Saint_Petersburg.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Peters_Great_boathouse_Saint_Peter_and_Paul_Cathedral_in_Saint_Petersburg.jpg",
+        "author": "Wolfgang Moroder"
       },
       "wiki": "Петропавловский собор (Санкт-Петербург)"
     },
@@ -6227,7 +6228,8 @@
         "date": "2014",
         "about": "Центральная часть южного фасада Зимнего дворца в Санкт-Петербурге",
         "license": "CC BY-SA 4.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Winter_Palace_Panorama_3.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Winter_Palace_Panorama_3.jpg",
+        "author": "Florstein"
       },
       "wiki": "Зимний дворец"
     },
@@ -6536,7 +6538,8 @@
         "date": "2016",
         "about": "Дворец: Шпалерная улица, 47, Таврическая улица, 8, Центральный район, Санкт-Петербург",
         "license": "CC BY-SA 4.0",
-        "source": "https://commons.wikimedia.org/wiki/File:RUS-2016-SPB-Tauride_Palace.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:RUS-2016-SPB-Tauride_Palace.jpg",
+        "author": "Godot13"
       }
     },
     {
@@ -6745,7 +6748,8 @@
       "image": "images/culture/c-senatskiy-dvorets.webp",
       "imageInfo": {
         "license": "CC BY 4.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Kremlin_Senate-1.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Kremlin_Senate-1.jpg",
+        "author": "Presidential Press and Information Office"
       }
     },
     {
