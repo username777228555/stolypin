@@ -8,6 +8,7 @@
   import { hasOralDraft, loadOralDraft } from './draft';
   import OralPractice from './OralPractice.svelte';
   import OralQuestionBank from './OralQuestionBank.svelte';
+  import OralTicketOffer from './OralTicketOffer.svelte';
   import { findOralQuestionBank } from './question-bank';
 
   const id = $derived(router.params.id);
@@ -47,6 +48,7 @@
           <ChevronRight class="arrow" size={18} aria-hidden="true" />
         </a>
       {/each}
+      <OralTicketOffer />
     </section>
     <details class="timed-options">
       <summary>Репетиция по времени</summary>
@@ -57,6 +59,7 @@
           <li><a href={'#/practice/oral/' + item.id + '?time=1'}>{item.title} <small>{active ? 'Продолжить по времени' : 'По времени'}</small></a></li>
         {/each}
       </ul>
+      <OralTicketOffer timed />
     </details>
     <details class="extra-options">
       <summary>Дополнительные вопросы</summary>

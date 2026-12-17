@@ -206,6 +206,22 @@ test('the Novgorod trade diagram distinguishes an island from the two cities wit
   assert.doesNotMatch(svg, /<(?:script|foreignObject|iframe|image)[\s>]|\bon[a-z]+\s*=|href="(?!#)/i);
 });
 
+test('the Decembrist lesson map shows two early civic centres without a route layer', () => {
+  const map = findMapById('map-decembrist-centres');
+  assert.ok(map);
+  assert.equal(map.image, '/content/maps/decembrist-centres.svg');
+  assert.deepEqual([map.width, map.height], [760, 1040]);
+  assert.equal(map.span, '1821\u2060–\u20601822');
+  assert.match(map.imageAlt ?? '', /Петербург.*кругом Северного общества.*Тульчин.*ромбом Южного общества.*не все отделения/);
+  assert.deepEqual(map.points.map(({ id, kind }) => [id, kind]), [['st-petersburg', 'city'], ['tulchyn', 'city']]);
+  assert.ok(map.points[0]!.y < map.points[1]!.y);
+  assert.deepEqual(map.routes, []);
+  assert.ok(!HISTORICAL_MAPS.some((example) => example.id === map.id || example.image === map.image));
+  const svg = fs.readFileSync(path.resolve(process.cwd(), 'public', map.image.slice(1)), 'utf8');
+  assert.match(svg, /<title id="map-title">Два города и общества декабристов/);
+  assert.doesNotMatch(svg, /<(?:script|foreignObject|iframe|image)[\s>]|\bon[a-z]+\s*=|href="(?!#)/i);
+});
+
 test('the Kazan civic diagram separates regional rivers and local cadastral landmarks', () => {
   const map = findMapById('map-kazan-sloboda-geography');
   assert.ok(map);
