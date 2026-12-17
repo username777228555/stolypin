@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1020" viewBox="0 0 760 1020" role="img" aria-labelledby="map-title map-desc">
+  <title id="map-title">Казань и Татарская слобода в писцовой книге XVI века</title>
+  <desc id="map-desc">В верхней схеме Казань находится у Казанки, которая впадает в Волгу севернее впадения Камы. В нижней Татарская слобода отмечена за протокой Булак, на стороне озера Кабан. Точные берега, улицы и границы не показаны.</desc>
+  <metadata>Original schematic, not a tracing of an archival atlas. By Stolypin contributors, CC BY-SA 4.0 International. Civilians and waters only. See NOTICE.md.</metadata>
+  <rect width="760" height="1020" fill="#f7f9f8"/>
+  <g font-family="system-ui, sans-serif" fill="#24434b">
+    <rect x="12" y="12" width="736" height="996" rx="26" fill="#f6f9fa" stroke="#bfd1d4" stroke-width="2"/>
+    <text x="34" y="63" font-size="40" font-weight="730">Казань в писцовой книге</text>
+    <text x="36" y="104" font-size="26">Географические ориентиры, XVI век</text>
+
+    <rect x="33" y="119" width="694" height="246" rx="18" fill="#f0eedf" stroke="#bfccc3" stroke-width="2"/>
+    <text x="54" y="161" font-size="28" font-weight="700">1. Среднее Поволжье</text>
+    <path d="M42 221C111 219 147 187 213 211C240 220 257 231 282 248C309 265 311 293 329 315C353 336 373 348 384 356"
+          fill="none" stroke="#80b3bd" stroke-width="16" stroke-linecap="round"/>
+    <path d="M712 187C647 184 608 228 557 219C518 213 486 211 451 227C403 247 354 233 282 248"
+          fill="none" stroke="#80b3bd" stroke-width="9" stroke-linecap="round"/>
+    <path d="M713 287C645 287 581 323 530 314C480 307 422 332 329 315"
+          fill="none" stroke="#80b3bd" stroke-width="12" stroke-linecap="round"/>
+    <text x="81" y="271" font-weight="650" font-size="28" fill="#35626d">Волга</text>
+    <text x="511" y="197" font-weight="650" font-size="28" fill="#35626d">Казанка</text>
+    <text x="555" y="348" font-weight="650" font-size="28" fill="#35626d">Кама</text>
+    <circle cx="412" cy="241" r="9" fill="#2c5e70" stroke="#fff" stroke-width="3"/>
+    <text x="431" y="279" font-size="35" font-weight="730">Казань</text>
+
+    <rect x="33" y="387" width="694" height="475" rx="18" fill="#f0eedf" stroke="#bfccc3" stroke-width="2"/>
+    <text x="54" y="430" font-size="28" font-weight="700">2. У протоки Булак и озера Кабан</text>
+    <path d="M43 536C107 531 160 492 216 498C262 503 314 513 359 508C410 501 426 489 473 491C521 491 557 522 611 509C651 500 690 487 718 482"
+          fill="none" stroke="#80b3bd" stroke-width="17" stroke-linecap="round"/>
+    <path d="M359 508C367 549 397 583 414 612"
+          fill="none" stroke="#80b3bd" stroke-width="11" stroke-linecap="round"/>
+    <path d="M414 612C442 616 473 645 491 675C507 702 562 733 575 766C584 789 571 814 543 816C500 819 480 783 461 755C444 732 440 708 426 690C410 672 390 643 402 623C405 618 410 614 414 612Z"
+          fill="#c6e2e8" stroke="#80b3bd" stroke-width="4" stroke-linejoin="round"/>
+    <text x="509" y="476" font-weight="630" font-size="28" fill="#35626d">Казанка</text>
+    <text x="404" y="573" font-weight="650" font-size="32" fill="#35626d">Булак</text>
+    <text x="581" y="709" font-weight="650" font-size="31" fill="#35626d">
+      <tspan x="581">озеро</tspan><tspan x="581" dy="37">Кабан</tspan>
+    </text>
+    <circle cx="334" cy="686" r="10" fill="#2c5e70" stroke="#fff" stroke-width="4"/>
+    <text x="308" y="668" text-anchor="end" font-size="33" font-weight="730">
+      <tspan x="308">Татарская</tspan><tspan x="308" dy="38">слобода</tspan>
+    </text>
+    <text x="55" y="831" font-size="25" fill="#405e67">Схема, не план улиц и не граница слободы.</text>
+
+    <path d="M40 901H64" stroke="#80b3bd" stroke-width="10" stroke-linecap="round"/>
+    <text x="81" y="910" font-weight="640" font-size="27">Река или протока</text>
+    <circle cx="52" cy="946" r="8" fill="#2c5e70"/>
+    <text x="81" y="955" font-weight="640" font-size="27">Место показано приблизительно</text>
+    <text x="38" y="992" font-size="25" fill="#405e67">Две схемы в разных масштабах.</text>
+  </g>
+</svg>

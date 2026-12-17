@@ -206,6 +206,21 @@ test('the Novgorod trade diagram distinguishes an island from the two cities wit
   assert.doesNotMatch(svg, /<(?:script|foreignObject|iframe|image)[\s>]|\bon[a-z]+\s*=|href="(?!#)/i);
 });
 
+test('the Kazan civic diagram separates regional rivers and local cadastral landmarks', () => {
+  const map = findMapById('map-kazan-sloboda-geography');
+  assert.ok(map);
+  assert.equal(map.image, '/content/maps/kazan-waterways.svg');
+  assert.deepEqual([map.width, map.height], [760, 1020]);
+  assert.equal(map.span, 'XVI\u00a0век');
+  assert.match(map.imageAlt ?? '', /Казанки.*Волгу.*Камы.*Булаком, у озера Кабан.*граница слободы не показаны/);
+  assert.deepEqual(map.points.map(({ id }) => id), ['kazan', 'tatar-sloboda']);
+  assert.deepEqual(map.routes, []);
+  assert.ok(!HISTORICAL_MAPS.some((example) => example.id === map.id || example.image === map.image));
+  const svg = fs.readFileSync(path.resolve(process.cwd(), 'public', map.image.slice(1)), 'utf8');
+  assert.match(svg, /<title id="map-title">Казань и Татарская слобода/);
+  assert.doesNotMatch(svg, /<(?:script|foreignObject|iframe|image)[\s>]|\bon[a-z]+\s*=|href="(?!#)/i);
+});
+
 test('filterMaps (period, scope, query), buildLocateQueue, buildBlindCampaignRound, and scoring work reliably', () => {
   const c18 = filterMaps(HISTORICAL_MAPS, { period: 'c18' });
   assert.ok(c18.length >= 10);

@@ -214,6 +214,7 @@
   .meta { gap: var(--sp-2); }
   h1 { font-size: var(--text-3xl); line-height: 1.1; }
   .person-head { display: flex; gap: var(--sp-4); align-items: center; }
+  .person-head > div { min-width: 0; overflow-wrap: anywhere; }
   .person-head h1 { font-size: var(--text-2xl); }
   .date { font-family: var(--font-display); font-size: var(--text-lg); color: color-mix(in srgb, var(--c) 80%, var(--ink)); font-weight: 700; }
   .hero-fig { margin: var(--sp-2) 0; display: flex; flex-direction: column; gap: var(--sp-2); }
@@ -226,9 +227,12 @@
   .lead { font-family: var(--font-read); font-size: var(--text-lg); line-height: 1.55; }
   blockquote { margin: 0; padding: var(--sp-4); border-left: 3px solid var(--gold); background: var(--gold-soft); border-radius: 0 var(--r-md) var(--r-md) 0; font-family: var(--font-read); font-style: italic; }
   .facts { margin: 0; display: flex; flex-direction: column; gap: var(--sp-3); }
-  .facts > div { display: grid; grid-template-columns: 110px 1fr; gap: var(--sp-3); }
+  .facts > div { display: grid; grid-template-columns: min(38%, 110px) minmax(0, 1fr); gap: var(--sp-3); }
+  .facts dt, .facts dd { min-width: 0; overflow-wrap: anywhere; }
   dt { display: flex; align-items: center; gap: 6px; font-size: var(--text-xs); font-weight: 650; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-3); }
   dd { margin: 0; font-size: var(--text-sm); gap: 6px; }
+  /* Let long factual tags wrap here, not in every other list or toolbar. */
+  .facts dd :global(.badge) { min-width: 0; max-width: 100%; min-height: 22px; height: auto; padding-block: 3px; white-space: normal; }
   dd ul { margin: 0; padding-left: 18px; }
   .reign { display: block; }
   .facts:empty { display: none; }
