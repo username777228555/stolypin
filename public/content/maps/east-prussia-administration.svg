@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1254" viewBox="0 0 760 1254" role="img" aria-labelledby="map-title map-desc">
+  <title id="map-title">Восточная Пруссия: довоенная провинция и решения 1945 года</title>
+  <desc id="map-desc">Сверху довоенная Восточная Пруссия с Кёнигсбергом на севере и Алленштайном на юге. Внизу северная и южная зоны послевоенного управления. Штрихованная полоса условна и не показывает точное прохождение границы.</desc>
+  <metadata>Outline adapted from Tobi85, Ostpreußen hu 1923-1939.jpg (public domain). New layout and schematic overlays: Stolypin contributors, CC BY-SA 4.0 International. See NOTICE.md.</metadata>
+  <defs>
+    <path id="province" d="M294 380 C302 367 298 357 301 344 L306 312 Q324 322 351 315 Q375 322 397 318 L421 325 449 327 Q472 337 484 317 Q495 298 483 278 L479 254 Q476 240 490 233 L509 245 528 261 554 268 575 282 606 292 635 290 661 291 683 284 687 302 708 312 721 331 714 347 702 356 716 371 708 390 692 417 693 437 708 463 688 479 676 506 681 522 690 546 707 574 701 597 688 608 673 627 646 649 618 665 599 668 584 685 564 680 535 688 506 696 475 704 453 727 428 720 402 715 374 721 356 742 332 745 319 723 303 721 288 690 269 674 251 649 229 652 211 667 185 668 170 653 146 650 121 649 111 632 119 604 127 579 129 555 151 530 173 515 193 488 211 464 228 447 250 438 276 412z"/>
+    <clipPath id="province-cut"><use href="#province"/></clipPath>
+    <pattern id="schematic-zone" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <rect width="11" height="11" fill="#edf1e9"/>
+      <path d="M0 0v11" stroke="#738787" stroke-width="3"/>
+    </pattern>
+    <path id="coastal-lagoon" d="M200 472 Q214 455 235 446 L255 433 276 413 296 383 311 373 326 377 350 367 365 365 356 375 333 382 315 396 307 410 286 431 274 442 248 452 225 455 215 475z"/>
+  </defs>
+  <rect width="760" height="1254" fill="#f7f8f6"/>
+  <g font-family="system-ui, sans-serif" fill="#203943">
+    <rect x="12" y="12" width="736" height="539" rx="25" fill="#f2f7fa" stroke="#bdced9" stroke-width="2"/>
+    <text x="38" y="67" font-size="42" font-weight="700">Довоенная провинция</text>
+    <rect x="590" y="32" width="128" height="45" rx="16" fill="#d6e4ed"/>
+    <text x="654" y="64" text-anchor="middle" font-size="31" font-weight="700">1937</text>
+    <text x="40" y="188" font-size="34" fill="#325d74"><tspan x="40">Балтийское</tspan><tspan x="40" dy="39">море</tspan></text>
+    <g transform="translate(80 -117) scale(.86)">
+      <use href="#province" fill="#e6d6ae" stroke="#6e5c37" stroke-width="5" stroke-linejoin="round"/>
+      <use href="#coastal-lagoon" fill="#f2f7fa" stroke="#6a8795" stroke-width="2"/>
+      <path d="M384 315 Q425 279 442 240" fill="none" stroke="#6e5c37" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <circle cx="406" cy="199" r="7" fill="#263f49" stroke="#fff" stroke-width="3"/>
+    <text x="426" y="210" font-size="34" font-weight="650">Кёнигсберг</text>
+    <circle cx="392" cy="403" r="7" fill="#263f49" stroke="#fff" stroke-width="3"/>
+    <text x="410" y="414" font-size="34" font-weight="650">Алленштайн</text>
+
+    <rect x="12" y="566" width="736" height="676" rx="25" fill="#f2f7fa" stroke="#bdced9" stroke-width="2"/>
+    <text x="38" y="625" font-size="42" font-weight="700">После решений 1945 года</text>
+    <g transform="translate(80 440) scale(.86)">
+      <g clip-path="url(#province-cut)">
+        <rect x="100" y="221" width="626" height="281" fill="#b9d1e6"/>
+        <rect x="100" y="484" width="626" height="269" fill="#c4decb"/>
+        <rect x="100" y="433" width="626" height="57" fill="url(#schematic-zone)"/>
+      </g>
+      <use href="#province" fill="none" stroke="#617582" stroke-width="4" stroke-linejoin="round"/>
+      <use href="#coastal-lagoon" fill="#f2f7fa" stroke="#6a8795" stroke-width="2"/>
+      <path d="M384 315 Q425 279 442 240" fill="none" stroke="#617582" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <circle cx="406" cy="756" r="7" fill="#263f49" stroke="#fff" stroke-width="3"/>
+    <text x="426" y="767" font-size="34" font-weight="650">Кёнигсберг</text>
+    <circle cx="392" cy="960" r="7" fill="#263f49" stroke="#fff" stroke-width="3"/>
+    <text x="411" y="972" font-size="34" font-weight="650">Ольштын</text>
+    <rect x="39" y="1098" width="27" height="27" rx="5" fill="#b9d1e6" stroke="#617582" stroke-width="2"/>
+    <text x="78" y="1120" font-size="27" font-weight="600" fill="#254c68">Советское управление</text>
+    <rect x="39" y="1140" width="27" height="27" rx="5" fill="#c4decb" stroke="#617582" stroke-width="2"/>
+    <text x="78" y="1162" font-size="27" font-weight="600" fill="#325847">Польское управление</text>
+    <rect x="39" y="1182" width="27" height="27" rx="5" fill="url(#schematic-zone)" stroke="#738787" stroke-width="2"/>
+    <text x="78" y="1204" font-size="27" fill="#394d56">Штриховка условна, не линия демаркации.</text>
+  </g>
+</svg>

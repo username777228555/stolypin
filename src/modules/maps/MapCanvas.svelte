@@ -386,7 +386,7 @@
           src={imgSrc}
           width={map.width}
           height={map.height}
-          alt={blind ? 'Слепая историческая карта' : `Историческая карта: ${map.title}`}
+          alt={blind ? 'Слепая историческая карта' : (map.imageAlt ?? `Историческая карта: ${map.title}`)}
           draggable="false"
           onload={handleImageLoad}
           onerror={handleImageError}

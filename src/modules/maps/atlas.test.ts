@@ -161,6 +161,22 @@ test('the 1237 lesson view has only historical geography and does not add anothe
   assert.ok(!HISTORICAL_MAPS.some((map) => map.id === course.id));
 });
 
+test('the East Prussia course diagram is accessible and independent of atlas battle assets', () => {
+  const course = findMapById('map-east-prussia-administration');
+  assert.ok(course);
+  assert.equal(course.image, '/content/maps/east-prussia-administration.svg');
+  assert.deepEqual([course.width, course.height], [760, 1254]);
+  assert.match(course.imageAlt ?? '', /советским, юг под польским управлением/);
+  assert.match(course.imageAlt ?? '', /не показывает линию границы/);
+  assert.deepEqual(course.routes, []);
+  assert.ok(course.points.length === 4 && course.points.every((point) => point.kind === 'city'));
+  assert.ok(!HISTORICAL_MAPS.some((map) => map.id === course.id || map.image === course.image));
+  const image = fs.readFileSync(path.resolve(process.cwd(), 'public', course.image.slice(1)), 'utf8');
+  assert.match(image, /<title id="map-title">Восточная Пруссия/);
+  assert.match(image, /<desc id="map-desc">/);
+  assert.doesNotMatch(image, /<(?:script|foreignObject|iframe|image)[\s>]|\bon[a-z]+\s*=|href="(?!#)/i);
+});
+
 test('filterMaps (period, scope, query), buildLocateQueue, buildBlindCampaignRound, and scoring work reliably', () => {
   const c18 = filterMaps(HISTORICAL_MAPS, { period: 'c18' });
   assert.ok(c18.length >= 10);

@@ -82,6 +82,8 @@ export interface HistoricalMap {
   span: string;
   /** Local offline path to the real full-color historical map image in public/content/maps/. */
   image: string;
+  /** Optional description for a diagram whose information is not conveyed by its title. */
+  imageAlt?: string;
   /** Intrinsic image width in pixels. */
   width: number;
   /** Intrinsic image height in pixels. */
