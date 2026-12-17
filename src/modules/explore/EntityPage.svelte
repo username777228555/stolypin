@@ -237,5 +237,5 @@
   /* A long lesson title («Урок: Великие реформы 1860–1870-х годов») ends with «…» instead of leaving the screen. */
   .actions :global(.btn) { max-width: 100%; min-width: 0; }
   .actions :global(.btn .label) { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-  .refs { margin: 0; padding-left: 18px; font-size: var(--text-sm); color: var(--ink-3); }
+  .refs { margin: 0; padding-left: 18px; font-size: var(--text-sm); color: var(--ink-3); overflow-wrap: anywhere; }
 </style>
