@@ -177,6 +177,20 @@ test('the East Prussia course diagram is accessible and independent of atlas bat
   assert.doesNotMatch(image, /<(?:script|foreignObject|iframe|image)[\s>]|\bon[a-z]+\s*=|href="(?!#)/i);
 });
 
+test('the Nystad course map distinguishes civic treaty roles without adding atlas routes', () => {
+  const map = findMapById('map-nystad-treaty-ports');
+  assert.ok(map);
+  assert.equal(map.image, '/content/maps/nystad-settlement.svg');
+  assert.ok(fs.existsSync(path.resolve(process.cwd(), 'public', map.image.slice(1))));
+  assert.match(map.imageAlt ?? '', /статье 4.*Статья 5.*Точная линия границы не показана/);
+  assert.deepEqual(map.routes, []);
+  assert.deepEqual(map.points.map((point) => point.kind), ['treaty', 'city', 'city', 'city']);
+  assert.ok(!HISTORICAL_MAPS.some((example) => example.id === map.id));
+  const svg = fs.readFileSync(path.resolve(process.cwd(), 'public', map.image.slice(1)), 'utf8');
+  assert.match(svg, /<title id="map-title">Балтийские города/);
+  assert.doesNotMatch(svg, /<(?:script|foreignObject|iframe|image)[\s>]|\bon[a-z]+\s*=|href="(?!#)/i);
+});
+
 test('filterMaps (period, scope, query), buildLocateQueue, buildBlindCampaignRound, and scoring work reliably', () => {
   const c18 = filterMaps(HISTORICAL_MAPS, { period: 'c18' });
   assert.ok(c18.length >= 10);
