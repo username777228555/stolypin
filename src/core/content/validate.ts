@@ -64,6 +64,32 @@ function zodIssues(error: z.ZodError, file: string, prefix = ''): Issue[] {
   }));
 }
 
+/** Small, static WebP source plates in authored pack questions, not a bypass for generic asset checks. */
+const QUIZ_WEBP_LIMIT = 128 * 1024;
+const QUIZ_WEBP_PREFIX = 'data:image/webp;base64,';
+function quizWebpIssue(image: string): string | undefined {
+  const format = 'встроенная иллюстрация теста должна быть обычным WebP в каноническом base64';
+  const limit = 'встроенная иллюстрация теста превышает 128 КиБ';
+  if (!image.startsWith(QUIZ_WEBP_PREFIX)) return format;
+  const encoded = image.slice(QUIZ_WEBP_PREFIX.length);
+  if (encoded.length > 4 * Math.ceil(QUIZ_WEBP_LIMIT / 3)) return limit;
+  if (!/^[A-Za-z0-9+/]+={0,2}$/.test(encoded) || encoded.length % 4 !== 0) return format;
+  const bytes = atob(encoded);
+  if (bytes.length > QUIZ_WEBP_LIMIT) return limit;
+  if (btoa(bytes) !== encoded || bytes.length < 21 || bytes.slice(0, 4) !== 'RIFF' || bytes.slice(8, 12) !== 'WEBP') return format;
+  const u32 = (offset: number) => (
+    bytes.charCodeAt(offset) | (bytes.charCodeAt(offset + 1) << 8) |
+    (bytes.charCodeAt(offset + 2) << 16) | (bytes.charCodeAt(offset + 3) << 24)
+  ) >>> 0;
+  const chunkSize = u32(16);
+  if (u32(4) !== bytes.length - 8 || 20 + chunkSize + (chunkSize % 2) !== bytes.length) return format;
+  const kind = bytes.slice(12, 16);
+  // Only the simple still-image container (one VP8 key frame or one VP8L chunk) is needed here.
+  const keyFrame = kind === 'VP8 ' && chunkSize >= 10 && (bytes.charCodeAt(20) & 1) === 0 && bytes.slice(23, 26) === '\x9d\x01\x2a';
+  const lossless = kind === 'VP8L' && chunkSize >= 6 && bytes.charCodeAt(20) === 0x2f;
+  return keyFrame || lossless ? undefined : format;
+}
+
 const norm = (s: string) => s.toLowerCase().replace(/ё/g, 'е');
 const ROMAN = /^[ivxlcdm]+$/i;
 
@@ -306,8 +332,11 @@ export function validateContent(periods: Period[], packs: PackInput[], opts: Val
           ref(`decks[${i}].cards[${j}].entity`, c.entity, ['event', 'person', 'culture', 'term']);
         });
       });
-      const checkQuestion = (at: string, q: Question) => {
-          checkAsset(file, `${at}.image`, q.image);
+      const checkQuestion = (at: string, q: Question, packQuiz = false) => {
+          if (packQuiz && assetExists && q.image?.startsWith('data:')) {
+            const issue = quizWebpIssue(q.image);
+            if (issue) add('error', file, `${at}.image`, issue);
+          } else checkAsset(file, `${at}.image`, q.image);
           if (q.figure) {
             ref(`${at}.figure`, q.figure, ['event', 'person', 'culture']);
             if (registry.has(q.figure) && !pictured.has(q.figure)) add('warning', file, `${at}.figure`, `у «${q.figure}» нет картинки или она выдаёт ответ (imageQuiz: false)`);
@@ -345,7 +374,7 @@ export function validateContent(periods: Period[], packs: PackInput[], opts: Val
       };
       d.quizzes?.forEach((quiz, i) => {
         period(`quizzes[${i}].period`, quiz.period);
-        quiz.questions.forEach((q, j) => checkQuestion(`quizzes[${i}].questions[${j}]`, q));
+        quiz.questions.forEach((q, j) => checkQuestion(`quizzes[${i}].questions[${j}]`, q, true));
       });
       d.lessons?.forEach((l, i) => {
         const at = `lessons[${i}]`;

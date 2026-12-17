@@ -473,7 +473,8 @@ const G: Record<string, Gen> = {
   },
   // ——— Синхронизация с всемирной историей: что происходило в мире в те же годы ———
   syncWorld({ rng, events }) {
-    const world = kb.events.filter((e) => e.scope === 'world');
+    // Keep approximate world dates available to read, but not as exact chronology anchors.
+    const world = kb.events.filter((e) => e.scope === 'world' && !e.circa);
     const pairs = events.filter((e) => e.scope !== 'world' && imp(e) >= 2)
       .map((r) => ({ r, near: world.filter((w) => Math.abs(w.year - r.year) <= 3) })).filter((x) => x.near.length);
     const hit = pick(pairs, rng);
@@ -489,7 +490,8 @@ const G: Record<string, Gen> = {
     };
   },
   syncReign({ rng, periods }) {
-    const world = kb.events.filter((e) => e.scope === 'world');
+    // Keep approximate world dates available to read, but not as exact chronology anchors.
+    const world = kb.events.filter((e) => e.scope === 'world' && !e.circa);
     const reigns = kb.rulers().filter((r) => r.kind === 'head' && r.to - r.from >= 3 && (!periods || r.person.periods.some((x) => periods.includes(x)))
       && world.some((w) => w.year > r.from && w.year < r.to));
     const r = pick(reigns, rng);
@@ -505,7 +507,8 @@ const G: Record<string, Gen> = {
     };
   },
   syncOrder({ rng, events }) {
-    const world = kb.events.filter((e) => e.scope === 'world');
+    // Keep approximate world dates available to read, but not as exact chronology anchors.
+    const world = kb.events.filter((e) => e.scope === 'world' && !e.circa);
     const home = pick(events.filter((e) => e.scope !== 'world' && imp(e) >= 2), rng);
     if (!home) return null;
     // Two events of Russia and two of the world within a few decades: the order is not obvious from the eras.

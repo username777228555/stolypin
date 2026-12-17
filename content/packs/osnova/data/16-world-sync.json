@@ -1,0 +1,2229 @@
+{
+  "events": [
+    {
+      "id": "e-world-baghdad-762",
+      "title": "Основание Багдада как столицы Аббасидов",
+      "year": 762,
+      "period": "ancient",
+      "scope": "world",
+      "tags": [
+        "politics"
+      ],
+      "importance": 2,
+      "summary": "В Ираке при халифе аль-Мансуре заложили новую столицу. Этот шаг показывает перенос центра управления на восток, а не совпадает с приходом Аббасидов к власти в 750 году.",
+      "refs": [
+        "https://www.metmuseum.org/essays/the-art-of-the-abbasid-period-750-1258"
+      ]
+    },
+    {
+      "id": "e-world-heian-794",
+      "title": "Перенос японской столицы в Хэйан",
+      "year": 794,
+      "period": "ancient",
+      "scope": "world",
+      "tags": [
+        "politics"
+      ],
+      "importance": 2,
+      "summary": "Двор обосновался в Хэйан-кё, будущем Киото. Дата обозначает перенос столицы и начало периода Хэйан, а не возникновение японского государства.",
+      "refs": [
+        "https://www.metmuseum.org/exhibitions/listings/2019/kyoto-capital-artistic-imagination/exhibition-guide"
+      ]
+    },
+    {
+      "id": "e-world-charlemagne-800",
+      "title": "Императорская коронация Карла Великого",
+      "year": 800,
+      "period": "ancient",
+      "scope": "world",
+      "tags": [
+        "politics"
+      ],
+      "importance": 2,
+      "summary": "Папа Лев III возложил корону на франкского короля в Риме. Речь об императорском титуле Карла, а не об образовании современной Франции или Германии.",
+      "refs": [
+        "https://doi.org/10.1093/ehr/cvr353"
+      ]
+    },
+    {
+      "id": "e-world-icons-843",
+      "title": "Восстановление почитания икон в Византии",
+      "year": 843,
+      "period": "ancient",
+      "scope": "world",
+      "tags": [
+        "culture"
+      ],
+      "importance": 2,
+      "summary": "При Феодоре и Михаиле III восстановили почитание икон. Рубеж 843 года завершает вторую фазу иконоборчества; он не означает, что церковных изображений прежде вовсе не существовало.",
+      "refs": [
+        "https://www.metmuseum.org/met-publications/the-glory-of-byzantium-art-and-culture-of-the-middle-byzantine-era-ad-843-1261",
+        "https://resources.metmuseum.org/resources/metpublications/pdf/Age_of_Transition_Byzantine_Culture_in_the_Islamic_World.pdf#page=100"
+      ]
+    },
+    {
+      "id": "e-world-verdun-843",
+      "title": "Верденский договор",
+      "year": 843,
+      "period": "ancient",
+      "scope": "world",
+      "tags": [
+        "foreign"
+      ],
+      "importance": 2,
+      "summary": "Каролингские правители Лотарь, Людовик и Карл договорились о разделе владений. Их политические доли не совпадают с современными государственными границами.",
+      "refs": [
+        "https://tile.loc.gov/storage-services/public/gdcmassbookdig/sourcebookofmedi01oggf/sourcebookofmedi01oggf.pdf#page=158"
+      ]
+    },
+    {
+      "id": "e-world-fatimid-909",
+      "title": "Начало правления Фатимидов в Магрибе",
+      "year": 909,
+      "period": "ancient",
+      "scope": "world",
+      "tags": [
+        "dynasty"
+      ],
+      "importance": 2,
+      "summary": "Фатимиды установили власть в Северной Африке. Первоначальный центр их государства находился не в Каире: переход к египетской столице относится к более поздним десятилетиям.",
+      "refs": [
+        "https://www.metmuseum.org/toah/ht/06/afw.html",
+        "https://www.metmuseum.org/essays/the-art-of-the-fatimid-period-909-1171"
+      ]
+    },
+    {
+      "id": "e-world-goryeo-918",
+      "title": "Основание династии Корё",
+      "year": 918,
+      "period": "ancient",
+      "scope": "world",
+      "tags": [
+        "dynasty"
+      ],
+      "importance": 2,
+      "summary": "Ван Гон стал правителем новой корейской династии и утвердил столицу в Сондо. Основание Корё и дальнейшее объединение полуострова не были одним событием.",
+      "refs": [
+        "https://resources.metmuseum.org/resources/metpublications/pdf/The_Arts_of_Korea_A_Resource_for_Educators.pdf#page=30",
+        "https://resources.metmuseum.org/resources/metpublications/pdf/Silla_Koreas_Golden_Kingdom.pdf#page=48"
+      ]
+    },
+    {
+      "id": "e-world-song-960",
+      "title": "Начало династии Сун в Китае",
+      "year": 960,
+      "period": "ancient",
+      "scope": "world",
+      "tags": [
+        "politics"
+      ],
+      "importance": 2,
+      "summary": "В 960 году началось правление Сун. Дальнейшее объединение владений заняло время; позднее рубеж 1127 года отделяет Северную Сун от Южной.",
+      "refs": [
+        "https://afe.easia.columbia.edu/tps/1000ce_cn.htm",
+        "https://resources.metmuseum.org/resources/metpublications/pdf/The_Arts_of_Korea_A_Resource_for_Educators.pdf#page=21"
+      ]
+    },
+    {
+      "id": "e-world-otto-962",
+      "title": "Императорская коронация Оттона I",
+      "year": 962,
+      "period": "ancient",
+      "scope": "world",
+      "tags": [
+        "politics"
+      ],
+      "importance": 2,
+      "summary": "Папа Иоанн XII короновал Оттона в Риме. Год обычно используют как начало империи Оттонов, но название «Священная Римская империя» закреплялось позже.",
+      "refs": [
+        "https://www.deutschlandmuseum.de/en/history/calendar/962-02-02-the-establishment-of-the-holy-roman-empire/"
+      ]
+    },
+    {
+      "id": "e-world-great-lavra-963",
+      "title": "Основание Великой лавры на Афоне",
+      "year": 963,
+      "period": "ancient",
+      "scope": "world",
+      "tags": [
+        "church"
+      ],
+      "importance": 2,
+      "summary": "Афанасий Афонский основал Великую лавру. Это важная веха развития монашеских общин Афона, а не точная дата появления первых христианских поселений на полуострове.",
+      "refs": [
+        "https://whc.unesco.org/document/153517#page=1",
+        "https://whc.unesco.org/en/list/454"
+      ]
+    },
+    {
+      "id": "e-world-norman-william-1066",
+      "title": "Коронация Вильгельма I в Англии",
+      "year": 1066,
+      "period": "ancient",
+      "scope": "world",
+      "tags": [
+        "politics"
+      ],
+      "importance": 2,
+      "summary": "Нормандский герцог стал английским королём. Начало нового правления не означает, что сразу же изменились все учреждения и землевладельцы.",
+      "refs": [
+        "https://www.westminster-abbey.org/abbey-commemorations/royals/william-i-the-conqueror",
+        "https://www.nationalarchives.gov.uk/education/resources/domesday-book/"
+      ]
+    },
+    {
+      "id": "e-world-domesday-1086",
+      "title": "Составление Книги Страшного суда",
+      "year": 1086,
+      "period": "ancient",
+      "scope": "world",
+      "tags": [
+        "economy"
+      ],
+      "importance": 2,
+      "summary": "По распоряжению Вильгельма I собрали сведения о землевладении, людях и хозяйстве для управления доходами. Это учёт ресурсов и владений, а не современная всеобщая перепись населения.",
+      "refs": [
+        "https://cdn.nationalarchives.gov.uk/documents/education/domesday.pdf#page=2"
+      ]
+    },
+    {
+      "id": "e-world-worms-1122",
+      "title": "Вормсский конкордат",
+      "year": 1122,
+      "period": "ancient",
+      "scope": "world",
+      "tags": [
+        "church"
+      ],
+      "importance": 2,
+      "summary": "Император Генрих V и папа Каликст II согласовали компромисс о назначении епископов: различили церковные знаки сана и передачу светских прав. Не все региональные процедуры стали одинаковыми.",
+      "refs": [
+        "https://sourcebooks.web.fordham.edu/source/worms1.asp"
+      ]
+    },
+    {
+      "id": "e-world-magna-carta-1215",
+      "title": "Великая хартия вольностей",
+      "year": 1215,
+      "period": "udel",
+      "scope": "world",
+      "tags": [
+        "law"
+      ],
+      "importance": 2,
+      "summary": "Английский король Иоанн согласился с ограничениями королевской власти. Текст 1215 года не тождествен поздним переизданиям и не предоставлял одинаковых прав всем жителям.",
+      "refs": [
+        "https://www.nationalarchives.gov.uk/education/teaching-resources/magna-carta-1214-1225/"
+      ]
+    },
+    {
+      "id": "e-world-golden-bull-1356",
+      "title": "Золотая булла Карла IV",
+      "year": 1356,
+      "period": "udel",
+      "scope": "world",
+      "tags": [
+        "law"
+      ],
+      "importance": 2,
+      "summary": "Грамота закрепила, кто и как избирает римско-германского короля. Она регулировала выбор на престол, а не устанавливала выборы правителей населением империи.",
+      "refs": [
+        "https://www.unesco.at/en/communication/documentary-heritage/memory-of-the-world-in-austria/the-golden-bull",
+        "https://media.unesco.org/sites/default/files/webform/mow001/austria_germany_golden_bull_en.pdf#page=1"
+      ]
+    },
+    {
+      "id": "e-world-ming-1368",
+      "title": "Начало династии Мин",
+      "year": 1368,
+      "period": "udel",
+      "scope": "world",
+      "tags": [
+        "dynasty"
+      ],
+      "importance": 2,
+      "summary": "В 1368 году Мин сменила Юань. При новой династии художественные практики менялись, но ремесло и придворное искусство наследовали часть приёмов предшествующего времени.",
+      "refs": [
+        "https://www.metmuseum.org/essays/ming-dynasty-1368-1644"
+      ]
+    },
+    {
+      "id": "e-world-joseon-1392",
+      "title": "Основание династии Чосон",
+      "year": 1392,
+      "period": "udel",
+      "scope": "world",
+      "tags": [
+        "dynasty"
+      ],
+      "importance": 2,
+      "summary": "Ли Сонге стал правителем нового государства, сменившего Корё. Дату смены династии не следует автоматически переносить на все преобразования столицы и управления.",
+      "refs": [
+        "https://resources.metmuseum.org/resources/metpublications/pdf/Art_of_the_Korean_Renaissance_1400_1600.pdf#page=78",
+        "https://www.metmuseum.org/toah/ht/07/eak.html"
+      ]
+    },
+    {
+      "id": "e-world-hangeul-1446",
+      "title": "Обнародование корейского алфавита",
+      "year": 1446,
+      "period": "udel",
+      "scope": "world",
+      "tags": [
+        "culture"
+      ],
+      "importance": 2,
+      "summary": "В правление Седжона обнародовали «Хунмин чоным», объяснение новой письменности. 1446 год — дата обнародования, а не свидетельство, что письмо сразу стало единственной системой в Корее.",
+      "refs": [
+        "https://afe.easia.columbia.edu/main_pop/ps/ps_korea-alphabet.htm",
+        "https://www.metmuseum.org/toah/ht/08/eak.html"
+      ]
+    },
+    {
+      "id": "e-world-gutenberg-circa-1455",
+      "title": "Печатная Библия Гутенберга",
+      "year": 1455,
+      "period": "udel",
+      "scope": "world",
+      "tags": [
+        "culture"
+      ],
+      "importance": 2,
+      "summary": "В Майнце в середине 1450-х годов напечатали большую латинскую Библию наборным шрифтом. Точную дату окончания тиража нельзя принять за прочитанную выходную дату самой книги.",
+      "refs": [
+        "https://www.loc.gov/item/52002339/",
+        "https://guides.loc.gov/gutenberg"
+      ],
+      "circa": true
+    },
+    {
+      "id": "e-world-columbus-1492",
+      "title": "Первое плавание Колумба к Карибским островам",
+      "year": 1492,
+      "period": "muscovy",
+      "scope": "world",
+      "tags": [
+        "foreign"
+      ],
+      "importance": 2,
+      "summary": "Экспедиция достигла островов Карибского моря и вступила в контакт с местными таино. Год обозначает рейс из Европы и встречу, а не начало заселения Америки людьми.",
+      "refs": [
+        "https://www.loc.gov/exhibits/exploring-the-early-americas/columbus-and-the-taino.html"
+      ]
+    },
+    {
+      "id": "e-world-tordesillas-1494",
+      "title": "Тордесильясский договор",
+      "year": 1494,
+      "period": "muscovy",
+      "scope": "world",
+      "tags": [
+        "foreign"
+      ],
+      "importance": 2,
+      "summary": "Испанская и португальская короны согласовали линию раздела притязаний по другую сторону Атлантики. Соглашение двух европейских монархий само по себе не выражало согласие местных народов.",
+      "refs": [
+        "https://www.unesco.org/en/memory-world/treaty-tordesillas"
+      ]
+    },
+    {
+      "id": "e-world-luther-theses-1517",
+      "title": "Публикация 95 тезисов Лютера",
+      "year": 1517,
+      "period": "muscovy",
+      "scope": "world",
+      "tags": [
+        "church"
+      ],
+      "importance": 2,
+      "summary": "Тезисы о практике индульгенций стали заметной вехой Реформации. Датируем сам публичный спор и известные печатные тексты, не выдавая легенду о дверях за доказанную сцену.",
+      "refs": [
+        "https://www.dhm.de/sammlung/bibliothek/virtrinenausstellung-archiv/sola-scriptura/",
+        "https://www.dhm.de/archiv/sammlungen/bibliothek/rara.html"
+      ]
+    },
+    {
+      "id": "e-world-supremacy-1534",
+      "title": "Акт о супрематии в Англии",
+      "year": 1534,
+      "period": "muscovy",
+      "scope": "world",
+      "tags": [
+        "church"
+      ],
+      "importance": 2,
+      "summary": "Парламент признал Генриха VIII верховным главой английской церкви. Это меняло отношения церковной власти с Римом и не означало мгновенного единообразия веры всех подданных.",
+      "refs": [
+        "https://www.parliament.uk/about/living-heritage/transformingsociety/private-lives/religion/collections/common-prayer/act-of-supremacy/"
+      ]
+    },
+    {
+      "id": "e-world-copernicus-1543",
+      "title": "Публикация труда Коперника «Об обращениях»",
+      "year": 1543,
+      "period": "muscovy",
+      "scope": "world",
+      "tags": [
+        "science"
+      ],
+      "importance": 2,
+      "summary": "Издание «Об обращениях небесных сфер» представило математическую модель, в которой Земля обращается вокруг Солнца. 1543 год относится к печати трактата, не к мгновенному принятию его идей.",
+      "refs": [
+        "https://www.loc.gov/exhibits/exploring-the-early-americas/interactives/heavens-and-earth/heavens/artifact10-heaven.html",
+        "https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/20/71/53/16/2020715316/2020715316.pdf#page=42"
+      ]
+    },
+    {
+      "id": "e-world-nantes-1598",
+      "title": "Нантский эдикт Генриха IV",
+      "year": 1598,
+      "period": "muscovy",
+      "scope": "world",
+      "tags": [
+        "law"
+      ],
+      "importance": 2,
+      "summary": "Эдикт устанавливал условия существования реформатских общин внутри французского королевства. Издание относится к 1598 году; запись регистрации в Парижском парламенте датирована следующим годом.",
+      "refs": [
+        "https://catalogue.bnf.fr/ark:/12148/cb16559188k",
+        "https://ccfr.bnf.fr/portailccfr/ark:/16871/004SEN013227"
+      ]
+    },
+    {
+      "id": "e-world-voc-1602",
+      "title": "Учреждение Нидерландской Ост-Индской компании",
+      "year": 1602,
+      "period": "c17",
+      "scope": "world",
+      "tags": [
+        "economy"
+      ],
+      "importance": 2,
+      "summary": "Торговые объединения нескольких городов составили единую компанию с уставом и отдельными палатами. Ранее существовали компании-предшественницы, поэтому 1602 год не обозначает начало всей торговли с Азией.",
+      "refs": [
+        "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/beschrijving/context",
+        "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02"
+      ]
+    },
+    {
+      "id": "e-world-edo-1603",
+      "title": "Начало сёгуната Токугава",
+      "year": 1603,
+      "period": "c17",
+      "scope": "world",
+      "tags": [
+        "politics"
+      ],
+      "importance": 2,
+      "summary": "Токугава Иэясу установил власть сёгуната с центром в Эдо. Императорский двор в Киото сохранялся, и Эдо не стал его новым местопребыванием.",
+      "refs": [
+        "https://www.metmuseum.org/exhibitions/listings/2019/kyoto-capital-artistic-imagination/exhibition-guide",
+        "https://www.metmuseum.org/toah/ht/09/eaj.html"
+      ]
+    },
+    {
+      "id": "e-world-galileo-1610",
+      "title": "Издание «Звёздного вестника» Галилея",
+      "year": 1610,
+      "period": "c17",
+      "scope": "world",
+      "tags": [
+        "science"
+      ],
+      "importance": 2,
+      "summary": "Галилей опубликовал результаты наблюдений, в том числе сообщения о четырёх телах около Юпитера. Это публикация наблюдений, а не утверждение, что телескоп впервые появился в 1610 году.",
+      "refs": [
+        "https://library.si.edu/digital-library/book/sidereusnuncius00gali",
+        "https://www.loc.gov/item/library-publications/the-starry-messenger-venice-1610/"
+      ]
+    },
+    {
+      "id": "e-world-petition-1628",
+      "title": "Петиция о праве в Англии",
+      "year": 1628,
+      "period": "c17",
+      "scope": "world",
+      "tags": [
+        "law"
+      ],
+      "importance": 2,
+      "summary": "Парламент добивался, чтобы монарх не собирал налоги без его согласия и не прибегал к произвольному заключению. Принятие нормы не доказывает её немедленное исполнение.",
+      "refs": [
+        "https://www.parliament.uk/about/living-heritage/evolutionofparliament/parliamentaryauthority/civilwar/collections/petition-of-right/"
+      ]
+    },
+    {
+      "id": "e-world-westphalia-1648",
+      "title": "Вестфальский мир",
+      "year": 1648,
+      "period": "c17",
+      "scope": "world",
+      "tags": [
+        "foreign"
+      ],
+      "importance": 2,
+      "summary": "Договоры в Мюнстере и Оснабрюке урегулировали ряд политических и конфессиональных вопросов в Священной Римской империи. Их тексты не устанавливают современную систему международных отношений одной статьёй.",
+      "refs": [
+        "https://avalon.law.yale.edu/17th_century/westphal.asp"
+      ]
+    },
+    {
+      "id": "e-world-newton-1687",
+      "title": "Первое издание «Начал» Ньютона",
+      "year": 1687,
+      "period": "c17",
+      "scope": "world",
+      "tags": [
+        "science"
+      ],
+      "importance": 2,
+      "summary": "Ньютон опубликовал «Математические начала натуральной философии». Издание связывает математическое описание движения и объяснение тяготения; год книги не датирует все предшествовавшие открытия.",
+      "refs": [
+        "https://www.loc.gov/collections/finding-our-place-in-the-cosmos-with-carl-sagan/articles-and-essays/modeling-the-cosmos/galileo-and-the-telescope/"
+      ]
+    },
+    {
+      "id": "e-world-bill-rights-1689",
+      "title": "Английский Билль о правах",
+      "year": 1689,
+      "period": "c17",
+      "scope": "world",
+      "tags": [
+        "law"
+      ],
+      "importance": 2,
+      "summary": "Парламентская Декларация прав стала законом в 1689 году. Билль закреплял ограничения короны и роль парламента; его не следует читать как современную всеобщую декларацию прав.",
+      "refs": [
+        "https://www.parliament.uk/about/living-heritage/evolutionofparliament/parliamentaryauthority/revolution/overview/billofrights/",
+        "https://www.nationalarchives.gov.uk/explore-the-collection/stories/declaration-of-rights/"
+      ]
+    },
+    {
+      "id": "e-world-acts-of-union-1707",
+      "title": "Уния Англии и Шотландии",
+      "year": 1707,
+      "period": "c18",
+      "scope": "world",
+      "tags": [
+        "politics"
+      ],
+      "importance": 2,
+      "summary": "Акты двух парламентов объединили Англию и Шотландию в королевство Великобритания с общим парламентом. Уния не отменила отдельную шотландскую правовую систему; Ирландия в это объединение не входила.",
+      "refs": [
+        "https://www.legislation.gov.uk/aep/Ann/6/11/contents",
+        "https://www.parliament.uk/about/living-heritage/evolutionofparliament/legislativescrutiny/act-of-union-1707/overview/the-articles-constitution-and-trade/"
+      ]
+    },
+    {
+      "id": "e-world-treaties-of-utrecht-1713",
+      "title": "Утрехтский мир",
+      "year": 1713,
+      "period": "c18",
+      "scope": "world",
+      "tags": [
+        "foreign"
+      ],
+      "importance": 2,
+      "summary": "Утрехтские договоры закрепили один из основных итогов спора об испанском наследстве: французская и испанская короны должны были остаться раздельными. В договоре Франции и Великобритании это обосновывалось равновесием европейских государств.",
+      "refs": [
+        "https://mjp.univ-perp.fr/traites/1713utrecht.htm"
+      ]
+    },
+    {
+      "id": "e-world-montesquieu-spirit-of-laws-1748",
+      "title": "Монтескьё издаёт «О духе законов»",
+      "year": 1748,
+      "period": "c18",
+      "scope": "world",
+      "tags": [
+        "culture"
+      ],
+      "importance": 2,
+      "summary": "На примере английского государственного устройства Монтескьё объяснил, почему свободе угрожает сосредоточение законодательной, исполнительной и судебной власти в одних руках. Это рассуждение о сдерживании власти, а не утверждение, что всякое государство уже устроено так.",
+      "refs": [
+        "https://mjp.univ-perp.fr/textes/montesquieu.htm",
+        "https://dictionnaire-montesquieu.ens-lyon.fr/fr/article/1376478016/fr"
+      ]
+    },
+    {
+      "id": "e-world-encyclopedie-first-volume-1751",
+      "title": "Первый том французской «Энциклопедии»",
+      "year": 1751,
+      "period": "c18",
+      "scope": "world",
+      "tags": [
+        "culture"
+      ],
+      "importance": 2,
+      "summary": "Появился первый том издания под руководством Дидро и д’Аламбера. Авторы представили науки, искусства и ремёсла как связанные области знания. Замысел стал виден сразу, но весь многотомный труд вышел не в один год.",
+      "refs": [
+        "https://enccre.academie-sciences.fr/presse/Dossier_de_presse_ENCCRE_19_octobre_2017.pdf#page=20",
+        "https://classes.bnf.fr/dossitsm/fabrency.htm"
+      ]
+    },
+    {
+      "id": "e-world-bengal-diwani-1765",
+      "title": "Дивани Ост-Индской компании в Бенгалии",
+      "year": 1765,
+      "period": "c18",
+      "scope": "world",
+      "tags": [
+        "economy"
+      ],
+      "importance": 2,
+      "summary": "Могольский император пожаловал Ост-Индской компании право ведать доходами Бенгалии, Бихара и Ориссы. Для торговой компании это означало переход к важной функции управления, но не власть над всей Индией.",
+      "refs": [
+        "https://nationalarchives.nic.in/sites/default/files/2026-01/34.%20Our%20Heritage.pdf#page=5",
+        "https://famineanddearth.exeter.ac.uk/displayhtml.html?id=fp_00211_en_considerationsonindiaaffairs",
+        "https://ncert.nic.in/textbook/pdf/hess203.pdf#page=1"
+      ]
+    },
+    {
+      "id": "e-world-watt-patent-1769",
+      "title": "Патент Джеймса Уатта",
+      "year": 1769,
+      "period": "c18",
+      "scope": "world",
+      "tags": [
+        "science"
+      ],
+      "importance": 2,
+      "summary": "Уатт запатентовал усовершенствование паровой машины, позволившее уменьшить расход топлива. Это шаг к более экономичному применению уже существовавшей техники, а не изобретение первой паровой машины.",
+      "refs": [
+        "https://collection.powerhouse.com.au/object/119115",
+        "https://blog.sciencemuseum.org.uk/james-watt-and-the-separate-condenser/"
+      ]
+    },
+    {
+      "id": "e-world-us-declaration-1776",
+      "title": "Декларация независимости США",
+      "year": 1776,
+      "period": "c18",
+      "scope": "world",
+      "tags": [
+        "politics"
+      ],
+      "importance": 2,
+      "summary": "Континентальный конгресс объявил, что тринадцать британских колоний считают себя независимыми штатами. Декларация обосновывала разрыв правами людей и согласием управляемых; из текста не следует, что эти принципы сразу распространились на всех жителей.",
+      "refs": [
+        "https://www.archives.gov/founding-docs/declaration-transcript"
+      ]
+    },
+    {
+      "id": "e-world-us-constitution-signed-1787",
+      "title": "Подписание Конституции США",
+      "year": 1787,
+      "period": "c18",
+      "scope": "world",
+      "tags": [
+        "law"
+      ],
+      "importance": 2,
+      "summary": "Делегаты конвента подписали текст, распределивший федеральные полномочия между Конгрессом, президентом и судами. Подписание не равнялось вступлению в силу: сама Конституция отдельно устанавливала порядок ратификации.",
+      "refs": [
+        "https://www.archives.gov/founding-docs/constitution-transcript"
+      ]
+    },
+    {
+      "id": "e-world-french-declaration-of-rights-1789",
+      "title": "Декларация прав человека и гражданина",
+      "year": 1789,
+      "period": "c18",
+      "scope": "world",
+      "tags": [
+        "law"
+      ],
+      "importance": 2,
+      "summary": "Французское Национальное собрание провозгласило свободу и равенство в правах, а источником суверенитета назвало нацию. Декларация формулировала принципы нового порядка, но сама по себе не доказывает, что участие в политике стало всеобщим.",
+      "refs": [
+        "https://www.legifrance.gouv.fr/contenu/menu/droit-national-en-vigueur/constitution/declaration-des-droits-de-l-homme-et-du-citoyen-de-1789"
+      ]
+    },
+    {
+      "id": "e-world-qianlong-macartney-1793",
+      "title": "Ответ Цяньлуна посольству Макартни",
+      "year": 1793,
+      "period": "c18",
+      "scope": "world",
+      "tags": [
+        "foreign"
+      ],
+      "importance": 2,
+      "summary": "Император Цяньлун принял британское посольство, но не согласился на постоянного британского представителя при дворе и на расширение списка портов для британской торговли. Отказ изменить действовавшие правила не означал прекращения уже существовавшей торговли через Кантон.",
+      "refs": [
+        "https://afe.easia.columbia.edu/main_pop/ps/ps_china-qianlong-edicts.htm",
+        "https://api.pageplace.de/preview/DT0400.9780822396284_A35628525/preview-9780822396284_A35628525.pdf#page=18"
+      ]
+    },
+    {
+      "id": "e-world-french-civil-code-1804",
+      "title": "Французский гражданский кодекс",
+      "year": 1804,
+      "period": "c19",
+      "scope": "world",
+      "tags": [
+        "law"
+      ],
+      "importance": 2,
+      "summary": "Французские гражданские законы о лицах, имуществе и приобретении собственности свели в единый кодекс. То, что с 1804 года правила гражданского права получили общую форму, не означало, что одним актом были охвачены все отрасли права.",
+      "refs": [
+        "https://www.assemblee-nationale.fr/evenements/code-civil-1804-1.asp",
+        "https://www.assemblee-nationale.fr/dyn/histoire-et-patrimoine/consulat-et-premier-empire/la-codification-juridique"
+      ]
+    },
+    {
+      "id": "e-world-tucuman-independence-1816",
+      "title": "Декларация независимости в Тукумане",
+      "year": 1816,
+      "period": "c19",
+      "scope": "world",
+      "tags": [
+        "politics"
+      ],
+      "importance": 2,
+      "summary": "Конгресс в Тукумане провозгласил независимость Объединённых провинций Южной Америки от испанской короны. Это один из актов разрыва колониальной зависимости, а не одновременное освобождение всей Латинской Америки или установление современных границ Аргентины.",
+      "refs": [
+        "https://www.argentina.gob.ar/node/512839"
+      ]
+    },
+    {
+      "id": "e-world-monroe-message-1823",
+      "title": "Послание Монро Конгрессу США",
+      "year": 1823,
+      "period": "c19",
+      "scope": "world",
+      "tags": [
+        "foreign"
+      ],
+      "importance": 2,
+      "summary": "Президент Джеймс Монро заявил, что американские континенты не должны становиться объектом новой европейской колонизации, и выступил против европейского вмешательства в дела уже независимых американских государств. Это позиция США, изложенная в президентском послании, а не многосторонний договор.",
+      "refs": [
+        "https://www.archives.gov/milestone-documents/monroe-doctrine"
+      ]
+    },
+    {
+      "id": "e-world-british-reform-act-1832",
+      "title": "Реформа выборов в Палату общин",
+      "year": 1832,
+      "period": "c19",
+      "scope": "world",
+      "tags": [
+        "reform"
+      ],
+      "importance": 2,
+      "summary": "Акт 1832 года перераспределил места в Палате общин: некоторые малые округа потеряли представительство, а растущие города получили его. В Англии и Уэльсе круг избирателей расширился, но текст давал право голоса мужчинам, отвечавшим имущественным и другим условиям.",
+      "refs": [
+        "https://www.legislation.gov.uk/ukpga/Will4/2-3/45/contents/enacted",
+        "https://www.parliament.uk/about/living-heritage/evolutionofparliament/houseofcommons/reformacts/overview/reformact1832/"
+      ]
+    },
+    {
+      "id": "e-world-gulhane-edict-1839",
+      "title": "Гюльханейский указ",
+      "year": 1839,
+      "period": "c19",
+      "scope": "world",
+      "tags": [
+        "reform"
+      ],
+      "importance": 2,
+      "summary": "В Османской империи указ объявил программу реформ: защиту жизни, чести и собственности подданных, упорядочение налогов и судебных процедур. Документ обозначил начало Танзимата, но программа не равнялась немедленному исполнению обещаний.",
+      "refs": [
+        "https://cdn.tbmm.gov.tr/TbmmWeb/Yayinlar/Dosya/5fc58ce1-d121-4b82-af3b-d20ef6e98c86.pdf#page=73",
+        "https://cas.bg/wp-content/uploads/2020/04/ID-Reader-vol1-Late-Enlighten.pdf#page=336"
+      ]
+    },
+    {
+      "id": "e-world-darwin-origin-1859",
+      "title": "Выходит «Происхождение видов» Дарвина",
+      "year": 1859,
+      "period": "c19",
+      "scope": "world",
+      "tags": [
+        "science"
+      ],
+      "importance": 2,
+      "summary": "В первом издании книги Чарльз Дарвин объяснял изменение видов на протяжении поколений естественным отбором. Книга предлагала механизм исторического изменения живого мира и поставила вопрос о происхождении разнообразия на иную научную основу.",
+      "refs": [
+        "https://darwin-online.org.uk/converted/published/1859_Origin_F373/1859_Origin_F373.html"
+      ]
+    },
+    {
+      "id": "e-world-kingdom-of-italy-1861",
+      "title": "Провозглашение Королевства Италия",
+      "year": 1861,
+      "period": "c19",
+      "scope": "world",
+      "tags": [
+        "politics"
+      ],
+      "importance": 2,
+      "summary": "Закон № 4671 закрепил за Виктором Эммануилом II и его преемниками титул короля Италии. Это юридическая веха объединения, а не его завершение: Венеция и Рим не входили в состав нового королевства в 1861 году.",
+      "refs": [
+        "https://www.camera.it/application/xmanager/projects/camera/file/150/libretto_della_giornata.pdf#page=64",
+        "https://archiviodistatotorino.cultura.gov.it/iorestoacasa-nascita-regno-italia/",
+        "https://biblioteca.camera.it/application/xmanager/projects/biblioteca/file/Il_primo_Parlamento_estratto.pdf#page=29"
+      ]
+    },
+    {
+      "id": "e-world-us-thirteenth-amendment-1865",
+      "title": "Тринадцатая поправка к Конституции США",
+      "year": 1865,
+      "period": "c19",
+      "scope": "world",
+      "tags": [
+        "society"
+      ],
+      "importance": 2,
+      "summary": "Ратифицированная поправка запретила рабство и подневольный труд, кроме наказания за преступление по приговору. Она изменила правовой статус людей на всей территории под юрисдикцией США, но не решала вопроса об их доступе к земле.",
+      "refs": [
+        "https://www.archives.gov/milestone-documents/13th-amendment"
+      ]
+    },
+    {
+      "id": "e-world-meiji-charter-oath-1868",
+      "title": "Клятва пяти статей в Японии",
+      "year": 1868,
+      "period": "c19",
+      "scope": "world",
+      "tags": [
+        "reform"
+      ],
+      "importance": 2,
+      "summary": "Клятва эпохи Мэйдзи обещала совещательные собрания и обсуждение государственных вопросов, а также обращение к знаниям из других стран. Это программа перемен, а не конституция с уже установленными выборами в парламент.",
+      "refs": [
+        "https://www.jacar.archives.go.jp/das/meta-en/A14110269100",
+        "https://worldjpn.net/documents/texts/pw/18680314.O1E.html"
+      ]
+    },
+    {
+      "id": "e-world-german-constitution-1871",
+      "title": "Конституция Германской империи",
+      "year": 1871,
+      "period": "c19",
+      "scope": "world",
+      "tags": [
+        "law"
+      ],
+      "importance": 2,
+      "summary": "Конституция определила, как новое государство сочетает общегерманские учреждения с участием земель. В имперском законодательстве участвовали Бундесрат, представлявший правительства земель, и Рейхстаг; устройство нельзя свести к одному выборному парламенту.",
+      "refs": [
+        "https://germanhistorydocs.org/de/reichsgruendung-bismarcks-deutschland-1866-1890/ghdi%3Adocument-1826"
+      ]
+    },
+    {
+      "id": "e-world-german-sickness-insurance-1883",
+      "title": "Закон о страховании рабочих на случай болезни",
+      "year": 1883,
+      "period": "c19",
+      "scope": "world",
+      "tags": [
+        "society"
+      ],
+      "importance": 2,
+      "summary": "Германский закон ввёл обязательное страхование на случай болезни для названных в нём категорий работников. Страховые кассы и взносы превратили помощь при болезни в предусмотренное законом право для охваченных работников, не для всего населения сразу.",
+      "refs": [
+        "https://digital.zbmed.de/zbmedgoltz/content/titleinfo/8562596",
+        "https://www.bundesgesundheitsministerium.de/themen/krankenversicherung/grundprinzipien/geschichte/"
+      ]
+    },
+    {
+      "id": "e-world-berlin-general-act-1885",
+      "title": "Генеральный акт Берлинской конференции",
+      "year": 1885,
+      "period": "c19",
+      "scope": "world",
+      "tags": [
+        "foreign"
+      ],
+      "importance": 2,
+      "summary": "Участники установили правила торговли в бассейне Конго и уведомления о новых притязаниях держав на африканском побережье. Акт задал правила колониального соперничества для подписантов, но не содержал карты окончательного раздела всей Африки.",
+      "refs": [
+        "https://worldjpn.net/documents/texts/docs/18850226.T1EX.html",
+        "https://doi.org/10.1093/lril/lrv002"
+      ]
+    },
+    {
+      "id": "e-world-entente-uk-france-1904",
+      "title": "Англо-французское соглашение (Антанта)",
+      "year": 1904,
+      "period": "revolution",
+      "scope": "world",
+      "tags": [
+        "foreign"
+      ],
+      "importance": 2,
+      "summary": "Великобритания и Франция урегулировали ряд колониальных разногласий. В декларации об Египте и Марокко Франция обязалась не мешать британским действиям в Египте, а Великобритания не препятствовать французским действиям в Марокко при сохранении оговорённых прав.",
+      "refs": [
+        "https://avalon.law.yale.edu/20th_century/entecord.asp"
+      ]
+    },
+    {
+      "id": "e-world-china-provisional-constitution-1912",
+      "title": "Временная конституция Китайской Республики",
+      "year": 1912,
+      "period": "revolution",
+      "scope": "world",
+      "tags": [
+        "law"
+      ],
+      "importance": 2,
+      "summary": "После падения империи временная конституция назвала народ носителем суверенитета и определила полномочия временного президента, собрания, кабинета и судов. Источник показывает проект республиканского порядка, но не то, насколько он фактически утвердился.",
+      "refs": [
+        "https://history.state.gov/historicaldocuments/frus1914/d52"
+      ]
+    },
+    {
+      "id": "e-world-hague-womens-congress-1915",
+      "title": "Международный женский конгресс в Гааге",
+      "year": 1915,
+      "period": "revolution",
+      "scope": "world",
+      "tags": [
+        "society"
+      ],
+      "importance": 2,
+      "summary": "Участницы международного женского конгресса предложили нейтральным государствам организовать постоянное посредничество для прекращения войны. Резолюции показывают, как гражданские объединения пытались влиять на дипломатию, но не были соглашением правительств.",
+      "refs": [
+        "https://digital.janeaddams.ramapo.edu/items/show/16601",
+        "https://www.wilpf.org/wp-content/uploads/2019/05/WILPF-Congress-Report_Extract-for-website.pdf#page=6"
+      ]
+    },
+    {
+      "id": "e-world-mexican-constitution-1917",
+      "title": "Конституция Мексики",
+      "year": 1917,
+      "period": "revolution",
+      "scope": "world",
+      "tags": [
+        "law"
+      ],
+      "importance": 2,
+      "summary": "Конституция закрепила право нации определять режим собственности на землю и природные ресурсы, а также основные правила труда. Из текста видно, что устройство государства связывали с земельным и рабочим вопросами. Принятие нормы не равнялось немедленной земельной реформе.",
+      "refs": [
+        "https://www.inehrm.gob.mx/es/Constitucion1917/Congreso_Constituyente_y_Constitucion_de_1917",
+        "https://www.inehrm.gob.mx/work/models/Constitucion1917/Resource/1629/genesis.pdf"
+      ]
+    },
+    {
+      "id": "e-world-uk-representation-of-people-act-1918",
+      "title": "Избирательная реформа Великобритании",
+      "year": 1918,
+      "period": "revolution",
+      "scope": "world",
+      "tags": [
+        "reform"
+      ],
+      "importance": 2,
+      "summary": "Реформа значительно расширила мужское избирательное право и допустила к парламентским выборам часть женщин. Для женщин сохранялся возрастной порог 30 лет, а для голосования в обычном округе — имущественные условия. Равные условия установили только в 1928 году.",
+      "refs": [
+        "https://www.legislation.gov.uk/ukpga/1918/64/pdfs/ukpga_19180064_en.pdf#page=3",
+        "https://www.parliament.uk/about/living-heritage/transformingsociety/electionsvoting/womenvote/parliamentary-collections/collections-the-vote-and-after/representation-of-the-people-act-1918/",
+        "https://www.legislation.gov.uk/ukpga/1928/12/contents/enacted"
+      ]
+    },
+    {
+      "id": "e-world-international-labour-organization-1919",
+      "title": "Учреждение Международной организации труда",
+      "year": 1919,
+      "period": "revolution",
+      "scope": "world",
+      "tags": [
+        "society"
+      ],
+      "importance": 2,
+      "summary": "В рамках послевоенного урегулирования появилась организация, в которой международные нормы труда обсуждали правительства, представители работодателей и работников. Такое представительство отличало её от обычной конференции дипломатов.",
+      "refs": [
+        "https://www.ilo.org/static/english/lib/century/index.htm",
+        "https://www.ilo.org/publications/ilo-constitution"
+      ]
+    },
+    {
+      "id": "e-world-league-of-nations-first-assembly-1920",
+      "title": "Первое заседание Ассамблеи Лиги Наций",
+      "year": 1920,
+      "period": "revolution",
+      "scope": "world",
+      "tags": [
+        "foreign"
+      ],
+      "importance": 2,
+      "summary": "В Женеве впервые собралась Ассамблея Лиги Наций: государства-члены получили площадку для регулярного обсуждения международных вопросов. По уставу каждое государство имело один голос в Ассамблее, а общим правилом принятия решений было согласие всех представленных членов.",
+      "refs": [
+        "https://www.ungeneva.org/en/about/league-of-nations/covenant",
+        "https://history.state.gov/historicaldocuments/frus1920v01/d18",
+        "https://www.ungeneva.org/en/about/league-of-nations/organs"
+      ]
+    },
+    {
+      "id": "e-world-anglo-irish-treaty-1921",
+      "title": "Англо-ирландский договор",
+      "year": 1921,
+      "period": "revolution",
+      "scope": "world",
+      "tags": [
+        "foreign"
+      ],
+      "importance": 2,
+      "summary": "Договор предусматривал создание самоуправляющегося Ирландского Свободного государства со статусом доминиона. Для Северной Ирландии оставили отдельный порядок. Год подписания договора не совпадает с годом начала его действия: новое государство возникло в 1922-м.",
+      "refs": [
+        "https://www.difp.ie/volume-1/1921/anglo-irish-treaty/214/",
+        "https://commonslibrary.parliament.uk/research-briefings/CBP-9260/"
+      ]
+    },
+    {
+      "id": "e-world-proclamation-turkish-republic-1923",
+      "title": "Провозглашение Турецкой Республики",
+      "year": 1923,
+      "period": "interwar",
+      "scope": "world",
+      "tags": [
+        "politics"
+      ],
+      "importance": 2,
+      "summary": "Великое национальное собрание закрепило в основном законе республиканскую форму правления и учредило пост президента. Мустафа Кемаль стал первым президентом. Поправки 1923 года нужно отличать от новой конституции, принятой на следующий год.",
+      "refs": [
+        "https://www.tbmm.gov.tr/history/",
+        "https://cdn.tbmm.gov.tr/TbmmWeb/Yayinlar/Dosya/8c0fe478-acbc-4233-a8bd-f43b20baf119.pdf#page=747"
+      ]
+    },
+    {
+      "id": "e-world-locarno-treaties-1925",
+      "title": "Локарнские соглашения",
+      "year": 1925,
+      "period": "interwar",
+      "scope": "world",
+      "tags": [
+        "foreign"
+      ],
+      "importance": 2,
+      "summary": "Германия, Франция, Бельгия, Великобритания и Италия согласовали гарантии существующих границ Германии с Францией и Бельгией. Формат гарантии относится к этим западным границам: документ не делал все европейские границы одинаково гарантированными.",
+      "refs": [
+        "https://avalon.law.yale.edu/20th_century/locarno_001.asp",
+        "https://nuremberg.law.harvard.edu/documents/2402-locarno-treaty-1925-to-guarantee?mode=text"
+      ]
+    },
+    {
+      "id": "e-world-bbc-first-corporation-charter-1927",
+      "title": "Британское радиовещание получает устав корпорации",
+      "year": 1927,
+      "period": "interwar",
+      "scope": "world",
+      "tags": [
+        "culture"
+      ],
+      "importance": 2,
+      "summary": "Частная радиовещательная компания уступила место Британской вещательной корпорации, учреждённой королевским уставом. Это перемена формы организации общенационального вещания, а не первый выпуск радиопередачи в стране.",
+      "refs": [
+        "https://downloads.bbc.co.uk/historyofthebbc/1920s.pdf#page=4",
+        "https://downloads.bbc.co.uk/bbctrust/assets/files/pdf/about/how_we_govern/charter.pdf#page=8"
+      ]
+    },
+    {
+      "id": "e-world-new-york-stock-market-crash-1929",
+      "title": "Биржевой крах в Нью-Йорке",
+      "year": 1929,
+      "period": "interwar",
+      "scope": "world",
+      "tags": [
+        "economy"
+      ],
+      "importance": 2,
+      "summary": "Резкое падение цен акций стало заметным симптомом и фактором углубления экономического кризиса. Его нельзя считать единственной причиной Великой депрессии: история кризиса включает спад производства, банковские потрясения и решения о денежной политике.",
+      "refs": [
+        "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929",
+        "https://www.federalreserve.gov/pubs/feds/2010/201022/201022pap.pdf#page=7"
+      ]
+    },
+    {
+      "id": "e-world-statute-of-westminster-1931",
+      "title": "Вестминстерский статут",
+      "year": 1931,
+      "period": "interwar",
+      "scope": "world",
+      "tags": [
+        "law"
+      ],
+      "importance": 2,
+      "summary": "Статут закрепил самостоятельность перечисленных доминионов: их новые законы перестали считаться недействительными лишь из-за расхождения с британским правом. Новые законы Лондона могли распространяться на доминион по его просьбе и с его согласия; сроки применения различались.",
+      "refs": [
+        "https://www.legislation.gov.uk/ukpga/Geo5/22-23/4/body/enacted"
+      ]
+    },
+    {
+      "id": "e-world-tennessee-valley-authority-act-1933",
+      "title": "Закон об Управлении долины Теннесси",
+      "year": 1933,
+      "period": "interwar",
+      "scope": "world",
+      "tags": [
+        "economy"
+      ],
+      "importance": 2,
+      "summary": "В ходе «Нового курса» Конгресс США создал государственную корпорацию для развития долины Теннесси. Закон объединил в региональной программе регулирование паводков, судоходство, производство электроэнергии и развитие хозяйства.",
+      "refs": [
+        "https://www.archives.gov/milestone-documents/tennessee-valley-authority-act",
+        "https://www.tva.com/About-TVA/Our-History/The-TVA-Act"
+      ]
+    },
+    {
+      "id": "e-world-us-social-security-act-1935",
+      "title": "Закон США о социальном обеспечении",
+      "year": 1935,
+      "period": "interwar",
+      "scope": "world",
+      "tags": [
+        "society"
+      ],
+      "importance": 2,
+      "summary": "Закон учредил федеральные выплаты по старости и поддержку штатов при организации страхования по безработице. Порядок финансирования и критерии были записаны в законе; система не охватила сразу всех занятых.",
+      "refs": [
+        "https://www.archives.gov/milestone-documents/social-security-act",
+        "https://www.ssa.gov/history/35act.html"
+      ]
+    },
+    {
+      "id": "e-world-evian-refugee-conference-1938",
+      "title": "Эвианская конференция по вопросу беженцев",
+      "year": 1938,
+      "period": "interwar",
+      "scope": "world",
+      "tags": [
+        "society"
+      ],
+      "importance": 2,
+      "summary": "Государства обсудили помощь людям, вынужденным покидать Германию и Австрию из-за преследований. По итогам создали межправительственный комитет по беженцам. Это был организационный шаг, а не обязательство всех государств существенно расширить приём.",
+      "refs": [
+        "https://history.state.gov/historicaldocuments/frus1938v01/d736",
+        "https://encyclopedia.ushmm.org/content/en/article/the-evian-conference?series=32"
+      ]
+    },
+    {
+      "id": "e-world-bretton-woods-final-act-1944",
+      "title": "Бреттон-Вудская конференция",
+      "year": 1944,
+      "period": "war",
+      "scope": "world",
+      "tags": [
+        "economy"
+      ],
+      "importance": 2,
+      "summary": "Делегации согласовали договорные основы Международного валютного фонда и Международного банка реконструкции и развития. Первый задумывался для валютного сотрудничества, второй — для финансирования восстановления и развития. Подписание итогового акта ещё не означало начала их работы.",
+      "refs": [
+        "https://timeline.worldbank.org/content/dam/sites/timeline/docs/migrated/event01-brettonwoods-finalact-1849790.pdf#page=4",
+        "https://www.worldbank.org/en/archive/history/exhibits/Bretton-Woods-and-the-Birth-of-the-World-Bank"
+      ]
+    },
+    {
+      "id": "e-world-unesco-constitution-1945",
+      "title": "Принятие Устава ЮНЕСКО",
+      "year": 1945,
+      "period": "late-ussr",
+      "scope": "world",
+      "tags": [
+        "culture"
+      ],
+      "importance": 2,
+      "summary": "Подписавшие Устав государства создали основу сотрудничества в образовании, науке и культуре. Документ связывал обмен знаниями и равный доступ к образованию с миром и взаимопониманием. Устав вступил в силу в 1946 году.",
+      "refs": [
+        "https://wwws.loc.gov/law/help/us-treaties/bevans/m-ust000003-1311.pdf#page=1",
+        "https://www.unesco.org/en/legal-affairs/constitution"
+      ]
+    },
+    {
+      "id": "e-world-japan-constitution-in-force-1947",
+      "title": "Вступление в силу Конституции Японии",
+      "year": 1947,
+      "period": "late-ussr",
+      "scope": "world",
+      "tags": [
+        "law"
+      ],
+      "importance": 2,
+      "summary": "Послевоенная конституция исходила из суверенитета народа. Император стал символом государства и не получил полномочий по управлению им, а парламент был назван высшим органом государственной власти. Текст обнародовали в 1946 году, действовать он начал в 1947-м.",
+      "refs": [
+        "https://www.shugiin.go.jp/internet/itdb_kenpou.nsf/html/kenpou/en/constitution.htm",
+        "https://www.ndl.go.jp/constitution/e/etc/history.html"
+      ]
+    },
+    {
+      "id": "e-world-un-universal-declaration-of-human-rights-1948",
+      "title": "Всеобщая декларация прав человека",
+      "year": 1948,
+      "period": "late-ussr",
+      "scope": "world",
+      "tags": [
+        "law"
+      ],
+      "importance": 2,
+      "summary": "Генеральная Ассамблея ООН объявила общие для всех принципы достоинства, равенства и прав, включая право на образование. Декларация предложила международный стандарт, а не международный договор, вступающий в силу через ратификацию.",
+      "refs": [
+        "https://digitallibrary.un.org/record/666853",
+        "https://www.un.org/en/about-us/universal-declaration-of-human-rights/"
+      ]
+    },
+    {
+      "id": "e-world-prc-common-program-1949",
+      "title": "Общая программа Народного политического консультативного совета Китая",
+      "year": 1949,
+      "period": "late-ussr",
+      "scope": "world",
+      "tags": [
+        "politics"
+      ],
+      "importance": 2,
+      "summary": "Общая программа оформила принципы устройства создаваемой Китайской Народной Республики и первоначальный порядок организации её органов. Это программный акт переходного периода, а не Конституция КНР 1954 года.",
+      "refs": [
+        "https://sourcebooks.fordham.edu/Mod/1949-ccp-program.asp"
+      ]
+    },
+    {
+      "id": "e-world-india-constitution-in-force-1950",
+      "title": "Вступление в силу Конституции Индии",
+      "year": 1950,
+      "period": "late-ussr",
+      "scope": "world",
+      "tags": [
+        "law"
+      ],
+      "importance": 2,
+      "summary": "После достижения независимости Индия стала республикой на основании собственной конституции. Она закрепила основные права и разграничила полномочия центра и штатов. Учредительное собрание приняло текст в 1949 году, основная часть вступила в силу в 1950-м.",
+      "refs": [
+        "https://egazette.gov.in/WriteReadData/1949/E-2358-1949-0000-109779.pdf#page=1",
+        "https://www.loc.gov/item/57026883/"
+      ]
+    },
+    {
+      "id": "e-world-un-refugee-convention-1951",
+      "title": "Конвенция о статусе беженцев",
+      "year": 1951,
+      "period": "late-ussr",
+      "scope": "world",
+      "tags": [
+        "law"
+      ],
+      "importance": 2,
+      "summary": "Международная конвенция определила, кого считают беженцем, и закрепила принцип невысылки туда, где его жизни или свободе угрожает преследование. Первоначальный документ имел ограничение по времени событий; его снимает отдельный протокол 1967 года.",
+      "refs": [
+        "https://www.unhcr.org/sites/default/files/2025-02/1951-refugee-convention-1967-protocol.pdf",
+        "https://www.unhcr.org/about-unhcr/overview/1951-refugee-convention"
+      ]
+    },
+    {
+      "id": "e-world-brown-board-of-education-1954",
+      "title": "Решение по делу «Браун против Совета по образованию»",
+      "year": 1954,
+      "period": "late-ussr",
+      "scope": "world",
+      "tags": [
+        "law"
+      ],
+      "importance": 2,
+      "summary": "Верховный суд США признал расовое разделение учащихся государственных школ несовместимым с равной правовой защитой. Он отверг довод о том, что раздельные школы могут считаться равными. Решение изменило правовую норму, но не отменило сегрегацию повсюду в один день.",
+      "refs": [
+        "https://www.archives.gov/milestone-documents/brown-v-board-of-education",
+        "https://www.archives.gov/publications/ref-info-papers/112-brown-board-educ/judicial-records.html"
+      ]
+    },
+    {
+      "id": "e-world-bandung-conference-1955",
+      "title": "Бандунгская конференция",
+      "year": 1955,
+      "period": "late-ussr",
+      "scope": "world",
+      "tags": [
+        "foreign"
+      ],
+      "importance": 2,
+      "summary": "Представители стран Азии и Африки заявили о важности суверенитета, равенства, невмешательства и сотрудничества. Совместное коммюнике выразило антиколониальную позицию, но не учредило отдельную международную организацию или общий союз.",
+      "refs": [
+        "https://worldjpn.net/documents/texts/docs/19550424.D1E.html",
+        "https://perpustakaan.kemlu.go.id/index.php?id=9425&keywords=&p=show_detail"
+      ]
+    },
+    {
+      "id": "e-world-european-economic-community-rome-treaty-1957",
+      "title": "Римский договор об учреждении ЕЭС",
+      "year": 1957,
+      "period": "late-ussr",
+      "scope": "world",
+      "tags": [
+        "economy"
+      ],
+      "importance": 2,
+      "summary": "Шесть западноевропейских стран подписали договор о создании Европейского экономического сообщества. Его механизмами стали постепенное создание общего рынка, отмена внутренних таможенных пошлин и общий тариф для торговли с третьими странами.",
+      "refs": [
+        "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX%3A11957E",
+        "https://www.europarl.europa.eu/about-parliament/en/in-the-past/the-parliament-and-the-treaties/treaty-of-rome"
+      ]
+    },
+    {
+      "id": "e-world-antarctic-treaty-1959",
+      "title": "Подписание Договора об Антарктике",
+      "year": 1959,
+      "period": "late-ussr",
+      "scope": "world",
+      "tags": [
+        "science"
+      ],
+      "importance": 2,
+      "summary": "Подписанты закрепили свободу научных исследований и обмен их результатами; договор также сохранял позиции сторон по существующим территориальным притязаниям, не решая спор о принадлежности материка. Документ подписали в 1959 году, в силу он вступил в 1961-м.",
+      "refs": [
+        "https://treaties.un.org/doc/Publication/UNTS/volume%20402/volume-402-I-5778-English.pdf#page=2",
+        "https://www.ats.aq/e/antarctictreaty.html"
+      ]
+    },
+    {
+      "id": "e-world-nigeria-independence-1960",
+      "title": "Провозглашение независимости Нигерии",
+      "year": 1960,
+      "period": "late-ussr",
+      "scope": "world",
+      "tags": [
+        "politics"
+      ],
+      "importance": 2,
+      "summary": "Федерация Нигерии получила независимость в рамках Содружества. Британский закон прекратил ответственность правительства Великобритании за управление ею. Независимость в 1960 году не означала немедленного перехода к республике: это произошло в 1963-м.",
+      "refs": [
+        "https://www.legislation.gov.uk/ukpga/Eliz2/8-9/55/body/enacted",
+        "https://treaties.un.org/doc/Publication/UNTS/Volume%20384/v384.pdf#page=230",
+        "https://www.legislation.gov.uk/ukpga/1963/57/enacted/data.xht"
+      ]
+    },
+    {
+      "id": "e-world-oau-charter-1963",
+      "title": "Учреждение Организации африканского единства",
+      "year": 1963,
+      "period": "late-ussr",
+      "scope": "world",
+      "tags": [
+        "foreign"
+      ],
+      "importance": 2,
+      "summary": "Независимые африканские государства приняли в Аддис-Абебе устав ОАЕ. Соглашение закрепляло сотрудничество государств и не сводилось к объединению их в одну страну; Африканский союз учреждён позднее.",
+      "refs": [
+        "https://au.int/en/treaties/oau-charter-addis-ababa-25-may-1963",
+        "https://au.int/en/overview"
+      ]
+    },
+    {
+      "id": "e-world-civil-rights-1964",
+      "title": "Акт о гражданских правах в США",
+      "year": 1964,
+      "period": "late-ussr",
+      "scope": "world",
+      "tags": [
+        "law"
+      ],
+      "importance": 2,
+      "summary": "Федеральный закон запретил дискриминацию в перечисленных общественных местах и в трудовых отношениях. Вопрос о том, как исполняли его на месте, требует других свидетельств.",
+      "refs": [
+        "https://www.archives.gov/milestone-documents/civil-rights-act"
+      ]
+    },
+    {
+      "id": "e-world-voting-rights-1965",
+      "title": "Акт об избирательных правах в США",
+      "year": 1965,
+      "period": "late-ussr",
+      "scope": "world",
+      "tags": [
+        "law"
+      ],
+      "importance": 2,
+      "summary": "Закон усилил федеральную защиту права голоса и ограничил дискриминационное использование проверок грамотности. Это не первое в истории страны закрепление избирательных прав, а средство обеспечить действие существующей нормы.",
+      "refs": [
+        "https://www.archives.gov/milestone-documents/voting-rights-act"
+      ]
+    },
+    {
+      "id": "e-world-un-covenants-1966",
+      "title": "Принятие двух международных пактов о правах человека",
+      "year": 1966,
+      "period": "late-ussr",
+      "scope": "world",
+      "tags": [
+        "law"
+      ],
+      "importance": 2,
+      "summary": "Генеральная Ассамблея ООН приняла пакты о гражданских и политических, а также экономических, социальных и культурных правах. Их принятие и их вступление в силу в 1976 году различаются.",
+      "refs": [
+        "https://2covenants.ohchr.org/About-History.html",
+        "https://2covenants.ohchr.org/About-ICCPR.html"
+      ]
+    },
+    {
+      "id": "e-world-asean-1967",
+      "title": "Учреждение АСЕАН",
+      "year": 1967,
+      "period": "late-ussr",
+      "scope": "world",
+      "tags": [
+        "foreign"
+      ],
+      "importance": 2,
+      "summary": "Пять стран Юго-Восточной Азии подписали Бангкокскую декларацию о региональном сотрудничестве. Перечень первоначальных участников не совпадает с последующим составом объединения.",
+      "refs": [
+        "https://asean.org/wp-content/uploads/2021/02/asean_declaration.pdf"
+      ]
+    },
+    {
+      "id": "e-world-apollo-11-1969",
+      "title": "Первая высадка людей на Луну",
+      "year": 1969,
+      "period": "late-ussr",
+      "scope": "world",
+      "tags": [
+        "science"
+      ],
+      "importance": 2,
+      "summary": "Экипаж американской экспедиции «Аполлон-11» впервые доставил людей на поверхность Луны. Это иной научно-исторический рубеж, чем первый полёт человека в космос в 1961 году.",
+      "refs": [
+        "https://www.nasa.gov/mission/apollo-11/"
+      ]
+    },
+    {
+      "id": "e-world-prc-un-1971",
+      "title": "Решение о представительстве Китая в ООН",
+      "year": 1971,
+      "period": "late-ussr",
+      "scope": "world",
+      "tags": [
+        "foreign"
+      ],
+      "importance": 2,
+      "summary": "Генеральная Ассамблея ООН признала представителей КНР единственными законными представителями Китая в организации. Запись касается представительства; не приписываем резолюции отдельное решение о статусе Тайваня, которого её текст не формулирует.",
+      "refs": [
+        "https://digitallibrary.un.org/record/192054"
+      ]
+    },
+    {
+      "id": "e-world-unesco-heritage-1972",
+      "title": "Принятие Конвенции о всемирном наследии",
+      "year": 1972,
+      "period": "late-ussr",
+      "scope": "world",
+      "tags": [
+        "culture"
+      ],
+      "importance": 2,
+      "summary": "ЮНЕСКО приняла конвенцию, которая связывает охрану культурного и природного наследия с национальной ответственностью и международным сотрудничеством. Закрепление процедуры предшествует внесению конкретных памятников.",
+      "refs": [
+        "https://whc.unesco.org/en/conventiontext/"
+      ]
+    },
+    {
+      "id": "e-world-eec-enlargement-1973",
+      "title": "Первое расширение Европейских сообществ",
+      "year": 1973,
+      "period": "late-ussr",
+      "scope": "world",
+      "tags": [
+        "foreign"
+      ],
+      "importance": 2,
+      "summary": "Дания, Ирландия и Великобритания присоединились к Европейским сообществам. Их вступление происходило в уже существующие институты, а не учреждало Европейский союз образца 1990-х.",
+      "refs": [
+        "https://www.consilium.europa.eu/en/history/"
+      ]
+    },
+    {
+      "id": "e-world-camp-david-1978",
+      "title": "Кэмп-Дэвидские соглашения",
+      "year": 1978,
+      "period": "late-ussr",
+      "scope": "world",
+      "tags": [
+        "foreign"
+      ],
+      "importance": 2,
+      "summary": "При посредничестве США Египет и Израиль согласовали два рамочных документа. Не следует смешивать рамочное соглашение 1978 года и последовавший двусторонний мирный договор 1979 года.",
+      "refs": [
+        "https://history.state.gov/historicaldocuments/frus1977-80v09Ed2/d57",
+        "https://history.state.gov/historicaldocuments/frus1977-80v09Ed2/d216"
+      ]
+    },
+    {
+      "id": "e-world-spanish-constitution-1978",
+      "title": "Принятие Конституции Испании",
+      "year": 1978,
+      "period": "late-ussr",
+      "scope": "world",
+      "tags": [
+        "law"
+      ],
+      "importance": 2,
+      "summary": "Конституционный проект одобрили палаты, затем его поддержали на референдуме. Конституция закрепила парламентскую монархию и правовые основы перехода к демократическому устройству.",
+      "refs": [
+        "https://constitucion.congreso.es/constitucion-1978/elaboracion/elaboracionyaprobacion",
+        "https://www.senado.es/web/conocersenado/normas/constitucion/index.html?id=2&lang=en"
+      ]
+    },
+    {
+      "id": "e-world-unc-los-1982",
+      "title": "Конвенция ООН по морскому праву",
+      "year": 1982,
+      "period": "late-ussr",
+      "scope": "world",
+      "tags": [
+        "law"
+      ],
+      "importance": 2,
+      "summary": "Государства согласовали международные правила пользования морем, включая разграничение разных правовых зон. Принятый в 1982 году договор вступил в силу в 1994 году.",
+      "refs": [
+        "https://www.un.org/depts/los/convention_agreements/convention_overview_convention.htm",
+        "https://www.un.org/en/global-issues/oceans-and-the-law-of-the-sea"
+      ]
+    },
+    {
+      "id": "e-world-schengen-1985",
+      "title": "Подписание Шенгенского соглашения",
+      "year": 1985,
+      "period": "late-ussr",
+      "scope": "world",
+      "tags": [
+        "foreign"
+      ],
+      "importance": 2,
+      "summary": "Пять европейских государств договорились о постепенном устранении проверок на общих границах. Договор 1985 года не равен практическому началу отмены проверок в 1995 году.",
+      "refs": [
+        "https://www.consilium.europa.eu/en/history/?taxonomyId=6b7901c5-1094-4713-add8-3364400eee98"
+      ]
+    },
+    {
+      "id": "e-world-montreal-1987",
+      "title": "Монреальский протокол об озоновом слое",
+      "year": 1987,
+      "period": "late-ussr",
+      "scope": "world",
+      "tags": [
+        "law"
+      ],
+      "importance": 2,
+      "summary": "Государства согласовали поэтапное ограничение веществ, разрушающих озоновый слой. Протокол посвящён конкретной экологической проблеме, а не общему регулированию всех выбросов парниковых газов.",
+      "refs": [
+        "https://ozone.unep.org/treaties/montreal-protocol"
+      ]
+    },
+    {
+      "id": "e-world-child-rights-1989",
+      "title": "Конвенция ООН о правах ребёнка",
+      "year": 1989,
+      "period": "late-ussr",
+      "scope": "world",
+      "tags": [
+        "law"
+      ],
+      "importance": 2,
+      "summary": "Генеральная Ассамблея ООН приняла договор о правах детей. Документ выделяет защиту, развитие и участие ребёнка; дата принятия не является одновременно датой присоединения каждого государства.",
+      "refs": [
+        "https://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-child"
+      ]
+    },
+    {
+      "id": "e-world-maastricht-1992",
+      "title": "Подписание Маастрихтского договора",
+      "year": 1992,
+      "period": "modern",
+      "scope": "world",
+      "tags": [
+        "foreign"
+      ],
+      "importance": 2,
+      "summary": "Договор оформил Европейский союз и задал рамку, в которой развивался экономический и валютный союз. Подписание в 1992 году отличается от вступления договора в силу в 1993 году.",
+      "refs": [
+        "https://european-union.europa.eu/principles-countries-history/principles-and-values/founding-agreements_en"
+      ]
+    },
+    {
+      "id": "e-world-web-public-domain-1993",
+      "title": "ЦЕРН открыл программное обеспечение Всемирной паутины",
+      "year": 1993,
+      "period": "modern",
+      "scope": "world",
+      "tags": [
+        "science"
+      ],
+      "importance": 2,
+      "summary": "ЦЕРН предоставил для свободного использования первоначальное программное обеспечение Web. Это не изобретение самого Интернета и не дата первой идеи гипертекста: предложение проекта появилось в 1989 году.",
+      "refs": [
+        "https://home.cern/science/computing/the-birth-of-the-web/licensing-web/",
+        "https://home.cern/world-wide-web-35/"
+      ]
+    },
+    {
+      "id": "e-world-south-africa-election-1994",
+      "title": "Первые всеобщие демократические выборы ЮАР",
+      "year": 1994,
+      "period": "modern",
+      "scope": "world",
+      "tags": [
+        "politics"
+      ],
+      "importance": 2,
+      "summary": "В стране состоялись выборы с равным правом голоса для граждан разных расовых групп. Новый парламент избрал президента, но один избирательный акт не устранил автоматически социальные последствия апартеида.",
+      "refs": [
+        "https://www.gov.za/issues/20years/milestones-20-years-freedom"
+      ]
+    },
+    {
+      "id": "e-world-wto-established-1995",
+      "title": "Начало работы Всемирной торговой организации",
+      "year": 1995,
+      "period": "modern",
+      "scope": "world",
+      "tags": [
+        "economy"
+      ],
+      "importance": 2,
+      "summary": "Вступило в силу соглашение о ВТО, подписанное в Марракеше в 1994 году. Новый институт вырос из предыдущих торговых правил, а страны присоединялись к нему в разные годы.",
+      "refs": [
+        "https://www.wto.org/English/docs_e/legal_e/legal_e.htm"
+      ]
+    },
+    {
+      "id": "e-world-hong-kong-transfer-1997",
+      "title": "Передача Гонконга Китаю",
+      "year": 1997,
+      "period": "modern",
+      "scope": "world",
+      "tags": [
+        "foreign"
+      ],
+      "importance": 2,
+      "summary": "КНР возобновила осуществление суверенитета над Гонконгом в 1997 году на основании более ранней китайско-британской декларации, подписанной в 1984 году. Две даты обозначают разные правовые шаги.",
+      "refs": [
+        "https://treaties.un.org/pages/historicalinfo.aspx"
+      ]
+    },
+    {
+      "id": "e-world-kyoto-1997",
+      "title": "Принятие Киотского протокола",
+      "year": 1997,
+      "period": "modern",
+      "scope": "world",
+      "tags": [
+        "law"
+      ],
+      "importance": 2,
+      "summary": "К Рамочной конвенции ООН о климате приняли протокол об обязательствах по учёту и ограничению определённых выбросов для установленных групп стран. Принятие в 1997 году отдельно от вступления в силу в 2005 году.",
+      "refs": [
+        "https://unfccc.int/process-and-meetings/the-kyoto-protocol"
+      ]
+    },
+    {
+      "id": "e-world-rome-statute-1998",
+      "title": "Принятие Римского статута Международного уголовного суда",
+      "year": 1998,
+      "period": "modern",
+      "scope": "world",
+      "tags": [
+        "law"
+      ],
+      "importance": 2,
+      "summary": "Международная конференция утвердила правовой документ, учреждающий суд. Это событие 1998 года, тогда как статут вступил в силу и суд начал существовать в 2002 году.",
+      "refs": [
+        "https://legal.un.org/icc/statute/final.htm",
+        "https://treaties.un.org/pages/ViewDetails.aspx?chapter=18&mtdsg_no=XVIII-10&src=IND"
+      ]
+    },
+    {
+      "id": "e-world-euro-1999",
+      "title": "Введение евро в безналичном обращении",
+      "year": 1999,
+      "period": "modern",
+      "scope": "world",
+      "tags": [
+        "economy"
+      ],
+      "importance": 2,
+      "summary": "Одиннадцать участников валютного союза зафиксировали курсы и начали использовать евро как общую валюту. Появление наличных банкнот и монет относится к 2002 году.",
+      "refs": [
+        "https://www.consilium.europa.eu/en/euro-at-25/"
+      ]
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "q-world-comparisons-early",
+      "title": "Россия и мир · Средние века и раннее Новое время",
+      "description": "Авторские сравнения по двум историческим эпизодам. После своего ответа сверьте тезис и факт по каждой стороне. Это учебная самопроверка в обычной статистике, а не официальный вариант.",
+      "questions": [
+        {
+          "type": "open",
+          "id": "world-pair-charlemagne-800",
+          "prompt": "Сравните два эпизода. Что утверждает обряд о новом титуле?",
+          "excerpt": "А · Императорская коронация Карла Великого (800). Б · Венчание Ивана IV на царство (1547). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Обе церемонии публично меняли статус правителя, но в 800 г. франкскому королю дали императорский, а в 1547 г. московскому великому князю — царский титул.\n\nА: Лев III короновал Карла в Риме; обряд подтверждает притязание на императорское достоинство.\n\nБ: Митрополит Макарий участвовал в венчании Ивана IV; в источнике закреплён титул царя.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Обряд сам не доказывает одинаковых отношений монарха и церкви или наследование власти одного государства другим."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-domesday-1086",
+          "prompt": "Сравните два эпизода. Что считают и ради какого дохода?",
+          "excerpt": "А · Составление Книги Страшного суда (1086). Б · Перепись в Новгороде (1259). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "В Англии учёт земель и владений помогал распоряжаться доходами короля, в Новгороде ордынские численники записывали дома в рамках требований о дани.\n\nА: Книга Страшного суда называет владельцев и хозяйственные ресурсы участков.\n\nБ: Летописное известие о «числе» 1259 г. сообщает об учёте дворов в Новгороде и связи с ордынскими представителями.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Списки не являются современной переписью всех жителей; из совпадения задачи в учёте не следует совпадение процедуры или налога."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-magna-carta-1215",
+          "prompt": "Сравните два эпизода. Кому письменное соглашение ограничивает власть?",
+          "excerpt": "А · Великая хартия вольностей (1215). Б · Болотовский договор (1348). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "В 1215 хартия ограничивала действия английского короля; Болотовское соглашение направлено на разграничение полномочий Пскова и Новгорода.\n\nА: Хартия включает гарантии против неурегулированного взимания отдельных выплат и положение о законном суде.\n\nБ: Договорное известие закрепляет самостоятельные позиции Пскова, особенно в назначениях и судебных делах.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Юрисдикцию городов нельзя называть английской баронской гарантией; позднейшее исполнение требует отдельных свидетельств."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-golden-bull-1356",
+          "prompt": "Сравните два эпизода. Кто и по какому правилу утверждает правителя?",
+          "excerpt": "А · Золотая булла Карла IV (1356). Б · Земский собор 1598 года — избрание Бориса Годунова (1598). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Золотая булла закрепила регулярную процедуру для определённого круга курфюрстов; собор 1598 года действовал в конкретной династической ситуации, не создавая такой коллегии на все будущие случаи.\n\nА: Булла называет семь князей-избирателей и описывает голосование.\n\nБ: Собор после смерти Фёдора Ивановича избрал Бориса Годунова; это известно по выборной грамоте и рассказам о престолонаследии.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "В обоих случаях не «избирательное право всех»; разные основания и круги участников."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-gutenberg-circa-1455",
+          "prompt": "Сравните два эпизода. Чем различается доказательство даты в истории печати?",
+          "excerpt": "А · Печатная Библия Гутенберга (ок. 1455). Б · Издание «Апостола» — начало книгопечатания (1564). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Библию Гутенберга датируют по сопоставлению экземпляров и внешних отметок; у московского Апостола дата и участники названы в послесловии самого издания.\n\nА: Библиотека Конгресса осторожно указывает 1454–1455 и отсутствие напечатанного года в выходных данных.\n\nБ: Апостол Фёдорова и Мстиславца содержит датированное послесловие, работы окончены в 1564 году.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Ни одна дата не означает появления самой первой книги в мире; речь о конкретных изданиях."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-tordesillas-1494",
+          "prompt": "Сравните два эпизода. Какую границу пытаются закрепить договоры?",
+          "excerpt": "А · Тордесильясский договор (1494). Б · Нерчинский договор с Китаем (1689). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Тордесильяс проводил линию раздела притязаний двух европейских монархий; Нерчинский договор согласовывал часть рубежа соседних государств по местным ориентирам.\n\nА: Оригинал 1494 указывает линию западнее Кабо-Верде.\n\nБ: В Нерчинске договариваются о Горбице, водоразделе и Аргуни; участок у Уды объявляют неразграниченным.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Линия соглашения не доказывает согласия всех затронутых обществ или существования точного современного рубежа."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-supremacy-1534",
+          "prompt": "Сравните два эпизода. Какие нормы определяли отношение власти и церкви?",
+          "excerpt": "А · Акт о супрематии в Англии (1534). Б · Стоглавый собор (1551). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Английский парламент менял верховенство церковной юрисдикции; Стоглав определял нормы церковной службы и обязанности духовенства, не воспроизводя английский статус короля.\n\nА: Акт о супрематии называет Генриха VIII верховным главой английской церкви.\n\nБ: В главах 26–28 собор распределяет, кто учит и кто обязан сверять церковные книги.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Оба документа говорят о нормах, а не о том, что все приходы сразу им следовали."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-voc-1602",
+          "prompt": "Сравните два эпизода. Государство организует торговца или регулирует порядок обмена?",
+          "excerpt": "А · Учреждение Нидерландской Ост-Индской компании (1602). Б · Новоторговый устав (1667). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Нидерландский акт оформил компанию и её устройство. Русский устав регулирует допуск, пошлины и формы торговли и не учреждает одну торговую компанию.\n\nА: Сохранившийся архив VOC делится по палатам и содержит решения центрального правления.\n\nБ: Устав 1667 г. отличает опт от розницы и допускает внутренние поездки при специальных грамотах.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Не выводим объём торговли из нормы и не называем любое регулирование одной системой монополий."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-westphalia-1648",
+          "prompt": "Сравните два эпизода. Чем мирный договор отличается от перемирия с отложенным вопросом?",
+          "excerpt": "А · Вестфальский мир (1648). Б · Андрусовское перемирие (1667). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Вестфальские акты урегулировали длительные политические и конфессиональные споры, а Андрусовское перемирие устанавливало срочное урегулирование и оговаривало отдельные вопросы дальнейших отношений.\n\nА: Текст Мюнстерского договора ссылается и на договорной комплекс со Швецией, включая конфессиональные гарантии.\n\nБ: Андрусовское перемирие 1667 закрепляет новый порядок для территорий и отдельно оговаривает Киев; последующее соглашение не является тем же актом.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Ни один договор не фиксирует окончательно все границы и отношения в регионе."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-bill-rights-1689",
+          "prompt": "Сравните два эпизода. Что именно делает письменный закон с верховной властью?",
+          "excerpt": "А · Английский Билль о правах (1689). Б · Соборное уложение 1649 года (1649). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Английский Билль ограничивает применение королевской прерогативы, тогда как Соборное уложение задаёт большой свод правил суда, службы и состояния подданных.\n\nА: Акт 1689 г. закрепляет парламентское согласие на приостановку законов и сборы, а также свободу парламентских прений.\n\nБ: Русское Уложение 1649 г. кодифицирует в отдельных главах судебные процедуры и отношения социальных групп.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Сравнение правовых функций не приравнивает собор к английскому парламенту и не доказывает исполнение всех статей."
+        }
+      ]
+    },
+    {
+      "id": "q-world-comparisons-1700-1914",
+      "title": "Россия и мир · Новое время, 1707–1912",
+      "description": "Авторские сравнения по двум историческим эпизодам. После своего ответа сверьте тезис и факт по каждой стороне. Это учебная самопроверка в обычной статистике, а не официальный вариант.",
+      "questions": [
+        {
+          "type": "open",
+          "id": "world-pair-limit-of-sovereign-power",
+          "prompt": "Сравните два эпизода. Как законы и устройство государства ограничивают произвол?",
+          "excerpt": "А · Монтескьё издаёт «О духе законов» (1748). Б · Уложенная комиссия (1767). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Монтескьё ищет защиту свободы в распределении властей между разными органами. Екатерина II предлагает упорядочить законодательство, сохраняя верховную власть в руках монарха.\n\nА: В главе об Англии Монтескьё связывает свободу с тем, чтобы законодатель, исполнитель и судья не совпадали.\n\nБ: Наказ обосновывает самодержавную власть тем, что управление таким большим государством требует единого центра.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Влияние «Духа законов» на Наказ подтверждено, но Екатерина переосмысляла идеи Монтескьё. Наказ для комиссии не был введённым новым уложением."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-industrial-entry",
+          "prompt": "Сравните два эпизода. Что может облегчать развитие производства?",
+          "excerpt": "А · Патент Джеймса Уатта (1769). Б · Манифест о свободе предпринимательства (1775). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Британский пример касается себестоимости работы техники, российский пример — предварительного разрешения на устройство ремесленного производства.\n\nА: Спецификация патента называет экономию пара и топлива целью усовершенствования.\n\nБ: Манифест разрешал заводить станы и заниматься рукоделием без дополнительного разрешения властей.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Патент не показывает скорость внедрения, а снятие разрешения не доказывает, что у всех появился одинаковый доступ к капиталу или рынкам."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-rights-and-source-of-power",
+          "prompt": "Сравните два эпизода. Как политический документ связывает гражданские права и законодательство?",
+          "excerpt": "А · Декларация прав человека и гражданина (1789). Б · Манифест 17 октября 1905 года (1905). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Французская декларация называет нацию источником суверенитета. Российский манифест дарует свободы от имени императора и ставит вступление закона в силу в зависимость от одобрения Думы.\n\nА: Статья 3 относит суверенитет к нации; статья 6 говорит об участии граждан в создании закона лично или через представителей.\n\nБ: Пункт 1 перечисляет гражданские свободы, пункт 3 требует одобрения Думы для вступления закона в силу.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Запись принципа не доказывает всеобщего политического участия. Сходство формы двух актов не показывает прямого заимствования."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-organizing-law",
+          "prompt": "Сравните два эпизода. Зачем разрозненные нормы собирают в систематизированное издание?",
+          "excerpt": "А · Французский гражданский кодекс (1804). Б · Свод законов Российской империи (1832). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Французский кодекс объединяет нормы гражданского права в одном акте. Российский Свод систематизирует действующие нормы по разным отраслям без заявленного изменения их существа.\n\nА: Закон 30 вантоза сводит воедино гражданские законы; три книги упорядочивают нормы о лицах, имуществе и приобретении собственности.\n\nБ: Российскому Своду предшествовало Полное собрание законов; в Свод отобрали именно действовавшие нормы, сгруппированные по предмету.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Не смешивать ПСЗ и Свод и не приравнивать издание Свода 1832 года к его вступлению в действие в 1835-м."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-parliamentary-representation",
+          "prompt": "Сравните два эпизода. Как выборы меняют представительство в законодательстве?",
+          "excerpt": "А · Реформа выборов в Палату общин (1832). Б · I Государственная дума (1906). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Британский акт перераспределил места и изменил допуск к выборам уже существовавшей Палаты общин. Российские преобразования ввели выборную Думу в законодательный процесс вместе с Государственным советом и императором.\n\nА: Приложения акта перечисляют округа, теряющие или получающие места; допуск к голосованию в городах зависел от установленных законом условий.\n\nБ: В статье 86 утверждение нового закона требовало одобрения обеих палат и императора.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Не считать ни одну систему всеобщим и равным голосованием и не переносить британское устройство на российскую Думу."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-emancipation-and-property",
+          "prompt": "Сравните два эпизода. Чем прекращение личной зависимости отличается от решения земельного вопроса?",
+          "excerpt": "А · Тринадцатая поправка к Конституции США (1865). Б · Отмена крепостного права (1861). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Поправка США запретила рабство, не распределяя землю. Российское Положение одновременно дало бывшим крепостным личные и имущественные права и установило отдельные правила пользования помещичьей землёй за повинности.\n\nА: Раздел 1 запрещает рабство и подневольный труд, кроме наказания по приговору; земельного надела поправка не предусматривает.\n\nБ: Положение давало права свободных сельских обывателей; помещичья земля оставалась собственностью помещика, а сельским крестьянам предоставлялось пользование установленными наделами за повинности.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Подневольные статусы и условия освобождения в США и России не были тождественными. Из обоих актов нельзя вывести, что нужда, неравенство или зависимость исчезли сразу."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-forms-of-public-participation",
+          "prompt": "Сравните два эпизода. Участие общества в обсуждении и решении публичных дел?",
+          "excerpt": "А · Клятва пяти статей в Японии (1868). Б · Земская и судебная реформы (1864). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Японская Клятва формулировала общий принцип обсуждения государственных дел. Российское Положение задавало конкретную организацию выборных уездных и губернских учреждений для местных хозяйственных дел.\n\nА: Первая статья обещала обсуждение общественных вопросов в совещательных собраниях; избирательных правил она не устанавливала.\n\nБ: Положение перечисляло сферы земских дел и разделяло полномочия между собранием и управой.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Земства не были национальным парламентом; Клятва не делала совещательные собрания тождественными земствам. Пара не предполагает прямого заимствования."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-pairwise-ententes",
+          "prompt": "Сравните два эпизода. Двусторонние соглашения об урегулировании спорных вопросов в третьих странах?",
+          "excerpt": "А · Англо-французское соглашение (Антанта) (1904). Б · Англо-русское соглашение и оформление Антанты (1907). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Соглашение Великобритании и Франции касалось, в частности, Египта и Марокко. Соглашение той же Великобритании с Россией отдельно регулировало отношения в Персии, Афганистане и Тибете.\n\nА: Статьи I–II декларации посвящены британскому положению в Египте и французским действиям в Марокко.\n\nБ: В подписанном соглашении предусмотрены три отдельных раздела о Персии, Афганистане и Тибете.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Сближение трёх государств нельзя приравнивать к подписанию ими одного общего договора ни в 1904, ни в 1907 году. Условия двух актов не описывают точку зрения жителей затронутых стран."
+        }
+      ]
+    },
+    {
+      "id": "q-world-comparisons-1915-1960",
+      "title": "Россия и мир · Первая половина XX века, 1915–1960",
+      "description": "Авторские сравнения по двум историческим эпизодам. После своего ответа сверьте тезис и факт по каждой стороне. Это учебная самопроверка в обычной статистике, а не официальный вариант.",
+      "questions": [
+        {
+          "type": "open",
+          "id": "world-pair-peace-proposal-who-negotiates",
+          "prompt": "Сравните два эпизода. Кто может предложить общие мирные переговоры и на каких условиях?",
+          "excerpt": "А · Международный женский конгресс в Гааге (1915). Б · Декреты о мире и о земле (1917). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Конгресс гражданских объединений просил нейтральные страны создать посредническую площадку для всех сторон. Всероссийский съезд Советов от имени новой власти непосредственно предложил правительствам и народам начать переговоры.\n\nА: Резолюция просит нейтральные государства созвать конференцию, которая выслушивала бы предложения сторон и предлагала основу соглашения.\n\nБ: Декрет предложил немедленные переговоры и назвал условием мир без аннексий и контрибуций.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Оба источника фиксируют инициативу, но не её принятие всеми адресатами и не завершение войны. Сходство цели не доказывает влияния одного документа на другой."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-franchise-who-qualifies",
+          "prompt": "Сравните два эпизода. Как менялись критерии права на голосование?",
+          "excerpt": "А · Избирательная реформа Великобритании (1918). Б · Первая Конституция РСФСР (1918). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Британский закон расширил доступ женщин, но с отдельными возрастными и имущественными требованиями. Конституция РСФСР не делила избирателей по полу, зато связывала право с занятиями или положением и исключала отдельные группы.\n\nА: Для голосования женщин в обычных округах закон устанавливал порог 30 лет и связь с местным имущественным правом голоса.\n\nБ: Статья 64 говорит о гражданах обоего пола, а статья 65 перечисляет исключения, в частности частных торговцев.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "По одному совпадению года нельзя заключать о заимствовании. Расширение прав отдельных групп не означает равного представительства всего взрослого населения."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-international-decision-rules",
+          "prompt": "Сравните два эпизода. Как международная организация принимает политические решения?",
+          "excerpt": "А · Первое заседание Ассамблеи Лиги Наций (1920). Б · Сан-Францисская конференция и создание ООН (1945). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "В Лиге Наций действовало общее правило согласия всех представленных членов соответствующего органа. В Совете Безопасности ООН правило для решений по существу отводило особую роль постоянным членам, включая СССР; оно не переносилось на Генеральную Ассамблею.\n\nА: Статья 5 требует согласия всех представленных членов Лиги, кроме специально оговорённых случаев; процедурные вопросы решаются иначе.\n\nБ: Статья 27 различает процедурные решения и решения по существу; для последних требуется согласие постоянных членов с отдельной оговоркой об участнике спора.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Не переносить правило Совета Безопасности на все голосования ООН и не считать обе организации одинаковыми только из-за общей цели сотрудничества."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-interwar-diplomacy-different-instruments",
+          "prompt": "Сравните два эпизода. Какие конкретные вопросы решают соглашения о выходе из послевоенной конфронтации?",
+          "excerpt": "А · Локарнские соглашения (1925). Б · Рапалльский договор (1922). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Локарнский договор создавал многосторонние гарантии отдельных границ. Рапалльский договор нормализовал отношения РСФСР и Германии и оформил отказ от ряда взаимных претензий.\n\nА: Договор оговаривает гарантии именно границ Германии с Бельгией и Францией.\n\nБ: Статья 1 перечисляет взаимные отказы от претензий, а статья 3 предусматривает возобновление дипломатических и консульских отношений.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Общее участие Германии не делает договоры одним процессом по своему предмету и не означает, что положения о западных границах распространялись на все границы."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-industrial-modernization-river-basin",
+          "prompt": "Сравните два эпизода. Зачем государство связывает энергетические стройки с развитием хозяйства?",
+          "excerpt": "А · Закон об Управлении долины Теннесси (1933). Б · Пуск Днепрогэса (1932). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Закон США создал корпорацию с задачами для всего речного бассейна, включая судоходство и паводки. Советские органы создали специальное управление строительством конкретной гидростанции, которая дала энергию промышленному району.\n\nА: Конгресс учредил государственную корпорацию и поставил в один ряд энергетику, судоходство, контроль паводков и хозяйственное развитие.\n\nБ: Управление «Днепрострой» создавалось для стройки на Днепре непосредственно при президиуме ВСНХ СССР, а не для управления всем хозяйством речного бассейна.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Различаются масштаб и орган управления. В паре сопоставляются государственные проекты и нормы, а не цена работ, уровень жизни или действительный экологический результат. Указ о строительстве не следует датировать годом пуска станции."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-material-security-law-or-constitutional-right",
+          "prompt": "Сравните два эпизода. Каким правовым способом оформляют материальное обеспечение в старости?",
+          "excerpt": "А · Закон США о социальном обеспечении (1935). Б · Конституция СССР 1936 года («сталинская») (1936). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Американский закон задавал конкретные федеральные выплаты и связанные с занятостью правила их финансирования. Советская Конституция формулировала право граждан на материальное обеспечение и указывала общие способы его обеспечения.\n\nА: Раздел II устанавливает федеральные выплаты по старости; раздел VIII — налоги, связанные с охваченной занятостью.\n\nБ: Статья 120 говорит об обеспечении в старости, болезни и при утрате трудоспособности; среди оснований называет социальное страхование и помощь.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Ни конкретную ставку выплаты, ни реальную доступность одинаково для всех нельзя выводить из сопоставления общего права с законом об одной системе."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-federation-territorial-status",
+          "prompt": "Сравните два эпизода. Как конституция описывает состав и изменение территории союза?",
+          "excerpt": "А · Вступление в силу Конституции Индии (1950). Б · Первая Конституция СССР (1924). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Индийская конституция создавала Союз штатов и давала общесоюзному парламенту полномочия менять границы штатов законом. Конституция СССР закрепляла за союзными республиками отдельное формальное право выхода.\n\nА: Статья 1 определяет Индию как Союз штатов; статья 3 относит образование и изменение границ штатов к законам парламента.\n\nБ: Статья 4 сохраняет право свободного выхода за союзными республиками.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Из текста о праве выхода нельзя автоматически заключать, что в тот момент существовал применимый порядок его реализации. Сходство федеративного языка не делает полномочия штатов и союзных республик одинаковыми."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-education-removing-different-barriers",
+          "prompt": "Сравните два эпизода. Какие разные препятствия могут мешать доступу к образованию?",
+          "excerpt": "А · Решение по делу «Браун против Совета по образованию» (1954). Б · Ликвидация неграмотности (1923). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "В США суд признал неправомерным разделение детей по расе в государственных школах. Советская кампания ликбеза создавала условия для обучения грамоте уже неграмотных и малограмотных людей, в том числе взрослых.\n\nА: Суд решил, что обучение в разделённых по расе государственных школах не обеспечивает равной правовой защиты.\n\nБ: В целях утверждённого в 1923 году общества названо содействие ликвидации неграмотности; помощь предполагала образовательную работу на местах.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Судебное решение о праве детей на равное школьное образование и организация обучения грамоте решают разные задачи. Ни один документ сам по себе не измеряет итог проекта."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-sovereignty-general-principle-versus-treaty",
+          "prompt": "Сравните два эпизода. Как международные документы закрепляют уважение суверенитета?",
+          "excerpt": "А · Бандунгская конференция (1955). Б · Австрийский государственный договор (1955). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Бандунгское коммюнике сформулировало общие принципы отношений между государствами. Австрийский договор оформил восстановление суверенитета конкретного государства и установил обязанности сторон.\n\nА: Среди десяти принципов прямо названы уважение суверенитета и территориальной целостности и отказ от вмешательства во внутренние дела.\n\nБ: В статье 1 союзные державы признают восстановление Австрии как свободного, независимого и демократического государства.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Коммюнике не заменяет договор об отдельной стране. Не приписывать Австрийскому государственному договору текст отдельного конституционного закона о нейтралитете."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-economic-cooperation-common-market-or-assistance",
+          "prompt": "Сравните два эпизода. Какие механизмы делают экономическое сотрудничество постоянным?",
+          "excerpt": "А · Римский договор об учреждении ЕЭС (1957). Б · Создание Совета экономической взаимопомощи (СЭВ) (1949). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Договор о ЕЭС устанавливал переход к общему рынку и таможенному союзу. Для СЭВ исходное сообщение называло обмен хозяйственным опытом, техническую помощь и взаимное снабжение; оно не устанавливало подобного общего тарифа.\n\nА: В статье 3 предусмотрены устранение внутренних барьеров и общий таможенный тариф для отношений с третьими странами.\n\nБ: Учредительное сообщение о СЭВ называет формы взаимной помощи: хозяйственный опыт, техническое содействие и поставки товаров.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Не выводить из учредительных текстов всю дальнейшую эволюцию организаций. Похожие цели сотрудничества не означают одинаковых правовых инструментов, а ЕЭС 1957 года не тождественно современному ЕС."
+        }
+      ]
+    },
+    {
+      "id": "q-world-comparisons-late-1",
+      "title": "Россия и мир · Современная эпоха (1)",
+      "description": "Авторские сравнения по двум историческим эпизодам. После своего ответа сверьте тезис и факт по каждой стороне. Это учебная самопроверка в обычной статистике, а не официальный вариант.",
+      "questions": [
+        {
+          "type": "open",
+          "id": "world-pair-oau-charter-1963",
+          "prompt": "Сравните два эпизода. Какими средствами менялись международные связи после деколонизации?",
+          "excerpt": "А · Учреждение Организации африканского единства (1963). Б · Основание Университета дружбы народов (1960). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "ОАЕ создавала площадку самих независимых государств; Университет дружбы народов был советским учебным учреждением для международного обмена и подготовки специалистов.\n\nА: Устав ОАЕ закрепляет цели сотрудничества независимых африканских государств и уважение их суверенитета.\n\nБ: Открытый в 1960 году университет был вузом, где обучались студенты из разных стран, включая молодые государства Африки.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Устав и открытие вуза показывают две формы связей. Они не означают, что у всех участников совпадали внешняя политика и цели."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-civil-rights-1964",
+          "prompt": "Сравните два эпизода. Какой уровень закона использован для утверждения равноправия?",
+          "excerpt": "А · Акт о гражданских правах в США (1964). Б · Принятие Конституции СССР 1977 года (1977). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Американский федеральный акт отдельно регулирует дискриминацию в указанных сферах; советская Конституция закрепляет более общее положение о равноправии граждан.\n\nА: Разделы II и VII Акта о гражданских правах касаются общественных заведений и занятости.\n\nБ: Статья 34 Конституции СССР 1977 года закрепляет равенство граждан перед законом и перечисляет признаки, которые не отменяют этого принципа.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Сопоставляем норму и юридический уровень. Из одинаковых слов не следует одинаковое применение или политическое устройство."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-voting-rights-1965",
+          "prompt": "Сравните два эпизода. Что меняется в доступе к выборам и что в устройстве представительного органа?",
+          "excerpt": "А · Акт об избирательных правах в США (1965). Б · I Съезд народных депутатов СССР (1989). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Американский закон регулировал препятствия для регистрации и голосования; в СССР в конце 1980-х изменили устройство высшего представительства, создав Съезд народных депутатов.\n\nА: Акт 1965 года вводит федеральные меры против дискриминационных практик, в том числе проверок грамотности.\n\nБ: Депутаты Съезда 1989 года избирались по новой системе, где наряду с округами места отводились общественным организациям.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Расширение возможности голосовать и создание органа с новым порядком формирования не тождественны."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-un-covenants-1966",
+          "prompt": "Сравните два эпизода. Как различить международный договор о правах и конституционную гарантию?",
+          "excerpt": "А · Принятие двух международных пактов о правах человека (1966). Б · Принятие Конституции Российской Федерации (1993). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Пакты ООН адресуют обязательства государствам-участникам; Конституция России закрепляет права и место международных договоров внутри национальной правовой системы.\n\nА: ООН приняла два пакта с разными категориями прав; юридические обязанности возникают у их участников.\n\nБ: Статья 15, часть 4, Конституции 1993 года определяет место договоров России; отдельная глава посвящена правам и свободам человека.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Принятие текста и исполнение гарантий различны, а юридическая сила договора зависит от его принятия данным государством."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-asean-1967",
+          "prompt": "Сравните два эпизода. В каких условиях государства создают новое региональное объединение?",
+          "excerpt": "А · Учреждение АСЕАН (1967). Б · Беловежские соглашения (1991). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "АСЕАН учреждена уже независимыми странами для регионального сотрудничества. Создание СНГ связано с утверждением нового порядка взаимодействия после распада союзного государства.\n\nА: Бангкокская декларация названа от имени пяти государств Юго-Восточной Азии и задаёт направления их сотрудничества.\n\nБ: В Беловежском соглашении три республики объявили о создании СНГ и зафиксировали прекращение существования СССР; далее участие оформлялось отдельными актами.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Одну институцию нельзя объявлять копией другой; разные процедуры и исходные условия требуют двух самостоятельных фактов."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-apollo-11-1969",
+          "prompt": "Сравните два эпизода. Какие разные задачи решались при установлении космических первенств?",
+          "excerpt": "А · Первая высадка людей на Луну (1969). Б · Первый полёт человека в космос (1961). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "В 1961 году впервые человек вышел на околоземную орбиту. В 1969 году другая программа впервые высадила людей на поверхности Луны.\n\nА: В журнале и исторической справке NASA «Аполлон-11» описана первая экспедиция с высадкой людей на Луну.\n\nБ: На корабле «Восток» Юрий Гагарин совершил первый орбитальный полёт человека вокруг Земли.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Первенство сопоставляется по разным результатам, а не формулируется как «кто первым полетел вообще»."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-prc-un-1971",
+          "prompt": "Сравните два эпизода. Какой юридический шаг меняется при международном представительстве?",
+          "excerpt": "А · Решение о представительстве Китая в ООН (1971). Б · Беловежские соглашения (1991). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Резолюция 1971 года признаёт представителей КНР в ООН; распад СССР и создание СНГ меняют состав и статус государств, а продолжение представительства России в ООН оформлено отдельным письмом.\n\nА: Резолюция ООН 2758 говорит о законных представителях Китая в организации.\n\nБ: Беловежское соглашение не является актом ООН. Генеральному секретарю отдельно сообщили о продолжении Российской Федерацией членства СССР в ООН.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Из решения о представительстве нельзя автоматически выводить все последствия для территорий или правопреемства."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-spanish-constitution-1978",
+          "prompt": "Сравните два эпизода. Каким путём приняли новые конституционные тексты?",
+          "excerpt": "А · Принятие Конституции Испании (1978). Б · Принятие Конституции СССР 1977 года (1977). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Конституция Испании получила одобрение палат и референдума, закрепив парламентскую монархию. Советскую Конституцию утвердил Верховный Совет, и она закрепляла республиканскую систему и особую роль КПСС.\n\nА: Институциональная история Конгресса фиксирует одобрение проекта палатами и референдум 6 декабря 1978 года.\n\nБ: Конституцию СССР приняли на сессии Верховного Совета 7 октября 1977 года; в статье 6 описана руководящая роль КПСС.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Сравнение процедуры и политического принципа не даёт количественной оценки гражданского участия или исполнения норм."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-camp-david-1978",
+          "prompt": "Сравните два эпизода. Что оформляет политический документ до последующих шагов?",
+          "excerpt": "А · Кэмп-Дэвидские соглашения (1978). Б · Хельсинкский заключительный акт СБСЕ (1975). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Кэмп-Дэвид установил рамки для будущих соглашений, в том числе отдельного договора Египта и Израиля. Хельсинки закрепил принципы отношений участвующих государств и пункты сотрудничества, не являясь таким двусторонним мирным договором.\n\nА: Два рамочных документа подписаны в 1978 году; мирный договор Египта и Израиля появился в 1979 году.\n\nБ: Заключительный акт 1975 года включал принципы отношений и гуманитарные обязательства участников СБСЕ.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Подпись под рамкой или принципами и выполнение в каждом случае требуют разных документов."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-schengen-1985",
+          "prompt": "Сравните два эпизода. Какое препятствие совместно устраняют государства?",
+          "excerpt": "А · Подписание Шенгенского соглашения (1985). Б · Подписание Договора о Евразийском экономическом союзе (2014). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Шенгенский проект прежде всего касался пограничных проверок людей. Евразийский договор учреждал экономический союз с общим рынком и различными отраслевыми нормами.\n\nА: Первые пять подписантов договорились постепенно устранять проверки на общих границах; практическая реализация началась позже.\n\nБ: В Договоре о ЕАЭС заявлено свободное движение товаров, услуг, капитала и рабочей силы в рамках его правил.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "В обоих случаях нельзя выдавать даты подписания за мгновенное снятие всех барьеров или полное равенство режимов."
+        }
+      ]
+    },
+    {
+      "id": "q-world-comparisons-late-2",
+      "title": "Россия и мир · Современная эпоха (2)",
+      "description": "Авторские сравнения по двум историческим эпизодам. После своего ответа сверьте тезис и факт по каждой стороне. Это учебная самопроверка в обычной статистике, а не официальный вариант.",
+      "questions": [
+        {
+          "type": "open",
+          "id": "world-pair-montreal-1987",
+          "prompt": "Сравните два эпизода. Чем предупредительное регулирование отличается от реакции на случившееся событие?",
+          "excerpt": "А · Монреальский протокол об озоновом слое (1987). Б · Авария на Чернобыльской АЭС (1986). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Монреальский протокол ограничивал определённые вещества, чтобы предотвратить дальнейший ущерб. Чернобыльская авария поставила задачу измерения загрязнения и защиты людей от уже возникших последствий.\n\nА: Стороны протокола согласовали поэтапные ограничения веществ, влияющих на озоновый слой.\n\nБ: В ситуации Чернобыльской аварии потребовались учёт фактических последствий и меры защиты населения; не рассматриваем техническое устройство или воспроизведение аварии.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Это разные экологические проблемы. Одна не является доказанной причиной создания другого соглашения."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-wto-established-1995",
+          "prompt": "Сравните два эпизода. В чём разница между учреждением организации и вступлением страны?",
+          "excerpt": "А · Начало работы Всемирной торговой организации (1995). Б · Вступление России в ВТО (2012). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Организация начала действовать в 1995 году после вступления в силу учредительного соглашения; Россия стала членом по собственной процедуре присоединения в 2012 году.\n\nА: Марракешское соглашение подписано в 1994 году и вступило в силу 1 января 1995 года.\n\nБ: Протокол о присоединении России принят значительно позже; членство началось в августе 2012 года.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Срок действия общих правил нельзя автоматически переносить на страну до даты её членства."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-euro-1999",
+          "prompt": "Сравните два эпизода. Почему две денежные реформы нельзя свести к выпуску новых купюр?",
+          "excerpt": "А · Введение евро в безналичном обращении (1999). Б · Деноминация рубля (1998). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Евро вводил общую валюту группы стран, а деноминация в России меняла масштаб единицы уже существовавшего рубля внутри страны.\n\nА: В 1999 году одиннадцать стран зафиксировали курсы и ввели евро в расчётах; наличные появились в 2002.\n\nБ: В 1998 году российские цены и денежные суммы пересчитывались из 1000 старых рублей в один новый.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Само изменение денежных знаков или чисел не доказывает изменения платежеспособности или дохода на ту же величину."
+        },
+        {
+          "type": "open",
+          "id": "world-pair-south-africa-election-1994",
+          "prompt": "Сравните два эпизода. Какой новый институт получают избиратели в переходный момент?",
+          "excerpt": "А · Первые всеобщие демократические выборы ЮАР (1994). Б · Первые выборы в Государственную думу (1993). Сформулируйте тезис и подтвердите его конкретным фактом для каждой стороны.",
+          "answer": "Выборы ЮАР 1994 года строились на равном участии граждан после апартеида. Выборы 1993 года в России формировали Государственную думу в новой конституционной системе.\n\nА: Южноафриканские первые демократические выборы одновременно включили группы, ранее отстранённые от общего национального голосования.\n\nБ: На выборах 1993 года формировалась Государственная дума по смешанной избирательной системе; Конституция задаёт её место в парламенте.",
+          "criteria": [
+            "Есть тезис по предложенному признаку",
+            "Приведён конкретный факт о событии А",
+            "Приведён конкретный факт о событии Б"
+          ],
+          "explain": "Два случая не означают равенства исторических обстоятельств: содержание перехода нужно показать отдельным фактом для каждой страны."
+        }
+      ]
+    }
+  ]
+}
