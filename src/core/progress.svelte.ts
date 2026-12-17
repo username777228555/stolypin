@@ -81,16 +81,20 @@ let queue: Promise<void> = Promise.resolve();
 export function record(delta: Partial<Omit<DayActivity, 'date'>>): Promise<void> {
   const write = queue.then(async () => {
     const key = todayKey();
-    const row = (await db.activity.get(key)) ?? emptyDay(key);
-    const before = { xp: progress.xpTotal, rank: rankIndex(), goalDone: row.xp >= settings.dailyGoal };
-    for (const [k, v] of Object.entries(delta)) (row as unknown as Record<string, number>)[k] = ((row as unknown as Record<string, number>)[k] ?? 0) + (v as number);
-    await db.activity.put(row);
+    const rankBefore = rankIndex();
+    const { row, goalWasDone } = await db.transaction('rw', db.activity, async () => {
+      const row = (await db.activity.get(key)) ?? emptyDay(key);
+      const goalWasDone = row.xp >= settings.dailyGoal;
+      for (const [k, v] of Object.entries(delta)) (row as unknown as Record<string, number>)[k] = ((row as unknown as Record<string, number>)[k] ?? 0) + (v as number);
+      await db.activity.put(row);
+      return { row, goalWasDone };
+    });
     await loadProgress();
     const rankAfter = rankIndex();
-    if (rankAfter > before.rank) {
+    if (rankAfter > rankBefore) {
       celebrate({ kind: 'rank', title: RANKS[rankAfter]!.title, subtitle: `Произведены в класс ${RANKS[rankAfter]!.cls} Табели о рангах`, rankIndex: rankAfter });
     }
-    if (!before.goalDone && row.xp >= settings.dailyGoal) {
+    if (!goalWasDone && row.xp >= settings.dailyGoal) {
       celebrate({ kind: 'goal', title: 'Цель дня выполнена', subtitle: `${pluralN(row.xp, WORDS.point)} опыта сегодня. Серия: ${pluralN(progress.streak, WORDS.day)}` });
     }
     await checkOrders();

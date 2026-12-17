@@ -10,7 +10,7 @@
   import Ornament from '$lib/design/components/Ornament.svelte';
   import FlashCard from '$lib/components/FlashCard.svelte';
   import { resolveCard, type StudyCard } from '$lib/core/content/cards';
-  import { buildQueue, grade, previewIntervals, Rating, State, type Grade } from '$lib/core/srs';
+  import { buildQueue, grade, previewIntervals, Rating, State, type Grade, type GradeResult } from '$lib/core/srs';
   import type { SrsRecord } from '$lib/core/db';
   import { settings } from '$lib/core/settings.svelte';
   import { record } from '$lib/core/progress.svelte';
@@ -37,6 +37,7 @@
   let finished = $state(false);
   let saving = $state(false);
   let saveError = $state(false);
+  let limitReached = $state(false);
   let pendingXp = $state(0);
   let stats = $state({ reviewed: 0, correct: 0, xp: 0 });
   let dragX = $state(0);
@@ -44,7 +45,7 @@
   let startX = 0;
 
   const current = $derived(queue[0]);
-  const intervals = $derived(current ? previewIntervals(current.rec) : null);
+  const intervals = $derived(current ? previewIntervals(current.rec, new Date(), settings.reviewRetention) : null);
 
   onMount(async () => {
     const q = await buildQueue({ deck, newLimit: settings.newPerDay });
@@ -74,22 +75,35 @@
     saveError = false;
     cancelDrag();
     haptic(g === Rating.Again ? 'error' : 'tap');
-    let next: SrsRecord;
+    let saved: GradeResult;
     try {
-      next = await grade(item.rec, g);
+      saved = await grade(item.rec, g, { newLimit: settings.newPerDay, retention: settings.reviewRetention });
     } catch (error) {
       console.warn('review save:', error);
       saveError = true;
       haptic('error');
       return;
     } finally { saving = false; }
-    const wasNew = item.rec.state === State.New;
+    if (saved.kind !== 'graded') {
+      flipped = false;
+      if (saved.kind === 'new-limit') {
+        limitReached = true;
+        queue = queue.filter(({ rec }) => rec.state !== State.New);
+      } else {
+        toast('Карточка уже изменилась в другом сеансе. Переходим к следующей.');
+        queue = queue.slice(1);
+      }
+      total = done + queue.length;
+      if (!queue.length) finished = true;
+      return;
+    }
+    const { next, wasNew } = saved;
     const ok = g >= Rating.Good;
     const xp = ok ? 2 : 1;
     stats.reviewed++;
     if (ok) stats.correct++;
     pendingXp++;
-    void record({ reviews: 1, correct: ok ? 1 : 0, xp, newCards: wasNew ? 1 : 0 }).then(
+    void record({ reviews: 1, correct: ok ? 1 : 0, xp }).then(
       () => { stats.xp += xp; },
       (error) => {
         console.warn('review XP:', error);
@@ -160,6 +174,9 @@
     <div class="grow"><ProgressBar value={total ? done / total : 0} /></div>
     <span class="count num">{queue.length}</span>
   </header>
+  {#if limitReached}
+    <p class="muted limit-note" role="status">Лимит новых карточек на сегодня достигнут. Обычные повторения доступны.</p>
+  {/if}
 
   {#if loading}
     <div class="center muted">Готовлю колоду…</div>
@@ -227,6 +244,7 @@
 </div>
 
 <style>
+  .limit-note { margin: 0 0 var(--sp-2); font-size: var(--text-sm); }
   .session { display: flex; flex-direction: column; min-height: 100dvh; }
   .bar { display: flex; align-items: center; gap: var(--sp-3); padding: calc(var(--safe-top) + var(--sp-3)) 0 var(--sp-3); }
   .count { font-weight: 700; color: var(--ink-3); min-width: 28px; text-align: right; }

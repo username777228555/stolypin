@@ -171,6 +171,15 @@
       <div class="stack inner">
         <div class="field"><span>Цель дня (опыт)</span><Segmented bind:value={goal} options={[{ value: '20', label: '20' }, { value: '50', label: '50' }, { value: '100', label: '100' }, { value: '150', label: '150' }]} /></div>
         <div class="field"><span>Новых карточек в день</span><Segmented bind:value={perDay} options={[{ value: '10', label: '10' }, { value: '20', label: '20' }, { value: '30', label: '30' }, { value: '50', label: '50' }]} /></div>
+        <div class="field retention-modes">
+          <span>Темп карточек</span>
+          <Segmented
+            value={settings.reviewRetention === 0.85 ? 'relaxed' : 'olympiad'}
+            options={[{ value: 'relaxed', label: 'Спокойный · 85%' }, { value: 'olympiad', label: 'Олимпиадный · 90%' }]}
+            onchange={(value) => { settings.reviewRetention = value === 'relaxed' ? 0.85 : 0.90; }}
+          />
+          <small class="muted">Цель запоминания. Меняет будущие интервалы, а не уже назначенные даты.</small>
+        </div>
       </div>
     </Card>
   </section>
@@ -236,6 +245,22 @@
   .inner { --gap: var(--sp-4); }
   .field { display: flex; flex-direction: column; gap: var(--sp-2); }
   .field > span, .line > span { font-weight: 600; font-size: var(--text-sm); }
+  .retention-modes :global(.seg button) {
+    height: auto;
+    min-height: 38px;
+    padding: 4px 5px;
+    white-space: normal;
+    line-height: 1.25;
+    text-overflow: clip;
+  }
+  @media (max-width: 380px) {
+    .retention-modes :global(.seg) { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; }
+    .retention-modes :global(.seg .indicator) {
+      width: calc(100% - 8px);
+      height: calc((100% - 8px) / var(--n));
+      transform: translateY(calc(var(--i) * 100%));
+    }
+  }
   .field .hint { font-size: var(--text-xs); color: var(--ink-3); line-height: 1.4; }
   .winter-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); }
   .wcard {

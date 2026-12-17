@@ -1,4 +1,5 @@
 import { db } from './db';
+import { DEFAULT_NEW_PER_DAY, DEFAULT_REVIEW_RETENTION, reviewRetention, type ReviewRetention } from './srs-policy';
 import { applySystemBars } from './platform';
 import { resolveWinterTheme, type WinterPref, type WinterTheme } from './season';
 
@@ -25,6 +26,7 @@ export interface Settings {
   haptics: boolean;
   dailyGoal: number;
   newPerDay: number;
+  reviewRetention: ReviewRetention;
   /** Twice a day ask GitHub whether a newer APK is out (core/update.svelte.ts). */
   checkUpdates: boolean;
   name: string;
@@ -58,7 +60,8 @@ const DEFAULTS: Settings = {
   uiScale: 1,
   haptics: true,
   dailyGoal: 50,
-  newPerDay: 20,
+  newPerDay: DEFAULT_NEW_PER_DAY,
+  reviewRetention: DEFAULT_REVIEW_RETENTION,
   checkUpdates: true,
   name: '',
   onboarded: false,
@@ -79,7 +82,11 @@ export async function loadSettings(): Promise<void> {
   const row = await db.kv.get('settings');
   if (row?.value && typeof row.value === 'object') {
     const v = row.value as Partial<Settings>;
-    Object.assign(settings, { ...DEFAULTS, ...v, reader: { ...DEFAULTS.reader, ...(v.reader ?? {}) } });
+    Object.assign(settings, {
+      ...DEFAULTS, ...v,
+      reviewRetention: reviewRetention(v.reviewRetention),
+      reader: { ...DEFAULTS.reader, ...(v.reader ?? {}) },
+    });
   }
   loaded = true;
   applyTheme();

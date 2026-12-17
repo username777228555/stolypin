@@ -1,13 +1,13 @@
 /** Spaced repetition on top of ts-fsrs (FSRS-6), persisted in IndexedDB. */
-import { createEmptyCard, fsrs, Rating, State, type Card, type Grade } from 'ts-fsrs';
-import { db, type SrsRecord } from './db';
+import { createEmptyCard, Rating, State, type Card, type Grade } from 'ts-fsrs';
+import { db, emptyDay, type SrsRecord } from './db';
 import { cardForecast } from './card-forecast';
 import { formatInterval, todayKey } from './utils/format';
+import { introducedCards, remainingNewCards, type ReviewRetention } from './srs-policy';
+import { schedulerFor } from './srs-scheduler';
 
 export { Rating, State };
 export type { Grade };
-
-const scheduler = fsrs({ enable_fuzz: true, request_retention: 0.9, maximum_interval: 3650 });
 
 function toCard(r: SrsRecord): Card {
   return {
@@ -42,21 +42,24 @@ function fromCard(id: string, deck: string, addedAt: number, c: Card): SrsRecord
 
 /** Adds cards to the study pool as new (existing progress is kept). Returns how many were added. */
 export async function enroll(deck: string, cardIds: string[]): Promise<number> {
-  const existing = new Set((await db.srs.bulkGet(cardIds)).filter(Boolean).map((r) => r!.id));
-  const now = Date.now();
-  const fresh = cardIds
-    .filter((id) => !existing.has(id))
-    .map((id, i) => fromCard(id, deck, now + i, createEmptyCard(new Date(now))));
-  await db.srs.bulkPut(fresh);
-  return fresh.length;
+  return db.transaction('rw', db.srs, async () => {
+    const ids = [...new Set(cardIds)];
+    const existing = new Set((await db.srs.bulkGet(ids)).filter(Boolean).map((r) => r!.id));
+    const now = Date.now();
+    const fresh = ids
+      .filter((id) => !existing.has(id))
+      .map((id, i) => fromCard(id, deck, now + i, createEmptyCard(new Date(now))));
+    await db.srs.bulkPut(fresh);
+    return fresh.length;
+  });
 }
 
 export async function unenroll(deck: string): Promise<void> {
   await db.srs.where('deck').equals(deck).filter((r) => r.state === State.New).delete();
 }
 
-export async function newIntroducedToday(): Promise<number> {
-  return (await db.activity.get(todayKey()))?.newCards ?? 0;
+export async function newIntroducedToday(now = new Date()): Promise<number> {
+  return introducedCards((await db.activity.get(todayKey(now)))?.newCards);
 }
 
 export interface Queue {
@@ -68,13 +71,13 @@ export async function buildQueue(opts: { deck?: string; newLimit: number; now?: 
   const now = opts.now ?? Date.now();
   const all = opts.deck ? await db.srs.where('deck').equals(opts.deck).toArray() : await db.srs.toArray();
   const due = all.filter((r) => r.state !== State.New && r.due <= now).sort((a, b) => a.due - b.due);
-  const remainingNew = Math.max(0, opts.newLimit - (await newIntroducedToday()));
+  const remainingNew = remainingNewCards(opts.newLimit, await newIntroducedToday(new Date(now)));
   const fresh = all.filter((r) => r.state === State.New).sort((a, b) => a.addedAt - b.addedAt).slice(0, remainingNew);
   return { due, fresh };
 }
 
-export function previewIntervals(r: SrsRecord, now = new Date()): Record<Grade, string> {
-  const log = scheduler.repeat(toCard(r), now);
+export function previewIntervals(r: SrsRecord, now = new Date(), retention?: ReviewRetention): Record<Grade, string> {
+  const log = schedulerFor(retention).repeat(toCard(r), now);
   const out = {} as Record<Grade, string>;
   for (const g of [Rating.Again, Rating.Hard, Rating.Good, Rating.Easy] as Grade[]) {
     const days = (log[g].card.due.getTime() - now.getTime()) / 86400000;
@@ -83,14 +86,38 @@ export function previewIntervals(r: SrsRecord, now = new Date()): Record<Grade, 
   return out;
 }
 
-export async function grade(r: SrsRecord, rating: Grade, now = new Date()): Promise<SrsRecord> {
-  const { card } = scheduler.next(toCard(r), now, rating);
-  const next = fromCard(r.id, r.deck, r.addedAt, card);
-  await db.transaction('rw', db.srs, db.reviews, async () => {
+export interface GradeOptions {
+  newLimit: number;
+  retention?: ReviewRetention;
+  now?: Date;
+}
+
+export type GradeResult =
+  | { kind: 'graded'; next: SrsRecord; wasNew: boolean }
+  | { kind: 'new-limit' }
+  | { kind: 'stale' };
+
+/** A queue is only a preview. The live card and today's quota are checked at the write boundary. */
+export async function grade(r: SrsRecord, rating: Grade, opts: GradeOptions): Promise<GradeResult> {
+  const now = opts.now ?? new Date();
+  const day = todayKey(now);
+  return db.transaction('rw', [db.srs, db.reviews, db.activity], async (): Promise<GradeResult> => {
+    const live = await db.srs.get(r.id);
+    // A concurrent session, removal, or restored card must not consume this answer or its XP.
+    if (!live || (Object.keys(live) as (keyof SrsRecord)[]).some((k) => live[k] !== r[k]) ||
+        (Object.keys(r) as (keyof SrsRecord)[]).some((k) => live[k] !== r[k])) return { kind: 'stale' };
+
+    const wasNew = live.state === State.New;
+    const activity = wasNew ? (await db.activity.get(day)) ?? emptyDay(day) : null;
+    if (activity && !remainingNewCards(opts.newLimit, activity.newCards)) return { kind: 'new-limit' };
+
+    const { card } = schedulerFor(opts.retention).next(toCard(live), now, rating);
+    const next = fromCard(live.id, live.deck, live.addedAt, card);
     await db.srs.put(next);
-    await db.reviews.add({ cardId: r.id, ts: now.getTime(), rating, prevState: r.state });
+    await db.reviews.add({ cardId: live.id, ts: now.getTime(), rating, prevState: live.state });
+    if (activity) await db.activity.put({ ...activity, newCards: introducedCards(activity.newCards) + 1 });
+    return { kind: 'graded', next, wasNew };
   });
-  return next;
 }
 
 export interface DeckProgress {

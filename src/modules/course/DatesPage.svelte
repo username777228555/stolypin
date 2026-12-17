@@ -4,7 +4,7 @@
    * with a visible end («5 из 11»): match events with their years (up to four on a screen) → put them in order → type
    * every year from memory. A year typed wrong comes back once at the end, and that is all: what is still shaky is left
    * to «Карточки». «Закончить» ends it any time. At the end every date goes to the cards (FSRS, deck `lessons`) graded
-   * by how it went; answers are logged to the knowledge map (skill «даты»).
+   * by how it went when within the daily new-card limit; answers are logged to the knowledge map (skill «даты»).
    */
   import { fly } from 'svelte/transition';
   import { CalendarClock, ArrowRight, Check, X as XIcon, ListChecks } from '@lucide/svelte';
@@ -21,6 +21,7 @@
   import { logAnswer } from '$lib/core/mastery';
   import { enroll, grade, Rating, type Grade } from '$lib/core/srs';
   import { db } from '$lib/core/db';
+  import { settings } from '$lib/core/settings.svelte';
   import { haptic } from '$lib/core/platform';
   import { pluralN, WORDS } from '$lib/core/utils/format';
   import { shuffle } from '$lib/core/utils/random';
@@ -42,6 +43,7 @@
   let result = $state<number | null>(null);
   let saving = $state(false);
   let saveError = $state(false);
+  let deferred = $state(0);
 
   function start() {
     const plan: Task[] = groupDateMatches(shuffle(dates), yearLabel, quizTitle).map((group) => ({ kind: 'match', group }));
@@ -97,15 +99,20 @@
     const grades: { id: string; rating: Grade }[] = dates.map((e) => ({ id: `a:e:${e.id}`,
       rating: typed[e.id] === 'first' ? Rating.Good : typed[e.id] === 'second' ? Rating.Hard : Rating.Again }));
     try {
-      // Enrollment, every review, and the course marker either commit together or all remain unchanged.
-      await db.transaction('rw', [db.srs, db.reviews, db.kv], async () => {
+      // The exercise still finishes at the new-card limit. Only FSRS introductions are deferred.
+      const opts = { now: new Date(), newLimit: settings.newPerDay, retention: settings.reviewRetention };
+      deferred = await db.transaction('rw', [db.srs, db.reviews, db.kv, db.activity], async () => {
+        let waiting = 0;
         await enroll('lessons', grades.map((entry) => entry.id));
         for (const entry of grades) {
           const rec = await db.srs.get(entry.id);
           if (!rec) throw new Error('lesson review card is missing');
-          await grade(rec, entry.rating);
+          const result = await grade(rec, entry.rating, opts);
+          if (result.kind === 'new-limit') waiting++;
+          else if (result.kind === 'stale') throw new Error('lesson review card changed during the transaction');
         }
         await lessonDatesDone(lesson.id);
+        return waiting;
       });
       phase = 'done';
     } catch (error) {
@@ -168,7 +175,11 @@
   {:else if phase === 'done'}
     <Card tone="gold" padding="lg">
       <strong class="display big">{learnt === dates.length ? 'Даты урока запомнены' : 'Тренировка закончена'}</strong>
-      <p class="muted small">Теперь все даты в «Карточках» и вернутся, когда начнут забываться: трудные — скоро, остальные — всё реже.</p>
+      {#if deferred}
+        <p class="muted small">Урок засчитан. Из-за дневного лимита часть новых дат появится в «Карточках» в следующие дни.</p>
+      {:else}
+        <p class="muted small">Теперь все даты в «Карточках» и вернутся, когда начнут забываться: трудные — скоро, остальные — всё реже.</p>
+      {/if}
       <ul class="res">
         {#each dates as e (e.id)}<li><span class="num">{yearLabel(e)}</span> {e.title}{#if typed[e.id] === 'second'}<small>{' · со второй попытки'}</small>{:else if typed[e.id] !== 'first'}<small>{' · повторим в карточках'}</small>{/if}</li>{/each}
       </ul>

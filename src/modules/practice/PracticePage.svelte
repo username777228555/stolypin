@@ -16,7 +16,7 @@
 
   type PracticeTab = 'drills' | 'games' | 'formats';
 
-  const OLYMPIAD_HREFS = ['/course/projects', '/essay', '/maps?mode=blind', '/quiz/probes'];
+  const OLYMPIAD_HREFS = ['/course/projects', '/essay', '/practice/compare', '/practice/oral', '/maps?mode=blind', '/quiz/probes'];
 
   const allPractice = entriesFor('practice');
   const olympiadTools: ModuleEntry[] = OLYMPIAD_HREFS
