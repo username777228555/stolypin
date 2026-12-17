@@ -93,6 +93,29 @@ test('mapsForLesson honors explicit lesson.maps and inline map blocks first', ()
   assert.equal(res[1]?.id, 'map-borodino-1812');
 });
 
+test('an explicit course map replaces the inferred duplicate artwork just for that lesson', () => {
+  const base = loadOsnova().lessons.find((lesson) => lesson.id === 'l-c17-ukraina')!;
+  const withoutCourseView: LessonItem = {
+    ...base,
+    sections: base.sections.map((section) => ({
+      ...section,
+      blocks: section.blocks?.filter((block) => block.type !== 'map'),
+    })),
+  };
+  assert.ok(mapsForLesson(withoutCourseView).some((map) => map.id === 'map-andrusovo'));
+  const withCourseView: LessonItem = {
+    ...withoutCourseView,
+    sections: withoutCourseView.sections.map((section, index) => index === 1 ? {
+      ...section,
+      blocks: [...(section.blocks ?? []), { type: 'map', mapId: 'map-andrusovo-boundaries' }],
+    } : section),
+  };
+  const resolved = mapsForLesson(withCourseView);
+  assert.equal(resolved[0]?.id, 'map-andrusovo-boundaries');
+  assert.equal(resolved.filter((map) => map.image === resolved[0]?.image).length, 1);
+  assert.ok(!resolved.some((map) => map.id === 'map-andrusovo'));
+});
+
 test('buildLessonGamePools builds non-empty contextual pools across core lessons', () => {
   const { lessons, events, persons, culture } = loadOsnova();
   let chronoReady = 0;

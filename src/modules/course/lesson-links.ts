@@ -7,7 +7,7 @@
  *    own entities so every lesson offers 1-tap contextual practice (`?lesson=<id>`).
  */
 import type { CultureItem, EventItem, LessonItem, PersonItem } from '$lib/core/content/schema';
-import { HISTORICAL_MAPS, type HistoricalMap } from '$lib/modules/maps/atlas';
+import { findCourseMapById, HISTORICAL_MAPS, type HistoricalMap } from '$lib/modules/maps/atlas';
 
 const INLINE_REF_RE = /\[\[([a-z0-9-]+)(?:\|[^\]]+)?\]\]/g;
 
@@ -75,9 +75,12 @@ export function mapsForLesson(
   const byId = new Map(allMaps.map((m) => [m.id, m]));
   const picked: HistoricalMap[] = [];
   const seen = new Set<string>();
+  const courseImages = new Set<string>();
 
   const addExplicit = (id: string) => {
-    const m = byId.get(id);
+    const courseMap = findCourseMapById(id);
+    if (courseMap) courseImages.add(courseMap.image);
+    const m = byId.get(id) ?? courseMap;
     if (m && !seen.has(m.id)) {
       seen.add(m.id);
       picked.push(m);
@@ -96,7 +99,7 @@ export function mapsForLesson(
   const scored: { map: HistoricalMap; score: number }[] = [];
 
   for (const m of allMaps) {
-    if (seen.has(m.id) || m.period !== lesson.period) continue;
+    if (seen.has(m.id) || courseImages.has(m.image) || m.period !== lesson.period) continue;
     let entityHits = 0;
     for (const pt of m.points) {
       if (pt.entityId && ids.has(pt.entityId)) entityHits++;

@@ -53,6 +53,7 @@
     buildBlindCampaignRound,
     buildLocateQueue,
     filterMaps,
+    findCourseMapById,
     findMapById,
     HISTORICAL_MAPS,
     mapScope,
@@ -87,7 +88,8 @@
     lessonParam && !lessonFilterCleared ? kb.lessons.find((l) => l.id === lessonParam) : undefined,
   );
   const lessonMaps = $derived(activeLesson ? mapsForLesson(activeLesson, HISTORICAL_MAPS) : null);
-  const baseMaps = $derived(lessonMaps && lessonMaps.length > 0 ? lessonMaps : HISTORICAL_MAPS);
+  const courseMap = $derived(findCourseMapById(router.query.get('map') ?? ''));
+  const baseMaps = $derived(courseMap ? [courseMap] : lessonMaps?.length ? lessonMaps : HISTORICAL_MAPS);
 
   const visibleMaps = $derived(
     filterMaps(baseMaps, { period: periodFilter, scope: scopeFilter, query: searchQuery }),
@@ -230,7 +232,7 @@
   let blindSubmitted = $state(false);
 
   function startBlindExam(excludeId?: string) {
-    const pool = visibleMaps.length ? visibleMaps : HISTORICAL_MAPS;
+    const pool = visibleMaps.length ? visibleMaps : courseMap ? [courseMap] : HISTORICAL_MAPS;
     const candidates = pool.length > 1 && excludeId ? pool.filter((m) => m.id !== excludeId) : [...pool];
     const chosen = candidates[Math.floor(Math.random() * candidates.length)]!;
     blindRound = buildBlindCampaignRound(chosen, HISTORICAL_MAPS);
@@ -323,18 +325,16 @@
 
   onMount(async () => {
     progress = await kvGet<MapProgressMap>(KV_KEY, {});
-    if (mode === 'locate') startLocate(activeMap);
-    else if (mode === 'blind') {
-      // A lesson's map link identifies the exercise, not a random atlas round.
-      const requested = findMapById(router.query.get('map') ?? '');
-      if (requested) startBlindForMap(requested);
-      else startBlindExam();
-    }
   });
 
   $effect(() => {
     if (mode === 'locate' && locateQueue.length === 0) startLocate(activeMap);
-    if (mode === 'blind' && !blindRound) startBlindExam();
+    if (mode === 'blind' && !blindRound) {
+      // Resolve an explicit map before drawing a random round, independent of stored progress.
+      const requested = findMapById(router.query.get('map') ?? '');
+      if (requested) startBlindForMap(requested);
+      else startBlindExam();
+    }
   });
 
   function openEntity(id: string) {
@@ -553,7 +553,7 @@
         <div class="map-head">
           <div class="grow">
             <span class="eyebrow" style:color={curPeriod?.color ?? 'var(--accent)'}>
-              {curPeriod?.short ?? ''} · {activeMap.span} · {mapScope(activeMap) === 'battle' ? 'План битвы' : 'Кампания'}
+              {curPeriod?.short ?? ''} · {activeMap.span} · {findCourseMapById(activeMap.id) ? 'Историческая география' : mapScope(activeMap) === 'battle' ? 'План битвы' : 'Кампания'}
             </span>
             <h2 class="map-title">{activeMap.title}</h2>
           </div>
@@ -653,7 +653,7 @@
               type="button"
               class="mini-btn"
               onclick={() => {
-                const pool = visibleMaps.length ? visibleMaps : HISTORICAL_MAPS;
+                const pool = visibleMaps.length ? visibleMaps : courseMap ? [courseMap] : HISTORICAL_MAPS;
                 const others = pool.filter((m) => m.id !== activeMap.id);
                 const nextM = others.length ? others[Math.floor(Math.random() * others.length)]! : activeMap;
                 startLocate(nextM);

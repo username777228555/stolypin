@@ -56,6 +56,7 @@
   import MapCanvas from '$lib/modules/maps/MapCanvas.svelte';
   import {
     buildLocateQueue,
+    findCourseMapById,
     findMapById,
     type BlindMapPoint,
   } from '$lib/modules/maps/atlas';
@@ -171,6 +172,7 @@
 
   // ——— Embedded historical map (`map`) state ———
   const inlineMap = $derived(b.type === 'map' ? findMapById(b.mapId) : undefined);
+  const isCourseMap = $derived(inlineMap ? Boolean(findCourseMapById(inlineMap.id)) : false);
   let mapMode = $state<'explore' | 'quiz'>('explore');
   let mapPointId = $state<string | null>(null);
   let mapQuizQueue = $state<BlindMapPoint[]>([]);
@@ -815,7 +817,7 @@
         </button>
       </div>
     </div>
-    <p class="cap">{b.title ?? inlineMap.title} <span class="muted small-span">· {inlineMap.span}</span></p>
+    <p class="cap">{b.title ?? inlineMap.title} <span class="muted small-span">·&nbsp;{inlineMap.span}</span></p>
     {#if b.task && mapMode === 'explore'}<p class="hint-line">{@html h(b.task)}</p>{/if}
 
     {#if mapMode === 'quiz'}
@@ -876,9 +878,9 @@
     {/if}
 
     <div class="doc-foot">
-      <button type="button" class="proj-btn" onclick={() => goWithReturn(`/maps?map=${encodeURIComponent(inlineMap.id)}&mode=blind`)}>
+      <button type="button" class="proj-btn" onclick={() => goWithReturn(`/maps?map=${encodeURIComponent(inlineMap.id)}&mode=${isCourseMap ? 'atlas' : 'blind'}`)}>
         <Compass size={14} />
-        <span>Открыть в Атласе / Слепой схеме</span>
+        <span>{isCourseMap ? 'Открыть в Атласе' : 'Открыть в Атласе / Слепой схеме'}</span>
         <ArrowRight size={14} />
       </button>
     </div>
@@ -1549,7 +1551,8 @@
     flex-direction: column;
     gap: var(--sp-3);
   }
-  .small-span { font-weight: 500; font-size: var(--text-xs); }
+  .imap .cap { display: block; }
+  .small-span { font-weight: 500; font-size: var(--text-xs); overflow-wrap: normal; word-break: normal; }
   .imap-ask {
     display: flex;
     align-items: flex-start;

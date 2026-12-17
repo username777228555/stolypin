@@ -8,6 +8,9 @@
 import type { CultureItem } from '$lib/core/content/schema';
 import { EXTRA_HISTORICAL_MAPS } from './atlas-extra';
 import { BATTLE_HISTORICAL_MAPS } from './atlas-battles';
+import { findCourseMapById } from './atlas-course';
+
+export { findCourseMapById } from './atlas-course';
 
 export type RouteStyle = 'russian' | 'enemy' | 'rebel' | 'retreat' | 'naval';
 export type PointKind = 'city' | 'battle' | 'fortress' | 'treaty';
@@ -1280,7 +1283,7 @@ export const HISTORICAL_MAPS: readonly HistoricalMap[] = CHRONO_ORDER
   .filter((m): m is HistoricalMap => Boolean(m));
 
 export function findMapById(id: string): HistoricalMap | undefined {
-  return HISTORICAL_MAPS.find((m) => m.id === id);
+  return HISTORICAL_MAPS.find((m) => m.id === id) ?? findCourseMapById(id);
 }
 
 /**
@@ -1348,7 +1351,8 @@ export function buildBlindCampaignRound(
   allMaps: readonly HistoricalMap[] = HISTORICAL_MAPS,
   random: () => number = Math.random,
 ): BlindCampaignRound {
-  const others = allMaps.filter((m) => m.id !== map.id);
+  // A second view of the same image is not a valid alternative title.
+  const others = allMaps.filter((m) => m.id !== map.id && m.image !== map.image);
   const shuffledOthers = [...others];
   for (let i = shuffledOthers.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1));

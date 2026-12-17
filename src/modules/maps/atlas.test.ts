@@ -129,6 +129,38 @@ test('all 58 real full-color historical maps exist on disk with valid calibrated
   }
 });
 
+test('the course Andrusovo view reuses the map without routes or duplicate blind answers', () => {
+  const course = findMapById('map-andrusovo-boundaries');
+  const atlas = findMapById('map-andrusovo');
+  assert.ok(course && atlas);
+  assert.equal(course.image, atlas.image);
+  assert.deepEqual([course.width, course.height], [atlas.width, atlas.height]);
+  assert.equal(course.routes.length, 0);
+  assert.equal(Boolean(course.routesDefaultOn), false);
+  assert.ok(course.points.every((point) => point.kind === 'city' || point.kind === 'treaty'));
+  assert.equal(new Set(course.points.map((point) => point.id)).size, 4);
+  assert.equal(course.statements.length, 3);
+  assert.ok(atlas.routes.length > 0);
+  assert.ok(!HISTORICAL_MAPS.some((map) => map.id === course.id));
+
+  const explicitPool = [course, atlas, ...HISTORICAL_MAPS.slice(0, 3)];
+  const round = buildBlindCampaignRound(course, explicitPool, () => 0.999);
+  assert.equal(round.titleOptions.length, 4);
+  assert.equal(round.pointOptions.length, 4);
+  assert.ok(!round.titleOptions.some((option) => option.id === atlas.id));
+});
+
+test('the 1237 lesson view has only historical geography and does not add another atlas entry', () => {
+  const course = findMapById('map-rus-principalities-1237');
+  const atlas = findMapById('map-batu');
+  assert.ok(course && atlas);
+  assert.equal(course.image, atlas.image);
+  assert.deepEqual([course.width, course.height], [atlas.width, atlas.height]);
+  assert.equal(course.routes.length, 0);
+  assert.ok(course.points.length === 4 && course.points.every((point) => point.kind === 'city'));
+  assert.ok(!HISTORICAL_MAPS.some((map) => map.id === course.id));
+});
+
 test('filterMaps (period, scope, query), buildLocateQueue, buildBlindCampaignRound, and scoring work reliably', () => {
   const c18 = filterMaps(HISTORICAL_MAPS, { period: 'c18' });
   assert.ok(c18.length >= 10);
