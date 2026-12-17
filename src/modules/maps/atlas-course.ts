@@ -1,4 +1,5 @@
 import type { HistoricalMap } from './atlas';
+import { VIENNA_ACT_MAP } from './atlas-vienna';
 
 // Course views reuse the existing artwork without inheriting the atlas exercise's overlays.
 // They can be opened by ID but are not additional entries in the general atlas catalogue.
@@ -299,5 +300,5 @@ const COURSE_MAPS: readonly HistoricalMap[] = [
 ];
 
 export function findCourseMapById(id: string): HistoricalMap | undefined {
-  return COURSE_MAPS.find((map) => map.id === id);
+  return COURSE_MAPS.find((map) => map.id === id) ?? (VIENNA_ACT_MAP.id === id ? VIENNA_ACT_MAP : undefined);
 }

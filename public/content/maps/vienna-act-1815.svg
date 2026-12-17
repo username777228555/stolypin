@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="900" viewBox="0 0 760 900" role="img" aria-labelledby="map-title map-desc">
+<title id="map-title">Венский конгресс: три разных статуса, 1815</title>
+<desc id="map-desc">Познань отмечена к западу от Варшавы; Краков южнее двух городов. Вена отмечена ромбом на юго-западе как место заключения акта. Точные границы не показаны.</desc>
+<rect width="760" height="900" fill="#fffdf8"/>
+<rect x="46" y="125" width="668" height="621" rx="12" fill="#dceef2"/>
+<defs><clipPath id="crop"><rect x="46" y="125" width="668" height="621" rx="12"/></clipPath></defs>
+<g clip-path="url(#crop)" fill="#f7f3e8" stroke="#7ba0aa" stroke-width="2.3">
+<path d="M714.0 125.0L714.0 746.0L46.0 746.0L46.0 243.6L51.8 245.9L51.0 242.9L49.6 240.3L50.5 236.5L50.1 230.7L46.0 229.9L46.0 219.6L61.0 214.6L100.9 204.5L143.4 195.1L153.4 194.0L163.3 192.0L167.0 188.5L170.7 186.1L176.5 179.9L189.3 170.2L212.0 166.7L220.4 162.1L238.2 155.7L278.6 148.5L295.5 146.9L312.0 146.7L326.8 152.4L342.4 159.4L345.2 163.6L336.7 161.0L324.4 154.7L319.9 154.4L330.4 173.6L336.1 180.4L347.7 185.5L357.5 187.2L387.5 184.1L398.1 180.1L401.2 178.1L411.9 171.0L418.9 163.6L424.8 154.0L425.5 147.3L426.9 139.8L436.2 136.9L456.3 137.3L464.9 133.7L475.7 125.0L480.9 125.0L470.1 134.7L475.9 137.0L482.6 137.7L490.5 140.8L498.0 141.3L511.4 138.6L513.7 125.0Z"/>
+</g>
+<g font-family="Arial, sans-serif" fill="#213648"><text x="45" y="53" font-size="36" font-weight="700">Венский конгресс · 1815</text><text x="45" y="94" font-size="28" fill="#526274">Три разных статуса и место подписания</text>
+<text x="304" y="165" fill="#385d6f" font-size="24">Балтийское море</text>
+<circle cx="214.8" cy="348.0" r="10" fill="#213648" stroke="#fffdf8" stroke-width="3"/>
+<text class="label poznan" x="198.8" y="313.0" font-size="32" font-weight="700" text-anchor="end">Познань</text>
+<text class="article poznan" x="198.8" y="347.0" font-size="25" fill="#526274" text-anchor="end">ст. II</text>
+<circle cx="499.1" cy="362.6" r="10" fill="#213648" stroke="#fffdf8" stroke-width="3"/>
+<text class="label warsaw" x="519.1" y="334.6" font-size="32" font-weight="700" text-anchor="start">Варшава</text>
+<text class="article warsaw" x="519.1" y="368.6" font-size="25" fill="#526274" text-anchor="start">ст. I</text>
+<circle cx="424.4" cy="542.0" r="10" fill="#213648" stroke="#fffdf8" stroke-width="3"/>
+<text class="label krakow" x="444.4" y="533.0" font-size="32" font-weight="700" text-anchor="start">Краков</text>
+<text class="article krakow" x="444.4" y="567.0" font-size="25" fill="#526274" text-anchor="start">ст. VI</text>
+<path d="M176.3 683.7L188.3 695.7L176.3 707.7L164.3 695.7Z" fill="#fffdf8" stroke="#925d2d" stroke-width="4"/>
+<text class="label vienna" x="195.3" y="677.7" font-size="32" font-weight="700" text-anchor="start">Вена</text>
+<circle cx="59" cy="788" r="8" fill="#213648"/><text x="82" y="798" font-size="27">Статьи о статусе</text><path d="M402 778l10 10-10 10-10-10Z" fill="#fffdf8" stroke="#925d2d" stroke-width="3"/><text x="427" y="798" font-size="27">Место заключения</text>
+<text x="46" y="855" font-size="27" fill="#526274">Точки — не границы территорий.</text></g></svg>

@@ -7,15 +7,20 @@
   import { findOralTopic, ORAL_TOPICS, ORAL_FORMAT } from './topics';
   import { hasOralDraft, loadOralDraft } from './draft';
   import OralPractice from './OralPractice.svelte';
+  import OralQuestionBank from './OralQuestionBank.svelte';
+  import { findOralQuestionBank } from './question-bank';
 
   const id = $derived(router.params.id);
   const topic = $derived(findOralTopic(id));
   const timed = $derived(router.query.get('time') === '1');
+  const bank = $derived(!timed && router.query.get('bank') === '1' ? findOralQuestionBank(id) : undefined);
 </script>
 
 <div class="page oral-page">
-  <PageHeader title="Устный тур" eyebrow={id && timed ? 'По времени · финал 2024/25' : 'Практика · ВсОШ по истории'} back={id ? '/practice/oral' : '/practice'} large={!id} />
-  {#if topic}
+  <PageHeader title={bank ? 'Вопросы к докладу' : 'Устный тур'} eyebrow={bank ? 'Устный тур · практика' : id && timed ? 'По времени · финал 2024/25' : 'Практика · ВсОШ по истории'} back={id ? '/practice/oral' : '/practice'} large={!id} />
+  {#if topic && bank}
+    {#key topic.id}<OralQuestionBank {topic} {bank} />{/key}
+  {:else if topic}
     <OralPractice {topic} {timed} />
   {:else if id}
     <EmptyState title="Тема не найдена" text="Выберите одну из двух тем тренажёра.">
@@ -53,6 +58,18 @@
         {/each}
       </ul>
     </details>
+    <details class="extra-options">
+      <summary>Дополнительные вопросы</summary>
+      <p>Потренируйтесь отвечать на уточнения. Выберите тему и один вопрос, затем сверьте ответ. Репетиция и её черновик не изменятся.</p>
+      <ul>
+        {#each ORAL_TOPICS as item (item.id)}
+          {@const extra = findOralQuestionBank(item.id)}
+          {#if extra}
+            <li><a href={'#/practice/oral/' + item.id + '?bank=1'}>{item.title} <small>{extra.questions.length} вопросов · без таймера</small></a></li>
+          {/if}
+        {/each}
+      </ul>
+    </details>
     <details class="rules">
       <summary>Как проходил финал {ORAL_FORMAT.season}</summary>
       <dl>
@@ -69,7 +86,7 @@
 
 <style>
   .oral-page { max-width: min(100%, 720px); overflow-wrap: anywhere; }
-  .intro, .topics, .rules, .timed-options { margin-top: var(--sp-4); }
+  .intro, .topics, .rules, .timed-options, .extra-options { margin-top: var(--sp-4); }
   .intro { padding: clamp(14px, 4vw, 23px); border-radius: var(--r-xl); border: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 92%, var(--accent)); }
   .symbols { color: var(--accent); display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
   .intro .eyebrow, .content .eyebrow { color: var(--accent); margin: 0; }
@@ -91,10 +108,12 @@
   .rules dd { margin: 0; font-weight: 700; color: var(--ink); }
   .rules p { margin: 8px 0; }
   .rules a { color: var(--accent); text-decoration: underline; text-underline-offset: .17em; }
-  .timed-options { padding: 11px 12px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); color: var(--ink-2); font-size: var(--text-sm); }
-  .timed-options summary { cursor: pointer; color: var(--ink); font-weight: 650; }
-  .timed-options p { margin: 8px 0; }
-  .timed-options ul { padding: 0; margin: 7px 0 0; list-style: none; display: grid; gap: 5px; }
-  .timed-options a { padding: 6px 8px; min-height: 44px; display: grid; align-content: center; border: 1px solid var(--line); border-radius: var(--r-md); color: var(--ink); text-decoration: none; font-weight: 650; }
-  .timed-options a small { color: var(--accent); font-weight: 520; }
+  .timed-options, .extra-options { padding: 11px 12px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); color: var(--ink-2); font-size: var(--text-sm); }
+  :is(.timed-options, .extra-options) summary { cursor: pointer; color: var(--ink); font-weight: 650; }
+  :is(.timed-options, .extra-options) p { margin: 8px 0; }
+  :is(.timed-options, .extra-options) ul { padding: 0; margin: 7px 0 0; list-style: none; display: grid; gap: 5px; }
+  :is(.timed-options, .extra-options) a { padding: 6px 8px; min-height: 44px; display: grid; align-content: center; border: 1px solid var(--line); border-radius: var(--r-md); color: var(--ink); text-decoration: none; font-weight: 650; }
+  .extra-options { border-color: var(--line-strong); }
+  .extra-options summary { min-height: 44px; display: list-item; padding-block: 9px; }
+  :is(.timed-options, .extra-options) a small { color: var(--accent); font-weight: 520; }
 </style>

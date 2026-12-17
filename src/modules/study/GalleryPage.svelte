@@ -22,6 +22,7 @@
   import Ornament from '$lib/design/components/Ornament.svelte';
   import ImageCredit from '$lib/components/ImageCredit.svelte';
   import MonumentsPractice from './MonumentsPractice.svelte';
+  import VisualSourceCollection from './VisualSourceCollection.svelte';
   import { kb } from '$lib/core/content/kb.svelte';
   import type { ImageInfo } from '$lib/core/content/schema';
   import { router, navigate } from '$lib/core/router.svelte';
@@ -58,6 +59,29 @@
   let what = $state<'all' | 'event' | 'culture'>(practice ? 'culture' : 'all');
   let period = $state<string | null>(null);
   let practicingMonuments = $state(false);
+  let viewingSources = $state(false);
+
+  async function openVisualSources() {
+    viewingSources = true;
+    await tick();
+    document.getElementById('visual-sources-heading')?.focus();
+  }
+
+  async function closeVisualSources() {
+    viewingSources = false;
+    await tick();
+    document.getElementById('visual-sources-entry')?.querySelector('button')?.focus();
+  }
+
+  $effect(() => {
+    if (!viewingSources) return;
+    return router.addBackGuard(() => {
+      if (!viewingSources) return false;
+      void closeVisualSources();
+      return true;
+    });
+  });
+
 
   async function openMonuments() {
     practicingMonuments = true;
@@ -221,10 +245,17 @@
       </div>
     {/if}
   {:else}
-    <PageHeader title="Галерея" eyebrow="История в картинах" back="/explore" />
-    <Segmented bind:value={mode} options={[{ value: 'look', label: 'Смотреть', count: pics.length }, { value: 'quiz', label: 'Что это?' }, { value: 'author', label: 'Кто автор?' }]} />
+    <PageHeader title="Галерея" eyebrow={viewingSources ? 'Визуальные источники' : 'История в картинах'} back="/explore" onback={viewingSources ? closeVisualSources : undefined} />
+    {#if !viewingSources}
+      <Segmented bind:value={mode} options={[{ value: 'look', label: 'Смотреть', count: pics.length }, { value: 'quiz', label: 'Что это?' }, { value: 'author', label: 'Кто автор?' }]} />
+      {#if mode === 'look'}
+        <div id="visual-sources-entry" class="collection-entry">
+          <Button variant="secondary" full iconRight={ArrowRight} onclick={openVisualSources}>Дата и контекст</Button>
+        </div>
+      {/if}
+    {/if}
   {/if}
-  {#if !practicingMonuments}
+  {#if !practicingMonuments && !viewingSources}
   <div class="filters">
     {#if mode !== 'author'}
       <div class="what">
@@ -242,7 +273,9 @@
   </div>
   {/if}
 
-  {#if practicingMonuments}
+  {#if viewingSources}
+    <VisualSourceCollection />
+  {:else if practicingMonuments}
     <MonumentsPractice />
   {:else if mode === 'look'}
     <div class="grid">
@@ -329,7 +362,7 @@
   .cap-t { font-size: var(--text-xs); font-weight: 650; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .grid small { font-size: var(--text-2xs); font-weight: 700; filter: brightness(1.7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .empty { display: flex; gap: 8px; align-items: center; justify-content: center; margin-top: var(--sp-6); text-align: center; }
-  .monuments-entry { margin-top: var(--sp-2); }
+  .monuments-entry, .collection-entry { margin-top: var(--sp-2); }
   .quiz { display: flex; flex-direction: column; gap: var(--sp-3); margin-top: var(--sp-1); }
   .qhead { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-2); }
   .qscore { font-family: var(--font-display); font-size: var(--text-2xl); color: var(--accent); }
